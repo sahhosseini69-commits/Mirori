@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
     <meta name="description" content="پیام‌رسان آنلاین و سریع میروری">
-    <meta name="theme-color" content="#020306">
+    <meta name="theme-color" content="#0e1621">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -16,9 +16,175 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preload" as="image" href="./icon.png">
+    <style id="mirori-boot-style">
+        html.mirori-booting #auth-screen { display: none !important; }
+        #session-restore-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            padding: 24px;
+            text-align: center;
+            background: radial-gradient(circle at 50% -10%, rgba(82,136,193,0.2) 0%, #17212b 52%, #0e1621 100%);
+            color: #f8fafc;
+            transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1), transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+        #session-restore-overlay.is-fading-out {
+            opacity: 0 !important;
+            transform: scale(1.055);
+            pointer-events: none;
+        }
+        #session-restore-overlay .brand-logo-stage.launch-stage {
+            position: relative;
+            width: 124px;
+            height: 124px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #session-restore-overlay .brand-logo-ripple {
+            position: absolute;
+            inset: 4px;
+            border-radius: 34px;
+            border: 1.5px solid rgba(56, 189, 248, 0.52);
+            box-shadow: 0 0 18px rgba(56, 189, 248, 0.25);
+            opacity: 0;
+            pointer-events: none;
+            will-change: transform, opacity;
+        }
+        #session-restore-overlay .brand-logo-ripple.r1 {
+            animation: miroriBootRipple 2.8s cubic-bezier(0.16, 1, 0.3, 1) 0.12s infinite;
+        }
+        #session-restore-overlay .brand-logo-ripple.r2 {
+            border-color: rgba(129, 140, 248, 0.45);
+            animation: miroriBootRipple 2.8s cubic-bezier(0.16, 1, 0.3, 1) 0.58s infinite;
+        }
+        #session-restore-overlay .launch-brand-logo {
+            position: relative;
+            width: 108px;
+            height: 108px;
+            border-radius: 29px;
+            overflow: hidden;
+            isolation: isolate;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(145deg, rgba(56, 189, 248, 0.14), rgba(37, 99, 235, 0.08));
+            border: 1px solid rgba(56, 189, 248, 0.24);
+            box-shadow: 0 14px 32px -8px rgba(14, 165, 233, 0.45), 0 0 24px -4px rgba(99, 102, 241, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+            animation: miroriBootPop 0.72s cubic-bezier(0.22, 1, 0.36, 1) both, miroriBootFloat 4.2s ease-in-out 0.76s infinite;
+        }
+        #session-restore-overlay .brand-logo-img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: inherit;
+            z-index: 1;
+            display: block;
+        }
+        #session-restore-overlay .launch-brand-title {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            color: #38bdf8;
+            text-shadow: 0 4px 18px rgba(56, 189, 248, 0.32);
+            animation: miroriBootWord 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+        }
+        #session-restore-overlay .boot-spinner {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2.5px solid rgba(56, 189, 248, 0.2);
+            border-top-color: #5288c1;
+            animation: novaSpin 0.75s linear infinite;
+            margin-top: 2px;
+        }
+        #session-restore-overlay .boot-msg {
+            font-size: 13.5px;
+            color: #cbd5e1;
+            max-width: 300px;
+            line-height: 1.7;
+            margin: 0;
+        }
+        @keyframes miroriBootPop {
+            0% { opacity: 0.85; transform: scale(1.16); }
+            55% { opacity: 1; transform: scale(0.96); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        @keyframes miroriBootFloat {
+            0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+            50% { transform: translate3d(0, -5px, 0) scale(1.028); }
+        }
+        @keyframes miroriBootRipple {
+            0% { opacity: 0; transform: scale(0.86); }
+            18% { opacity: 0.65; }
+            100% { opacity: 0; transform: scale(1.62); }
+        }
+        @keyframes miroriBootWord {
+            0% { opacity: 0; letter-spacing: 3px; transform: translate3d(0, 10px, 0); }
+            100% { opacity: 1; letter-spacing: 0.4px; transform: translate3d(0, 0, 0); }
+        }
+        @keyframes novaSpin { to { transform: rotate(360deg); } }
+    </style>
     <link rel="stylesheet" href="./style.css">
 </head>
 <body>
+    <script>
+        (function () {
+            try {
+                var raw = localStorage.getItem('novaCachedProfile');
+                if (!raw) return;
+                var prof = JSON.parse(raw);
+                if (!prof || !prof.uid || !prof.username || !prof.key) return;
+                document.documentElement.classList.add('mirori-booting');
+                var lang = localStorage.getItem('novaLanguage') === 'en' ? 'en' : 'fa';
+                var theme = localStorage.getItem('novaAppTheme') || 'tg-night';
+                var palette = {
+                    'tg-day': { bg: 'radial-gradient(circle at 50% -10%, rgba(14,165,233,0.16) 0%, #eef4fb 55%, #dce9f5 100%)', text: '#0f172a', sub: '#475569', accent: '#0284c7' },
+                    'tg-oled': { bg: '#000000', text: '#f8fafc', sub: '#cbd5e1', accent: '#2ea6ff' },
+                    'tg-arctic': { bg: 'radial-gradient(circle at 50% -10%, rgba(46,166,255,0.2) 0%, #091c2e 52%, #061320 100%)', text: '#f8fafc', sub: '#bae6fd', accent: '#38bdf8' },
+                    'tg-emerald': { bg: 'radial-gradient(circle at 50% -10%, rgba(16,185,129,0.2) 0%, #0a1f19 52%, #051410 100%)', text: '#f8fafc', sub: '#a7f3d0', accent: '#34d399' },
+                    'tg-amethyst': { bg: 'radial-gradient(circle at 50% -10%, rgba(139,92,246,0.22) 0%, #140e26 52%, #0b0717 100%)', text: '#f8fafc', sub: '#ddd6fe', accent: '#a78bfa' },
+                    'tg-rose': { bg: 'radial-gradient(circle at 50% -10%, rgba(236,72,153,0.2) 0%, #1e0d18 52%, #13070f 100%)', text: '#f8fafc', sub: '#fbcfe8', accent: '#f472b6' },
+                    'tg-amber': { bg: 'radial-gradient(circle at 50% -10%, rgba(245,158,11,0.2) 0%, #191309 52%, #110d06 100%)', text: '#f8fafc', sub: '#fde68a', accent: '#fbbf24' }
+                };
+                var c = palette[theme] || { bg: 'radial-gradient(circle at 50% -10%, rgba(82,136,193,0.2) 0%, #17212b 52%, #0e1621 100%)', text: '#f8fafc', sub: '#cbd5e1', accent: '#5288c1' };
+                var ov = document.createElement('div');
+                ov.id = 'session-restore-overlay';
+                ov.setAttribute('role', 'status');
+                ov.setAttribute('aria-live', 'polite');
+                ov.dir = lang === 'en' ? 'ltr' : 'rtl';
+                ov.dataset.bootRendered = 'true';
+                ov.dataset.shownAt = String(performance.now());
+                ov.dataset.hiding = 'false';
+                ov.style.background = c.bg;
+                ov.style.color = c.text;
+                ov.innerHTML =
+                    '<div class="brand-logo-stage launch-stage" aria-hidden="true">' +
+                        '<span class="brand-logo-ripple r1"></span>' +
+                        '<span class="brand-logo-ripple r2"></span>' +
+                        '<div class="brand-logo launch-brand-logo">' +
+                            '<img src="./icon.png" alt="Mirori" class="brand-logo-img" decoding="sync" onerror="this.remove()">' +
+                            '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>' +
+                        '</div>' +
+                    '</div>' +
+                    '<div class="launch-brand-title">Mirori</div>' +
+                    '<div class="boot-spinner" style="border-top-color:' + c.accent + '"></div>' +
+                    '<p class="boot-msg" style="color:' + c.sub + '">' + (lang === 'en' ? 'Signing you back in...' : 'در حال ورود خودکار به حساب...') + '</p>';
+                document.body.appendChild(ov);
+            } catch (_) {}
+        })();
+    </script>
 
     <div class="bg-orb orb-1" aria-hidden="true"></div>
     <div class="bg-orb orb-2" aria-hidden="true"></div>

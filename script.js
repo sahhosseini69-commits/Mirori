@@ -1685,6 +1685,7 @@ function getOverlayThemeColors() {
 function showSessionRestoreOverlay(message = t('restoringSession'), showRetry = false) {
     const colors = getOverlayThemeColors();
     let overlay = document.getElementById('session-restore-overlay');
+
     if (!overlay) {
         overlay = document.createElement('div');
         overlay.id = 'session-restore-overlay';
@@ -1711,66 +1712,84 @@ function showSessionRestoreOverlay(message = t('restoringSession'), showRetry = 
     }
 
     overlay.dir = isEnglish() ? 'ltr' : 'rtl';
-    overlay.textContent = '';
-
     if (!overlay.dataset.shownAt) {
         overlay.dataset.shownAt = String(performance.now());
     }
     overlay.dataset.hiding = 'false';
+    overlay.classList.remove('is-fading-out');
 
-    const stageWrap = document.createElement('div');
-    stageWrap.className = 'brand-logo-stage launch-stage';
-    stageWrap.setAttribute('aria-hidden', 'true');
+    // اگر اسپلش فوری داخل index.html از قبل ساخته شده، بدون ریست کردن انیمیشن فقط متن/دکمه را به‌روز کن
+    let stageWrap = overlay.querySelector('.brand-logo-stage.launch-stage');
+    let titleEl = overlay.querySelector('.launch-brand-title');
+    let spinner = overlay.querySelector('.boot-spinner');
+    let msgEl = overlay.querySelector('.boot-msg');
 
-    const r1 = document.createElement('span');
-    r1.className = 'brand-logo-ripple r1';
-    const r2 = document.createElement('span');
-    r2.className = 'brand-logo-ripple r2';
+    if (!stageWrap || !titleEl || !spinner || !msgEl) {
+        overlay.textContent = '';
 
-    const logoWrap = document.createElement('div');
-    logoWrap.className = 'brand-logo launch-brand-logo';
-    logoWrap.innerHTML = '<img src="./icon.png" alt="Mirori" class="brand-logo-img" decoding="async" onerror="this.remove()"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>';
+        stageWrap = document.createElement('div');
+        stageWrap.className = 'brand-logo-stage launch-stage';
+        stageWrap.setAttribute('aria-hidden', 'true');
 
-    stageWrap.append(r1, r2, logoWrap);
+        const r1 = document.createElement('span');
+        r1.className = 'brand-logo-ripple r1';
+        const r2 = document.createElement('span');
+        r2.className = 'brand-logo-ripple r2';
 
-    const titleEl = document.createElement('div');
-    titleEl.className = 'launch-brand-title';
-    titleEl.textContent = t('appName');
+        const logoWrap = document.createElement('div');
+        logoWrap.className = 'brand-logo launch-brand-logo';
+        logoWrap.innerHTML = '<img src="./icon.png" alt="Mirori" class="brand-logo-img" decoding="async" onerror="this.remove()"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>';
 
-    const spinner = document.createElement('div');
-    spinner.style.cssText = showRetry
-        ? 'display:none'
-        : `width:24px;height:24px;border-radius:50%;border:2.5px solid rgba(56,189,248,0.2);border-top-color:${colors.accent};animation:novaSpin 0.75s linear infinite;margin-top:2px`;
+        stageWrap.append(r1, r2, logoWrap);
 
-    if (!document.getElementById('nova-spin-style')) {
-        const styleEl = document.createElement('style');
-        styleEl.id = 'nova-spin-style';
-        styleEl.textContent = '@keyframes novaSpin{to{transform:rotate(360deg)}}';
-        document.head.appendChild(styleEl);
+        titleEl = document.createElement('div');
+        titleEl.className = 'launch-brand-title';
+
+        spinner = document.createElement('div');
+        spinner.className = 'boot-spinner';
+
+        if (!document.getElementById('nova-spin-style')) {
+            const styleEl = document.createElement('style');
+            styleEl.id = 'nova-spin-style';
+            styleEl.textContent = '@keyframes novaSpin{to{transform:rotate(360deg)}}';
+            document.head.appendChild(styleEl);
+        }
+
+        msgEl = document.createElement('p');
+        msgEl.className = 'boot-msg';
+
+        overlay.append(stageWrap, titleEl, spinner, msgEl);
     }
 
-    const msgEl = document.createElement('p');
-    msgEl.style.cssText = `font-size:13.5px;color:${colors.sub};max-width:300px;line-height:1.7`;
+    titleEl.textContent = t('appName');
+    spinner.style.display = showRetry ? 'none' : '';
+    spinner.style.borderTopColor = colors.accent;
+    msgEl.style.color = colors.sub;
     msgEl.textContent = message;
 
-    overlay.classList.remove('is-fading-out');
-    overlay.append(stageWrap, titleEl, spinner, msgEl);
-
+    const existingRetry = overlay.querySelector('.boot-retry-btn');
     if (showRetry) {
-        const retryBtn = document.createElement('button');
-        retryBtn.type = 'button';
-        retryBtn.className = 'primary-btn';
-        retryBtn.style.cssText = 'padding:11px 22px;font-size:14px';
-        retryBtn.textContent = t('retryBtn');
-        retryBtn.addEventListener('click', () => {
-            showSessionRestoreOverlay(t('reconnectingServer'), false);
-            initFirebase();
-        });
-        overlay.appendChild(retryBtn);
+        if (!existingRetry) {
+            const retryBtn = document.createElement('button');
+            retryBtn.type = 'button';
+            retryBtn.className = 'primary-btn boot-retry-btn';
+            retryBtn.style.cssText = 'padding:11px 22px;font-size:14px';
+            retryBtn.textContent = t('retryBtn');
+            retryBtn.addEventListener('click', () => {
+                showSessionRestoreOverlay(t('reconnectingServer'), false);
+                initFirebase();
+            });
+            overlay.appendChild(retryBtn);
+        } else {
+            existingRetry.textContent = t('retryBtn');
+        }
+    } else if (existingRetry) {
+        existingRetry.remove();
     }
 }
 
 function hideSessionRestoreOverlay(immediate = false) {
+    document.documentElement.classList.remove('mirori-booting');
     const overlay = document.getElementById('session-restore-overlay');
     if (!overlay || overlay.dataset.hiding === 'true') return;
     overlay.dataset.hiding = 'true';
