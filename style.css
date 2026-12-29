@@ -17368,3 +17368,27 @@ body.app-theme-tg-day .gif-url-add-btn {
     letter-spacing: 0.6px;
     pointer-events: none;
 }
+
+/* =========================================================
+   جهت ثابت راست‌به‌چپ (RTL) برای تایپ و نمایش متن پیام‌ها (v124)
+   ========================================================= */
+#message-input,
+#image-caption-input,
+#story-reply-input,
+#story-caption-input,
+#story-text-input {
+    direction: rtl !important;
+    text-align: right !important;
+    unicode-bidi: isolate;
+}
+
+#story-text-input {
+    text-align: center !important;
+}
+
+.message p,
+.peek-msg p {
+    direction: rtl !important;
+    text-align: right !important;
+    unicode-bidi: isolate;
+}

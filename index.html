@@ -596,7 +596,7 @@
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><line x1="9" y1="9" x2="9.01" y2="9"></line><line x1="15" y1="9" x2="15.01" y2="9"></line></svg>
                 </button>
 
-                <textarea id="message-input" rows="1" placeholder="پیام خود را بنویسید..." data-i18n-placeholder="messagePlaceholder" autocomplete="off" aria-label="متن پیام"></textarea>
+                <textarea id="message-input" rows="1" dir="rtl" placeholder="پیام خود را بنویسید..." data-i18n-placeholder="messagePlaceholder" autocomplete="off" aria-label="متن پیام"></textarea>
 
                 <label class="icon-btn tg-attach-btn" id="image-upload-label" title="ارسال تصویر (یا پیست با Ctrl+V)" aria-label="ارسال تصویر" style="cursor: pointer;">
                     <input type="file" id="image-input" accept="image/*" hidden onchange="sendImage(event)">
@@ -1201,7 +1201,7 @@
             </div>
             <form id="image-preview-form" onsubmit="confirmSendPreviewImage(event)">
                 <div class="profile-field">
-                    <input type="text" id="image-caption-input" maxlength="1000" placeholder="افزودن توضیح (کپشن) اختیاری..." data-i18n-placeholder="captionPlaceholder" autocomplete="off">
+                    <input type="text" id="image-caption-input" dir="rtl" maxlength="1000" placeholder="افزودن توضیح (کپشن) اختیاری..." data-i18n-placeholder="captionPlaceholder" autocomplete="off">
                 </div>
                 <div class="image-spoiler-row">
                     <span class="image-spoiler-label" data-i18n="spoilerImageToggle">ارسال تصویر به‌صورت مخفی (Spoiler)</span>
@@ -1431,7 +1431,7 @@
                         </div>
                     </div>
                     <div class="profile-field" style="margin-top:10px;">
-                        <input type="text" id="story-caption-input" maxlength="140" placeholder="کپشن کوتاه (اختیاری)..." data-i18n-placeholder="captionPlaceholder" autocomplete="off">
+                        <input type="text" id="story-caption-input" dir="rtl" maxlength="140" placeholder="کپشن کوتاه (اختیاری)..." data-i18n-placeholder="captionPlaceholder" autocomplete="off">
                     </div>
                 </div>
 
@@ -1482,7 +1482,7 @@
             <div class="story-viewer-footer" id="story-viewer-footer">
                 <div class="story-views-badge hidden" id="story-views-badge"></div>
                 <form class="story-reply-form hidden" id="story-reply-form" onsubmit="sendStoryReply(event)">
-                    <input type="text" id="story-reply-input" maxlength="500" placeholder="پاسخ به این استوری..." data-i18n-placeholder="storyReplyPlaceholder" autocomplete="off">
+                    <input type="text" id="story-reply-input" dir="rtl" maxlength="500" placeholder="پاسخ به این استوری..." data-i18n-placeholder="storyReplyPlaceholder" autocomplete="off">
                     <button type="submit" class="send-btn story-reply-send-btn" aria-label="ارسال پاسخ">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
                     </button>

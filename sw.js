@@ -1,5 +1,5 @@
-const APP_VERSION = 123;
-const CACHE_NAME = 'mirori-v123';
+const APP_VERSION = 124;
+const CACHE_NAME = 'mirori-v124';
 const APP_SHELL_ASSETS = [
     './',
     './index.html',
@@ -92,6 +92,11 @@ const MIRORI_RELEASES = [
         v: 123,
         fa: 'رفع کامل پرش و حس رفرش شدن صفحه اصلی در لحظه خروج از انیمیشن ورود برنامه',
         en: 'Fixed main screen flash/re-animate glitch right after launch animation ends'
+    },
+    {
+        v: 124,
+        fa: 'رفع مشکل چپ‌به‌راست شدن متن هنگام تایپ و نمایش پیام‌ها (تثبیت جهت راست‌به‌چپ RTL)',
+        en: 'Fixed left-to-right text direction bug in message composer and bubbles (enforced RTL)'
     }
 ];
 
