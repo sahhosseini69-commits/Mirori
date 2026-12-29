@@ -1,5 +1,5 @@
-const APP_VERSION = 122;
-const CACHE_NAME = 'mirori-v122';
+const APP_VERSION = 123;
+const CACHE_NAME = 'mirori-v123';
 const APP_SHELL_ASSETS = [
     './',
     './index.html',
@@ -87,6 +87,11 @@ const MIRORI_RELEASES = [
         v: 122,
         fa: 'حذف علامت ضربدر روی گیف‌ها + رفع کامل پرش رنگ تم OLED و لگ هنگام خروج از صفحه انیمیشن ورود برنامه',
         en: 'Removed delete X badge on GIF thumbnails + Fixed OLED theme flash and stutter during launch screen dismissal'
+    },
+    {
+        v: 123,
+        fa: 'رفع کامل پرش و حس رفرش شدن صفحه اصلی در لحظه خروج از انیمیشن ورود برنامه',
+        en: 'Fixed main screen flash/re-animate glitch right after launch animation ends'
     }
 ];
 

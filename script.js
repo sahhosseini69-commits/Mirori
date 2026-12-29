@@ -1928,7 +1928,6 @@ function hideSessionRestoreOverlay(immediate = false) {
     const overlay = document.getElementById('session-restore-overlay');
     if (!overlay) {
         document.documentElement.classList.remove('mirori-booting');
-        document.body.classList.remove('mirori-restoring-entry');
         return;
     }
     if (overlay.dataset.hiding === 'true') return;
@@ -1937,7 +1936,6 @@ function hideSessionRestoreOverlay(immediate = false) {
     if (immediate) {
         overlay.remove();
         document.documentElement.classList.remove('mirori-booting');
-        document.body.classList.remove('mirori-restoring-entry');
         return;
     }
 
@@ -1948,7 +1946,6 @@ function hideSessionRestoreOverlay(immediate = false) {
     setTimeout(() => {
         if (!overlay.isConnected) {
             document.documentElement.classList.remove('mirori-booting');
-            document.body.classList.remove('mirori-restoring-entry');
             return;
         }
         // صبر برای پایان کامل رندر چت پشت لایه + توقف موقت انیمیشن‌های پس‌زمینه برای صفر لگ
@@ -1960,7 +1957,6 @@ function hideSessionRestoreOverlay(immediate = false) {
                 setTimeout(() => {
                     if (overlay.isConnected) overlay.remove();
                     document.documentElement.classList.remove('mirori-booting');
-                    document.body.classList.remove('mirori-restoring-entry');
                 }, 340);
             });
         });
@@ -5917,7 +5913,8 @@ function resetToAuthScreen() {
     emojiPicker.classList.add('hidden');
     if (searchChatInput) searchChatInput.value = '';
     clearCachedProfile();
-    hideSessionRestoreOverlay();
+    document.body.classList.remove('mirori-restoring-entry');
+    hideSessionRestoreOverlay(true);
     chatScreen.classList.add('hidden');
     resetMobileSwipeInlineStyles();
     chatScreen.classList.remove('mobile-chat-open');
@@ -18021,4 +18018,4 @@ function initMiroriInAppUpdater() {
 
 initMiroriInAppUpdater();
 
-// mirori-v122
+// mirori-v123
