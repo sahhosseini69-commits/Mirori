@@ -1298,11 +1298,16 @@
                     </form>
                 </div>
 
-                <!-- تب ۴: موزیک‌ها (کادر کامل تلگرامی با لیست تمام موزیک‌ها و پخش پیش‌نمایش) -->
+                <!-- تب ۴: موزیک‌ها (کادر کامل تلگرامی با مینی‌پلیر و لیست تمام موزیک‌های گوشی) -->
                 <div class="tg-attach-panel hidden" id="attach-panel-music">
                     <div class="tg-attach-search-row">
                         <input type="text" id="tg-music-search-input" dir="rtl" placeholder="جستجو در موزیک‌ها..." data-i18n-placeholder="musicSearchPlaceholder" oninput="renderAttachMusicList()" autocomplete="off">
-                        <button type="button" class="tg-mini-pill-btn tg-music-add-btn" onclick="pickAttachMusicFiles()" data-i18n="addMusicBtn">+ افزودن موزیک</button>
+                        <button type="button" class="tg-mini-pill-btn tg-music-add-btn" id="tg-music-add-btn" onclick="pickAttachMusicFiles()" data-i18n="addMusicBtn">+ افزودن موزیک</button>
+                    </div>
+                    <div class="tg-music-miniplayer hidden" id="tg-music-miniplayer" dir="ltr">
+                        <button type="button" class="tg-miniplayer-toggle" id="tg-miniplayer-toggle" onclick="toggleMusicMiniPlayer()" aria-label="Play / Pause">⏸</button>
+                        <span class="tg-miniplayer-title" id="tg-miniplayer-title"></span>
+                        <button type="button" class="tg-miniplayer-close" onclick="stopAttachMusicPreview()" aria-label="Close">✕</button>
                     </div>
                     <div class="tg-attach-list" id="tg-music-list"></div>
                 </div>

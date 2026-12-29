@@ -1,5 +1,5 @@
-const APP_VERSION = 127;
-const CACHE_NAME = 'mirori-v127';
+const APP_VERSION = 128;
+const CACHE_NAME = 'mirori-v128';
 const APP_SHELL_ASSETS = [
     './',
     './index.html',
@@ -112,6 +112,11 @@ const MIRORI_RELEASES = [
         v: 127,
         fa: 'رفع کامل باگ کار نکردن تب‌های پایین شیت پیوست + حذف عکس‌های چت و جایگزینی با کادر زنده دوربین تلگرامی (باز شدن تمام‌صفحه با یک کلیک، ضربه روی دایره سفید برای عکس و نگه داشتن برای فیلم) + گالری عکس و ویدیو دستگاه',
         en: 'Fixed bottom attachment tabs not responding + Replaced chat photos with live Telegram-style Camera tile (tap to fullscreen, tap white circle for photo, hold for video) + Device Photo/Video gallery'
+    },
+    {
+        v: 128,
+        fa: 'اتصال مستقیم نیتیو به گالری عکس/ویدیو و لیست موزیک‌های گوشی اندروید (MediaStore) + کادر بلند ۲ردیفه دوربین زنده و مینی‌پلیر بالای موزیک‌ها به سبک تلگرام',
+        en: 'Native Android MediaStore integration for full device Photo/Video Gallery & Music Library + tall 2-row live camera tile and Telegram-style music mini-player'
     }
 ];
 
