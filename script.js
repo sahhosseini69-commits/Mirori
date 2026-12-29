@@ -369,7 +369,68 @@ const I18N = {
         updateAvailableSub: 'نسخه جدید میروری منتشر شده است. می‌خواهید همین الان به‌روزرسانی شود؟',
         updateNowBtn: 'آپدیت الان',
         updateLaterBtn: 'بعداً',
-        updatingNotice: 'در حال اعمال نسخه جدید...'
+        updatingNotice: 'در حال اعمال نسخه جدید...',
+        attachBtnTitle: 'پیوست (تصویر، موزیک، فایل، موقعیت مکانی)',
+        attachPhoto: 'تصویر',
+        attachMusic: 'موزیک',
+        attachFile: 'فایل',
+        attachLocation: 'موقعیت',
+        musicLabel: '🎵 موزیک',
+        fileLabel: '📎 فایل',
+        locationLabel: '📍 موقعیت مکانی',
+        locationModalTitle: 'ارسال موقعیت مکانی (GPS)',
+        locationModalSubtitle: 'موقعیت فعلی شما با GPS دریافت و در چت ارسال می‌شود',
+        locationFetching: 'در حال دریافت موقعیت GPS...',
+        locationReady: 'موقعیت GPS دریافت شد',
+        locationErrorDenied: 'دسترسی به موقعیت مکانی (GPS) رد شد. از تنظیمات مرورگر یا گوشی اجازه دسترسی بدهید.',
+        locationErrorUnavailable: 'دریافت موقعیت GPS ممکن نشد. روشن بودن مکان‌یاب (Location) را بررسی کنید.',
+        locationRetryBtn: 'به‌روزرسانی GPS',
+        locationLabelPlaceholder: 'نام مکان یا توضیح کوتاه (اختیاری)...',
+        sendLocationBtn: 'ارسال موقعیت',
+        openInMapsBtn: 'باز کردن در نقشه',
+        locationAccuracyPrefix: 'دقت: ',
+        musicTooLargeNotice: 'حجم فایل موزیک زیاد است (حداکثر ۶۵۰ کیلوبایت). فایل سبک‌تری انتخاب کنید.',
+        fileTooLargeNotice: 'حجم فایل زیاد است (حداکثر ۶۵۰ کیلوبایت). فایل سبک‌تری انتخاب کنید.',
+        sendingMusicNotice: 'در حال ارسال موزیک...',
+        sendingFileNotice: 'در حال ارسال فایل...',
+        downloadMusicMenu: 'دانلود موزیک',
+        downloadFileMenu: 'دانلود فایل',
+        musicDownloadedNotice: 'موزیک دانلود شد.',
+        fileDownloadedNotice: 'فایل دانلود شد.',
+        attachContact: 'مخاطب',
+        attachGalleryTitle: 'گالری تصاویر',
+        attachFileTitle: 'ارسال فایل',
+        attachLocationTitle: 'موقعیت مکانی (GPS)',
+        attachMusicTitle: 'موزیک‌ها',
+        attachContactTitle: 'ارسال مخاطب',
+        chooseFromGallery: 'انتخاب از گالری',
+        openCameraBtn: 'دوربین',
+        browseDeviceFiles: 'انتخاب فایل از حافظه دستگاه',
+        browseDeviceFilesSub: 'PDF، ZIP، APK، DOCX و هر فایل دیگر (حداکثر ۶۵۰ کیلوبایت)',
+        recentFilesLabel: 'فایل‌های اخیر',
+        noRecentFiles: 'هنوز فایلی ارسال نشده است. از دکمه بالا فایل انتخاب کنید.',
+        noGalleryPhotos: 'تصویری در حافظه اخیر نیست؛ از «انتخاب از گالری» یا «دوربین» عکس انتخاب کنید.',
+        mapStandard: 'نقشه',
+        mapSatellite: 'ماهواره‌ای',
+        musicSearchPlaceholder: 'جستجو در موزیک‌ها...',
+        addMusicBtn: '+ افزودن موزیک',
+        noMusicTracks: 'موزیکی پیدا نشد. دکمه «+ افزودن موزیک» را بزنید تا موزیک‌های گوشی یا سیستم را اضافه و ارسال کنید.',
+        musicAddedToLibNotice: 'به لیست موزیک‌های شما اضافه شد.',
+        sendTrackBtn: 'ارسال',
+        contactSearchPlaceholder: 'جستجوی مخاطب...',
+        noMessagedContacts: 'هنوز به مخاطبی پیام نداده‌اید.',
+        contactLabel: '👤 مخاطب',
+        contactMessageBtn: 'شروع چت',
+        contactSentNotice: 'مخاطب ارسال شد.',
+        loadDeviceGalleryBtn: 'گالری گوشی',
+        sendVideoTitle: 'ارسال ویدیو',
+        sendVideoBtn: 'ارسال ویدیو',
+        videoClipLabel: '🎬 ویدیو',
+        sendingVideoNotice: 'در حال ارسال ویدیو...',
+        videoClipTooLargeNotice: 'حجم ویدیو زیاد است (حداکثر ۶۵۰ کیلوبایت). ویدیوی کوتاه‌تری انتخاب یا ضبط کنید.',
+        cameraUnavailableNotice: 'دسترسی به دوربین رد شد یا دوربین پیدا نشد.',
+        galleryAddedNotice: 'به گالری اضافه شد.',
+        galleryEmptyTapHint: 'برای نمایش عکس و فیلم‌های گالری گوشی اینجا بزنید'
     },
     en: {
         pageTitle: 'Mirori | Online Messenger',
@@ -709,7 +770,68 @@ const I18N = {
         updateAvailableSub: 'A new version of Mirori is ready. Would you like to update now?',
         updateNowBtn: 'Update Now',
         updateLaterBtn: 'Later',
-        updatingNotice: 'Applying new version...'
+        updatingNotice: 'Applying new version...',
+        attachBtnTitle: 'Attach (Photo, Music, File, Location)',
+        attachPhoto: 'Photo',
+        attachMusic: 'Music',
+        attachFile: 'File',
+        attachLocation: 'Location',
+        musicLabel: '🎵 Music',
+        fileLabel: '📎 File',
+        locationLabel: '📍 Location',
+        locationModalTitle: 'Send Location (GPS)',
+        locationModalSubtitle: 'Share your current GPS location in this chat',
+        locationFetching: 'Getting GPS location...',
+        locationReady: 'GPS location ready',
+        locationErrorDenied: 'Location permission was denied. Please enable GPS access in browser/device settings.',
+        locationErrorUnavailable: 'Could not get GPS location. Make sure Location is turned on.',
+        locationRetryBtn: 'Refresh GPS',
+        locationLabelPlaceholder: 'Place name or short note (optional)...',
+        sendLocationBtn: 'Send Location',
+        openInMapsBtn: 'Open in Maps',
+        locationAccuracyPrefix: 'Accuracy: ',
+        musicTooLargeNotice: 'Music file is too large (max ~650 KB). Please pick a smaller file.',
+        fileTooLargeNotice: 'File is too large (max ~650 KB). Please pick a smaller file.',
+        sendingMusicNotice: 'Sending music...',
+        sendingFileNotice: 'Sending file...',
+        downloadMusicMenu: 'Download Music',
+        downloadFileMenu: 'Download File',
+        musicDownloadedNotice: 'Music downloaded.',
+        fileDownloadedNotice: 'File downloaded.',
+        attachContact: 'Contact',
+        attachGalleryTitle: 'Photo Gallery',
+        attachFileTitle: 'Send File',
+        attachLocationTitle: 'Location (GPS)',
+        attachMusicTitle: 'Music',
+        attachContactTitle: 'Share Contact',
+        chooseFromGallery: 'Choose from Gallery',
+        openCameraBtn: 'Camera',
+        browseDeviceFiles: 'Browse Device Storage',
+        browseDeviceFilesSub: 'PDF, ZIP, APK, DOCX & more (max ~650 KB)',
+        recentFilesLabel: 'Recent Files',
+        noRecentFiles: 'No recent files yet. Tap above to pick a file.',
+        noGalleryPhotos: 'No recent photos yet. Tap Gallery or Camera above.',
+        mapStandard: 'Map',
+        mapSatellite: 'Satellite',
+        musicSearchPlaceholder: 'Search music...',
+        addMusicBtn: '+ Add Music',
+        noMusicTracks: 'No music tracks yet. Tap "+ Add Music" to load tracks from your device.',
+        musicAddedToLibNotice: 'Added to your music list.',
+        sendTrackBtn: 'Send',
+        contactSearchPlaceholder: 'Search contacts...',
+        noMessagedContacts: 'You have not messaged any contacts yet.',
+        contactLabel: '👤 Contact',
+        contactMessageBtn: 'Message',
+        contactSentNotice: 'Contact shared.',
+        loadDeviceGalleryBtn: 'Device Gallery',
+        sendVideoTitle: 'Send Video',
+        sendVideoBtn: 'Send Video',
+        videoClipLabel: '🎬 Video',
+        sendingVideoNotice: 'Sending video...',
+        videoClipTooLargeNotice: 'Video is too large (max ~650 KB). Please pick or record a shorter clip.',
+        cameraUnavailableNotice: 'Camera permission was denied or no camera was found.',
+        galleryAddedNotice: 'added to gallery.',
+        galleryEmptyTapHint: 'Tap to load photos & videos from your device gallery'
     }
 };
 
@@ -4895,12 +5017,27 @@ function toggleMessageMenu(msgId, triggerBtn) {
 
     const isSelfDestructMsg = extractMessageTtl(msg.text) > 0;
     const isVideoNoteMsg = isVideoNoteMessage(msg);
-    const gifSrc = getGifSourceFromMessage(msg);
+    const musicMeta = !isVideoNoteMsg ? parseMusicMessage(msg) : null;
+    const fileMeta = !isVideoNoteMsg && !musicMeta ? parseFileMessage(msg) : null;
+    const locMeta = !isVideoNoteMsg && !musicMeta && !fileMeta ? parseLocationMessage(msg) : null;
+    const contactMeta = !isVideoNoteMsg && !musicMeta && !fileMeta && !locMeta ? parseContactMessage(msg) : null;
+    const videoClipMeta = !isVideoNoteMsg && !musicMeta && !fileMeta && !locMeta && !contactMeta ? parseVideoClipMessage(msg) : null;
+    const isSpecialAttach = Boolean(musicMeta || fileMeta || locMeta || contactMeta || videoClipMeta);
+    const gifSrc = !isVideoNoteMsg && !isSpecialAttach ? getGifSourceFromMessage(msg) : null;
     const isGifMsg = Boolean(gifSrc);
-    const isStickerMsg = Boolean(!isVideoNoteMsg && !isGifMsg && typeof msg.text === 'string' && parseStickerToken(stripSpoilerImageMarker(msg.text)));
-    const cleanHasText = Boolean(hasText && stripSpoilerImageMarker(msg.text).trim().length > 0 && !isVideoNoteMsg && !isGifMsg && !isStickerMsg);
+    const isStickerMsg = Boolean(!isVideoNoteMsg && !isSpecialAttach && !isGifMsg && typeof msg.text === 'string' && parseStickerToken(stripSpoilerImageMarker(msg.text)));
+    const cleanHasText = Boolean(hasText && stripSpoilerImageMarker(msg.text).trim().length > 0 && !isVideoNoteMsg && !isSpecialAttach && !isGifMsg && !isStickerMsg);
 
     // گزینه‌های منو
+    if (musicMeta && !isSelfDestructMsg) {
+        menu.appendChild(createMenuOptionButton('download', t('downloadMusicMenu'), () => downloadWrappedAttachment(msg.audio, musicMeta.name, musicMeta.mime, true)));
+    }
+    if (fileMeta && !isSelfDestructMsg) {
+        menu.appendChild(createMenuOptionButton('download', t('downloadFileMenu'), () => downloadWrappedAttachment(msg.audio, fileMeta.name, fileMeta.mime, false)));
+    }
+    if (videoClipMeta && !isSelfDestructMsg) {
+        menu.appendChild(createMenuOptionButton('download', t('downloadVideoMenu'), () => downloadVideoNoteDataUrl(msg.audio, videoClipMeta.mime)));
+    }
     if (isGifMsg && !isSelfDestructMsg) {
         const alreadySaved = isGifSavedInCollection(gifSrc);
         menu.appendChild(createMenuOptionButton(
@@ -4936,7 +5073,7 @@ function toggleMessageMenu(msgId, triggerBtn) {
 
     menu.appendChild(createMenuOptionButton('select', t('selectMenu'), () => enterMultiSelectMode(msgId)));
 
-    if (isMine && !isSelfDestructMsg && !isVideoNoteMsg && !isGifMsg && !isStickerMsg && (cleanHasText || hasImage)) {
+    if (isMine && !isSelfDestructMsg && !isVideoNoteMsg && !isSpecialAttach && !isGifMsg && !isStickerMsg && (cleanHasText || hasImage)) {
         const editLabel = hasImage && !cleanHasText ? t('editCaptionMenu') : t('editMenu');
         menu.appendChild(createMenuOptionButton('edit', editLabel, () => startEditMessage(msgId)));
     }
@@ -5884,6 +6021,8 @@ function resetToAuthScreen() {
     closeArchivedChatsView(true);
     archiveFolderPulledVisible = false;
     if (typeof closeStoryViewersSheet === 'function') closeStoryViewersSheet(true);
+    if (typeof closeAttachMenu === 'function') closeAttachMenu();
+    if (typeof closeLocationModal === 'function') closeLocationModal(true);
     cleanupListeners();
     closeImageLightbox();
     hideChatNotice();
@@ -6554,6 +6693,15 @@ function closeMobileChatView() {
 }
 
 function closeTopOverlayIfOpen() {
+    if (typeof isFullscreenAttachCameraOpen === 'function' && isFullscreenAttachCameraOpen()) {
+        closeFullscreenAttachCamera();
+        return true;
+    }
+    const vidPrevOv = document.getElementById('video-preview-modal');
+    if (vidPrevOv && !vidPrevOv.classList.contains('hidden')) {
+        closeVideoPreviewModal();
+        return true;
+    }
     if (videoNoteOverlayEl && !videoNoteOverlayEl.classList.contains('hidden')) {
         cancelVideoNoteRecording();
         return true;
@@ -6653,6 +6801,15 @@ function closeTopOverlayIfOpen() {
     }
     if (deleteModalEl && !deleteModalEl.classList.contains('hidden')) {
         closeDeleteModal();
+        return true;
+    }
+    if (typeof isAttachMenuOpen === 'function' && isAttachMenuOpen()) {
+        closeAttachMenu();
+        return true;
+    }
+    const locModal = document.getElementById('location-modal');
+    if (locModal && !locModal.classList.contains('hidden')) {
+        closeLocationModal();
         return true;
     }
     if (emojiPicker && !emojiPicker.classList.contains('hidden')) {
@@ -7477,17 +7634,24 @@ function renderMessageContent(msgDiv, msgId, msg, isInitial) {
 
     const videoNoteMeta = parseVideoNoteMeta(msg);
     const isVideoNote = Boolean(videoNoteMeta);
+    const musicMeta = !isVideoNote ? parseMusicMessage(msg) : null;
+    const fileMeta = !isVideoNote && !musicMeta ? parseFileMessage(msg) : null;
+    const locationMeta = !isVideoNote && !musicMeta && !fileMeta ? parseLocationMessage(msg) : null;
+    const contactMeta = !isVideoNote && !musicMeta && !fileMeta && !locationMeta ? parseContactMessage(msg) : null;
+    const videoClipMeta = !isVideoNote && !musicMeta && !fileMeta && !locationMeta && !contactMeta ? parseVideoClipMessage(msg) : null;
+    const isSpecialAttach = Boolean(musicMeta || fileMeta || locationMeta || contactMeta || videoClipMeta);
     const ttlSeconds = extractMessageTtl(msg.text);
     const isSelfDestruct = ttlSeconds > 0;
     const isRevealed = !isSelfDestruct || selfDestructRevealedIds.has(msgId);
     const needsReceiverVeil = isSelfDestruct && (!isMine || isSavedRoom(activeRoomId)) && !isRevealed;
 
-    const gifMsgSrc = !isVideoNote ? getGifSourceFromMessage(msg) : null;
+    const gifMsgSrc = !isVideoNote && !isSpecialAttach ? getGifSourceFromMessage(msg) : null;
     const isGifMsg = Boolean(gifMsgSrc);
-    const stickerObj = !isVideoNote && !isGifMsg && typeof msg.text === 'string' ? parseStickerToken(stripSpoilerImageMarker(msg.text)) : null;
+    const stickerObj = !isVideoNote && !isSpecialAttach && !isGifMsg && typeof msg.text === 'string' ? parseStickerToken(stripSpoilerImageMarker(msg.text)) : null;
     msgDiv.classList.toggle('is-sticker', Boolean(stickerObj));
     msgDiv.classList.toggle('is-gif-msg', isGifMsg);
     msgDiv.classList.toggle('is-video-note', isVideoNote);
+    msgDiv.classList.toggle('is-location-msg', Boolean(locationMeta));
     msgDiv.classList.toggle('is-self-destruct', isSelfDestruct);
 
     if (isSelfDestruct) {
@@ -7544,6 +7708,16 @@ function renderMessageContent(msgDiv, msgId, msg, isInitial) {
         msgDiv.appendChild(veilBtn);
     } else if (isVideoNote) {
         msgDiv.appendChild(createTelegramVideoNotePlayer(msgId, msg, videoNoteMeta));
+    } else if (musicMeta) {
+        msgDiv.appendChild(createTelegramMusicPlayer(msgId, msg, musicMeta));
+    } else if (fileMeta) {
+        msgDiv.appendChild(createTelegramFileCard(msgId, msg, fileMeta));
+    } else if (locationMeta) {
+        msgDiv.appendChild(createTelegramLocationCard(msgId, locationMeta));
+    } else if (contactMeta) {
+        msgDiv.appendChild(createTelegramContactCard(msgId, contactMeta));
+    } else if (videoClipMeta) {
+        msgDiv.appendChild(createTelegramVideoClipCard(msgId, msg, videoClipMeta));
     } else if (isGifMsg) {
         const shouldFollow = isInitial || isMine || isNearBottom();
         const gifWrap = document.createElement('div');
@@ -8315,6 +8489,16 @@ async function selectRoom(roomId, targetUser, openMobileView = true) {
 function getMessagePreviewText(msg) {
     if (!msg) return '';
     if (isVideoNoteMessage(msg)) return t('videoNoteLabel');
+    const musicMeta = parseMusicMessage(msg);
+    if (musicMeta) return `${t('musicLabel')}: ${musicMeta.name}`;
+    const fileMeta = parseFileMessage(msg);
+    if (fileMeta) return `${t('fileLabel')}: ${fileMeta.name}`;
+    const locMeta = parseLocationMessage(msg);
+    if (locMeta) return locMeta.label ? `${t('locationLabel')}: ${locMeta.label}` : t('locationLabel');
+    const cMeta = parseContactMessage(msg);
+    if (cMeta) return `${t('contactLabel')}: ${cMeta.displayName || '@' + cMeta.username}`;
+    const vcMeta = parseVideoClipMessage(msg);
+    if (vcMeta) return vcMeta.caption ? `${t('videoClipLabel')}: ${vcMeta.caption}` : t('videoClipLabel');
     if (getGifSourceFromMessage(msg)) return t('gifLabel');
     if (extractMessageTtl(msg.text) > 0) return t('selfDestructPreview');
     if (typeof msg.text === 'string' && msg.text.trim().length > 0) {
@@ -9348,6 +9532,7 @@ function renderEmojiPickerUI() {
 }
 
 window.toggleEmojiPicker = function () {
+    if (typeof closeAttachMenu === 'function') closeAttachMenu();
     const willOpen = emojiPicker.classList.contains('hidden');
     emojiPicker.classList.toggle('hidden');
     if (willOpen) {
@@ -9460,6 +9645,15 @@ document.addEventListener('click', (event) => {
 
 document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return;
+    if (typeof isFullscreenAttachCameraOpen === 'function' && isFullscreenAttachCameraOpen()) {
+        closeFullscreenAttachCamera();
+        return;
+    }
+    const vidPrevEsc = document.getElementById('video-preview-modal');
+    if (vidPrevEsc && !vidPrevEsc.classList.contains('hidden')) {
+        closeVideoPreviewModal();
+        return;
+    }
     if (videoNoteOverlayEl && !videoNoteOverlayEl.classList.contains('hidden')) {
         cancelVideoNoteRecording();
         return;
@@ -9563,6 +9757,15 @@ document.addEventListener('keydown', (event) => {
     }
     if (deleteModalEl && !deleteModalEl.classList.contains('hidden')) {
         closeDeleteModal();
+        return;
+    }
+    if (typeof isAttachMenuOpen === 'function' && isAttachMenuOpen()) {
+        closeAttachMenu();
+        return;
+    }
+    const locModalEsc = document.getElementById('location-modal');
+    if (locModalEsc && !locModalEsc.classList.contains('hidden')) {
+        closeLocationModal();
         return;
     }
     if (!emojiPicker.classList.contains('hidden')) {
@@ -10041,7 +10244,8 @@ function initMobileSheetDragToDismiss() {
         { overlay: profileModalEl, close: (instant) => closeProfileModal(instant) },
         { overlay: editGroupModalEl, close: (instant) => closeEditGroupModal(instant) },
         { overlay: passcodeModalEl, close: (instant) => closePasscodeModal(instant) },
-        { overlay: document.getElementById('new-chat-modal'), close: (instant) => closeNewChatModal(instant) }
+        { overlay: document.getElementById('new-chat-modal'), close: (instant) => closeNewChatModal(instant) },
+        { overlay: document.getElementById('tg-attach-sheet'), close: (instant) => closeAttachSheet(instant) }
     ];
 
     sheetConfigs.forEach(({ overlay, close }) => {
@@ -11630,6 +11834,16 @@ function stripSpoilerImageMarker(text) {
 function sanitizePreviewText(text) {
     if (typeof text !== 'string') return '';
     if (isVideoNoteText(text)) return t('videoNoteLabel');
+    const mMusic = parseMusicText(text);
+    if (mMusic) return `${t('musicLabel')}: ${mMusic.name}`;
+    const mFile = parseFileText(text);
+    if (mFile) return `${t('fileLabel')}: ${mFile.name}`;
+    const mLoc = parseLocationText(text);
+    if (mLoc) return mLoc.label ? `${t('locationLabel')}: ${mLoc.label}` : t('locationLabel');
+    const mContact = parseContactText(text);
+    if (mContact) return `${t('contactLabel')}: ${mContact.displayName || '@' + mContact.username}`;
+    const mVidClip = parseVideoClipText(text);
+    if (mVidClip) return mVidClip.caption ? `${t('videoClipLabel')}: ${mVidClip.caption}` : t('videoClipLabel');
     if (extractMessageTtl(text) > 0) return t('selfDestructPreview');
     const sticker = parseStickerToken(text);
     if (sticker) return `${t('stickerLabel')} ${sticker.emoji}`;
@@ -18018,4 +18232,2185 @@ function initMiroriInAppUpdater() {
 
 initMiroriInAppUpdater();
 
-// mirori-v123
+
+
+// ============================================================================
+// شیت پیوست کامل سبک تلگرام (دوربین زنده + تمام‌صفحه + گالری عکس و فیلم + فایل + موقعیت HD + موزیک + مخاطبین) — v127
+// ============================================================================
+const LOCATION_MARKER_REGEX = /^\[nova-loc:(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)(?:\|([^|\]]*))?(?:\|(m|y))?\]$/;
+const MUSIC_MARKER_REGEX = /^\[nova-music:([^|\]]*)\|(\d+)\|([^\]]*)\]$/;
+const FILE_MARKER_REGEX = /^\[nova-file:([^|\]]*)\|(\d+)\|([^\]]*)\]$/;
+const CONTACT_MARKER_REGEX = /^\[nova-contact:([^|\]]+)\|([^|\]]+)\|([^|\]]+)\|([^|\]]*)\|([^\]]*)\]$/;
+const VIDEO_CLIP_MARKER_REGEX = /^\[nova-video:([^|\]]*)\|(\d+)(?:\|([^\]]*))?\]$/;
+
+function safeDecodeAttachName(encoded, fallback = 'file') {
+    try {
+        const decoded = decodeURIComponent(String(encoded || '')).trim();
+        return decoded || fallback;
+    } catch (_) {
+        return String(encoded || '').trim() || fallback;
+    }
+}
+
+function parseLocationText(text) {
+    if (typeof text !== 'string') return null;
+    const m = text.trim().match(LOCATION_MARKER_REGEX);
+    if (!m) return null;
+    const lat = Number(m[1]);
+    const lng = Number(m[2]);
+    if (!Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return null;
+    const label = m[3] ? safeDecodeAttachName(m[3], '') : '';
+    const layer = m[4] === 'y' ? 'y' : 'm';
+    return { lat, lng, label, layer };
+}
+
+function parseLocationMessage(msg) {
+    if (!msg || typeof msg.text !== 'string') return null;
+    return parseLocationText(msg.text);
+}
+
+function parseMusicText(text) {
+    if (typeof text !== 'string') return null;
+    const m = text.trim().match(MUSIC_MARKER_REGEX);
+    if (!m) return null;
+    return {
+        name: safeDecodeAttachName(m[1], 'Audio'),
+        size: Number(m[2]) || 0,
+        mime: m[3] || 'audio/mpeg'
+    };
+}
+
+function parseMusicMessage(msg) {
+    if (!msg || typeof msg.text !== 'string' || !isValidAudioDataUrl(msg.audio)) return null;
+    return parseMusicText(msg.text);
+}
+
+function parseFileText(text) {
+    if (typeof text !== 'string') return null;
+    const m = text.trim().match(FILE_MARKER_REGEX);
+    if (!m) return null;
+    return {
+        name: safeDecodeAttachName(m[1], 'Document'),
+        size: Number(m[2]) || 0,
+        mime: m[3] || 'application/octet-stream'
+    };
+}
+
+function parseFileMessage(msg) {
+    if (!msg || typeof msg.text !== 'string' || !isValidAudioDataUrl(msg.audio)) return null;
+    return parseFileText(msg.text);
+}
+
+function parseContactText(text) {
+    if (typeof text !== 'string') return null;
+    const m = text.trim().match(CONTACT_MARKER_REGEX);
+    if (!m) return null;
+    return {
+        uid: m[1],
+        key: m[2],
+        username: m[3],
+        displayName: safeDecodeAttachName(m[4], ''),
+        avatarColor: getSafeAvatarColor(m[5] || 'default')
+    };
+}
+
+function parseContactMessage(msg) {
+    if (!msg || typeof msg.text !== 'string') return null;
+    return parseContactText(msg.text);
+}
+
+function parseVideoClipText(text) {
+    if (typeof text !== 'string') return null;
+    const m = text.trim().match(VIDEO_CLIP_MARKER_REGEX);
+    if (!m) return null;
+    return {
+        mime: m[1] || 'video/webm',
+        duration: Number(m[2]) || 0,
+        caption: m[3] ? safeDecodeAttachName(m[3], '') : ''
+    };
+}
+
+function parseVideoClipMessage(msg) {
+    if (!msg || typeof msg.text !== 'string' || !isValidAudioDataUrl(msg.audio)) return null;
+    return parseVideoClipText(msg.text);
+}
+
+function formatAttachFileSize(bytes) {
+    const n = Math.max(0, Number(bytes) || 0);
+    if (n < 1024) return `${n} B`;
+    if (n < 1024 * 1024) return `${(n / 1024).toFixed(n < 10240 ? 1 : 0)} KB`;
+    return `${(n / (1024 * 1024)).toFixed(2)} MB`;
+}
+
+function getFileExtensionBadge(filename, mime) {
+    const clean = String(filename || '').trim();
+    const dotIdx = clean.lastIndexOf('.');
+    if (dotIdx > 0 && dotIdx < clean.length - 1) {
+        const ext = clean.slice(dotIdx + 1).replace(/[^a-zA-Z0-9]/g, '').toUpperCase().slice(0, 4);
+        if (ext) return ext;
+    }
+    if (typeof mime === 'string' && mime.includes('/')) {
+        const sub = mime.split('/')[1].replace(/[^a-zA-Z0-9]/g, '').toUpperCase().slice(0, 4);
+        if (sub) return sub;
+    }
+    return 'FILE';
+}
+
+function getFileBadgeColorClass(ext) {
+    const e = String(ext || '').toUpperCase();
+    if (e === 'PDF') return 'ext-pdf';
+    if (['ZIP', 'RAR', '7Z', 'TAR', 'GZ'].includes(e)) return 'ext-zip';
+    if (['APK', 'EXE', 'DMG'].includes(e)) return 'ext-apk';
+    if (['MP3', 'WAV', 'M4A', 'OGG', 'AAC', 'FLAC'].includes(e)) return 'ext-audio';
+    if (['MP4', 'MKV', 'MOV', 'WEBM'].includes(e)) return 'ext-video';
+    if (['DOC', 'DOCX', 'TXT', 'MD', 'RTF'].includes(e)) return 'ext-doc';
+    if (['XLS', 'XLSX', 'CSV'].includes(e)) return 'ext-xls';
+    return 'ext-default';
+}
+
+function stripFileExtension(filename) {
+    const clean = String(filename || '').trim();
+    const dotIdx = clean.lastIndexOf('.');
+    if (dotIdx > 0 && dotIdx < clean.length - 1) {
+        return clean.slice(0, dotIdx);
+    }
+    return clean || 'Track';
+}
+
+function base64DataUrlToBlob(dataUrl, targetMime) {
+    const base64Part = String(dataUrl || '').split(',')[1] || '';
+    const binary = atob(base64Part);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i += 1) {
+        bytes[i] = binary.charCodeAt(i);
+    }
+    return new Blob([bytes], { type: targetMime || 'application/octet-stream' });
+}
+
+function downloadWrappedAttachment(audioDataUrl, filename, targetMime, isMusic = false) {
+    if (!isValidAudioDataUrl(audioDataUrl)) return;
+    try {
+        const blob = base64DataUrlToBlob(audioDataUrl, targetMime);
+        const blobUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = blobUrl;
+        a.download = filename || (isMusic ? 'mirori-music.mp3' : 'mirori-file');
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
+        showChatNotice(isMusic ? t('musicDownloadedNotice') : t('fileDownloadedNotice'), true, 2200);
+    } catch (err) {
+        console.error('Download attachment error:', err);
+        showChatNotice('خطا در دانلود فایل.');
+    }
+}
+
+// ==================== حافظه دائمی گالری دستگاه (عکس و فیلم — مستقل از چت‌ها) ====================
+const DEVICE_GALLERY_IDB_NAME = 'miroriDeviceGalleryDB';
+const DEVICE_GALLERY_IDB_STORE = 'media';
+let deviceGalleryItems = [];
+let deviceGalleryLoaded = false;
+
+function openDeviceGalleryIdb() {
+    return new Promise((resolve, reject) => {
+        if (typeof indexedDB === 'undefined') {
+            reject(new Error('NO_IDB'));
+            return;
+        }
+        const req = indexedDB.open(DEVICE_GALLERY_IDB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+            const idb = e.target.result;
+            if (!idb.objectStoreNames.contains(DEVICE_GALLERY_IDB_STORE)) {
+                idb.createObjectStore(DEVICE_GALLERY_IDB_STORE, { keyPath: 'id' });
+            }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+    });
+}
+
+async function loadDeviceGalleryItems() {
+    if (deviceGalleryLoaded) return deviceGalleryItems;
+    try {
+        const idb = await openDeviceGalleryIdb();
+        const items = await new Promise((resolve, reject) => {
+            const tx = idb.transaction(DEVICE_GALLERY_IDB_STORE, 'readonly');
+            const req = tx.objectStore(DEVICE_GALLERY_IDB_STORE).getAll();
+            req.onsuccess = () => resolve(req.result || []);
+            req.onerror = () => reject(req.error);
+        });
+        deviceGalleryItems = items.sort((a, b) => (b.addedAt || 0) - (a.addedAt || 0)).slice(0, 60);
+        deviceGalleryLoaded = true;
+    } catch (_) {
+        deviceGalleryLoaded = true;
+    }
+    return deviceGalleryItems;
+}
+
+async function saveDeviceGalleryItem(item) {
+    deviceGalleryItems = [item, ...deviceGalleryItems.filter((x) => x.id !== item.id)].slice(0, 60);
+    try {
+        const idb = await openDeviceGalleryIdb();
+        await new Promise((resolve, reject) => {
+            const tx = idb.transaction(DEVICE_GALLERY_IDB_STORE, 'readwrite');
+            tx.objectStore(DEVICE_GALLERY_IDB_STORE).put(item);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+        });
+    } catch (_) {}
+}
+
+function captureVideoThumbnailAndDuration(blob) {
+    return new Promise((resolve) => {
+        const url = URL.createObjectURL(blob);
+        const vid = document.createElement('video');
+        vid.muted = true;
+        vid.playsInline = true;
+        vid.preload = 'metadata';
+        let settled = false;
+        const finish = (thumb, dur) => {
+            if (settled) return;
+            settled = true;
+            try { URL.revokeObjectURL(url); } catch (_) {}
+            resolve({ thumb, duration: Number.isFinite(dur) && dur > 0 ? Math.round(dur) : 0 });
+        };
+        const timer = setTimeout(() => finish('', 0), 3500);
+        vid.onloadedmetadata = () => {
+            try {
+                vid.currentTime = Math.min(0.25, (vid.duration || 0) / 3);
+            } catch (_) {
+                clearTimeout(timer);
+                finish('', vid.duration);
+            }
+        };
+        vid.onseeked = () => {
+            clearTimeout(timer);
+            try {
+                const canvas = document.createElement('canvas');
+                const w = Math.min(320, vid.videoWidth || 320);
+                const h = Math.max(1, Math.round(w * ((vid.videoHeight || 320) / (vid.videoWidth || 320))));
+                canvas.width = w;
+                canvas.height = h;
+                canvas.getContext('2d').drawImage(vid, 0, 0, w, h);
+                finish(canvas.toDataURL('image/jpeg', 0.7), vid.duration);
+            } catch (_) {
+                finish('', vid.duration);
+            }
+        };
+        vid.onerror = () => { clearTimeout(timer); finish('', 0); };
+        vid.src = url;
+    });
+}
+
+// ==================== حافظه دائمی موزیک‌ها در IndexedDB ====================
+const MUSIC_IDB_NAME = 'miroriMusicLibDB';
+const MUSIC_IDB_STORE = 'tracks';
+let localMusicLibrary = [];
+let musicLibraryLoaded = false;
+
+function openMusicIdb() {
+    return new Promise((resolve, reject) => {
+        if (typeof indexedDB === 'undefined') {
+            reject(new Error('NO_IDB'));
+            return;
+        }
+        const req = indexedDB.open(MUSIC_IDB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+            const idb = e.target.result;
+            if (!idb.objectStoreNames.contains(MUSIC_IDB_STORE)) {
+                idb.createObjectStore(MUSIC_IDB_STORE, { keyPath: 'id' });
+            }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+    });
+}
+
+async function loadLocalMusicLibrary() {
+    if (musicLibraryLoaded) return localMusicLibrary;
+    try {
+        const idb = await openMusicIdb();
+        const items = await new Promise((resolve, reject) => {
+            const tx = idb.transaction(MUSIC_IDB_STORE, 'readonly');
+            const req = tx.objectStore(MUSIC_IDB_STORE).getAll();
+            req.onsuccess = () => resolve(req.result || []);
+            req.onerror = () => reject(req.error);
+        });
+        localMusicLibrary = items.sort((a, b) => (b.addedAt || 0) - (a.addedAt || 0));
+        musicLibraryLoaded = true;
+    } catch (_) {
+        musicLibraryLoaded = true;
+    }
+    return localMusicLibrary;
+}
+
+async function saveTrackToMusicLibrary(track) {
+    localMusicLibrary = [track, ...localMusicLibrary.filter((x) => x.id !== track.id)].slice(0, 40);
+    try {
+        const idb = await openMusicIdb();
+        await new Promise((resolve, reject) => {
+            const tx = idb.transaction(MUSIC_IDB_STORE, 'readwrite');
+            tx.objectStore(MUSIC_IDB_STORE).put(track);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+        });
+    } catch (_) {}
+}
+
+async function removeTrackFromMusicLibrary(trackId) {
+    localMusicLibrary = localMusicLibrary.filter((x) => x.id !== trackId);
+    try {
+        const idb = await openMusicIdb();
+        await new Promise((resolve, reject) => {
+            const tx = idb.transaction(MUSIC_IDB_STORE, 'readwrite');
+            tx.objectStore(MUSIC_IDB_STORE).delete(trackId);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+        });
+    } catch (_) {}
+}
+
+// ==================== نقشه HD رِتینا (Google Maps 2x + CartoDB Voyager 2x Fallback) ====================
+function latLngToWorldTile(lat, lng, zoom) {
+    const n = Math.pow(2, zoom);
+    const x = ((lng + 180) / 360) * n;
+    const latRad = (lat * Math.PI) / 180;
+    const y = ((1 - Math.log(Math.tan(latRad) + 1 / Math.cos(latRad)) / Math.PI) / 2) * n;
+    return { x, y, n };
+}
+
+function renderHdMapGrid(container, lat, lng, zoom = 16, layer = 'm') {
+    if (!container) return;
+    container.textContent = '';
+
+    const { x, y, n } = latLngToWorldTile(lat, lng, zoom);
+    const centerTileX = Math.floor(x);
+    const centerTileY = Math.floor(y);
+    const fracX = x - centerTileX;
+    const fracY = y - centerTileY;
+    const tileSize = 256;
+
+    const plane = document.createElement('div');
+    plane.className = 'tg-hd-map-plane';
+    const offsetX = Math.round(-(1 + fracX) * tileSize);
+    const offsetY = Math.round(-(1 + fracY) * tileSize);
+    plane.style.transform = `translate3d(${offsetX}px, ${offsetY}px, 0)`;
+
+    const langParam = isEnglish() ? 'en' : 'fa';
+    const subdomains = ['mt0', 'mt1', 'mt2', 'mt3'];
+
+    for (let dy = -1; dy <= 1; dy += 1) {
+        for (let dx = -1; dx <= 1; dx += 1) {
+            const tx = ((centerTileX + dx) % n + n) % n;
+            const ty = centerTileY + dy;
+            if (ty < 0 || ty >= n) continue;
+
+            const img = document.createElement('img');
+            img.className = 'tg-hd-map-tile';
+            img.width = tileSize;
+            img.height = tileSize;
+            img.style.left = `${(dx + 1) * tileSize}px`;
+            img.style.top = `${(dy + 1) * tileSize}px`;
+            img.alt = '';
+            img.decoding = 'async';
+            img.referrerPolicy = 'no-referrer';
+            img.draggable = false;
+
+            const sub = subdomains[Math.abs(tx + ty) % subdomains.length];
+            const googleUrl = `https://${sub}.google.com/vt/lyrs=${layer}&hl=${langParam}&x=${tx}&y=${ty}&z=${zoom}&scale=2`;
+            const cartoUrl = `https://a.basemaps.cartocdn.com/rastertiles/voyager/${zoom}/${tx}/${ty}@2x.png`;
+
+            img.dataset.fallbackStage = '0';
+            img.onerror = function () {
+                if (this.dataset.fallbackStage === '0') {
+                    this.dataset.fallbackStage = '1';
+                    this.src = cartoUrl;
+                } else {
+                    this.style.opacity = '0';
+                }
+            };
+            img.src = googleUrl;
+            plane.appendChild(img);
+        }
+    }
+
+    container.appendChild(plane);
+}
+
+// ==================== دوربین زنده تلگرامی (کاشی داخل شیت + دوربین تمام‌صفحه عکس/فیلم) ====================
+let attachCamStream = null;
+let attachCamFacing = 'environment';
+let attachCamHasAudio = false;
+let attachCamRecorder = null;
+let attachCamChunks = [];
+let attachCamRecTimer = null;
+let attachCamRecStartMs = 0;
+let attachCamHoldTimer = null;
+let attachCamHoldingVideo = false;
+let attachCamPointerDown = false;
+let attachCamSessionToken = 0;
+const ATTACH_CAM_MAX_VIDEO_SEC = 15;
+const ATTACH_CAM_RING_CIRC = 2 * Math.PI * 40;
+
+function stopAttachCameraStream() {
+    attachCamSessionToken += 1;
+    clearAttachCamTimers();
+    if (attachCamRecorder && attachCamRecorder.state !== 'inactive') {
+        try { attachCamRecorder.stop(); } catch (_) {}
+    }
+    attachCamRecorder = null;
+    attachCamChunks = [];
+    if (attachCamStream) {
+        attachCamStream.getTracks().forEach((tr) => {
+            try { tr.stop(); } catch (_) {}
+        });
+        attachCamStream = null;
+    }
+    attachCamHasAudio = false;
+    const tileVid = document.getElementById('tg-cam-tile-video');
+    if (tileVid) tileVid.srcObject = null;
+    const fsVid = document.getElementById('tg-fscam-video');
+    if (fsVid) fsVid.srcObject = null;
+}
+
+function clearAttachCamTimers() {
+    if (attachCamHoldTimer) {
+        clearTimeout(attachCamHoldTimer);
+        attachCamHoldTimer = null;
+    }
+    if (attachCamRecTimer) {
+        clearInterval(attachCamRecTimer);
+        attachCamRecTimer = null;
+    }
+    attachCamHoldingVideo = false;
+    attachCamPointerDown = false;
+}
+
+async function startAttachLiveCamera(needAudio = false) {
+    if (!navigator.mediaDevices?.getUserMedia) return null;
+    if (attachCamStream && (!needAudio || attachCamHasAudio)) {
+        attachStreamToVisibleCameraViews();
+        return attachCamStream;
+    }
+
+    const token = ++attachCamSessionToken;
+    if (attachCamStream) {
+        attachCamStream.getTracks().forEach((tr) => { try { tr.stop(); } catch (_) {} });
+        attachCamStream = null;
+    }
+
+    const videoConstraint = {
+        facingMode: { ideal: attachCamFacing },
+        width: { ideal: 1280 },
+        height: { ideal: 720 }
+    };
+
+    let stream = null;
+    try {
+        stream = await navigator.mediaDevices.getUserMedia({
+            video: videoConstraint,
+            audio: needAudio
+        });
+    } catch (_) {
+        try {
+            stream = await navigator.mediaDevices.getUserMedia({
+                video: true,
+                audio: needAudio
+            });
+        } catch (err2) {
+            if (needAudio) {
+                try {
+                    stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+                } catch (_) {
+                    return null;
+                }
+            } else {
+                return null;
+            }
+        }
+    }
+
+    if (token !== attachCamSessionToken || (!isAttachMenuOpen() && !isFullscreenAttachCameraOpen())) {
+        stream.getTracks().forEach((tr) => { try { tr.stop(); } catch (_) {} });
+        return null;
+    }
+
+    attachCamStream = stream;
+    attachCamHasAudio = stream.getAudioTracks().length > 0;
+    attachStreamToVisibleCameraViews();
+    return stream;
+}
+
+function attachStreamToVisibleCameraViews() {
+    if (!attachCamStream) return;
+    const isMirror = attachCamFacing === 'user';
+
+    const tileVid = document.getElementById('tg-cam-tile-video');
+    if (tileVid && isAttachMenuOpen() && activeAttachTab === 'gallery') {
+        if (tileVid.srcObject !== attachCamStream) tileVid.srcObject = attachCamStream;
+        tileVid.classList.toggle('is-mirrored', isMirror);
+        tileVid.play().catch(() => {});
+        const tileWrap = tileVid.closest('.tg-camera-live-tile');
+        if (tileWrap) tileWrap.classList.add('is-live');
+    }
+
+    const fsVid = document.getElementById('tg-fscam-video');
+    if (fsVid && isFullscreenAttachCameraOpen()) {
+        if (fsVid.srcObject !== attachCamStream) fsVid.srcObject = attachCamStream;
+        fsVid.classList.toggle('is-mirrored', isMirror);
+        fsVid.play().catch(() => {});
+    }
+}
+
+function isFullscreenAttachCameraOpen() {
+    const fs = document.getElementById('tg-fullscreen-camera');
+    return Boolean(fs && !fs.classList.contains('hidden'));
+}
+
+window.openFullscreenAttachCamera = async function () {
+    const fs = document.getElementById('tg-fullscreen-camera');
+    if (!fs) return;
+    const wasHidden = fs.classList.contains('hidden');
+    fs.classList.remove('hidden');
+    resetFullscreenCameraShutterUI();
+    if (wasHidden) pushOverlayHistory('fs-camera');
+
+    const stream = await startAttachLiveCamera(false);
+    if (!stream) {
+        showChatNotice(t('cameraUnavailableNotice'));
+        closeFullscreenAttachCamera();
+        return;
+    }
+    attachStreamToVisibleCameraViews();
+    initFullscreenShutterListeners();
+};
+
+window.closeFullscreenAttachCamera = function (instant = false, keepStreamForSheet = true) {
+    const fs = document.getElementById('tg-fullscreen-camera');
+    clearAttachCamTimers();
+    if (attachCamRecorder && attachCamRecorder.state !== 'inactive') {
+        try {
+            attachCamRecorder.onstop = null;
+            attachCamRecorder.stop();
+        } catch (_) {}
+    }
+    attachCamRecorder = null;
+    attachCamChunks = [];
+    resetFullscreenCameraShutterUI();
+
+    if (!fs) return;
+    const wasOpen = !fs.classList.contains('hidden');
+    fs.classList.add('hidden');
+    const fsVid = document.getElementById('tg-fscam-video');
+    if (fsVid) fsVid.srcObject = null;
+
+    if (keepStreamForSheet && isAttachMenuOpen() && activeAttachTab === 'gallery') {
+        attachStreamToVisibleCameraViews();
+    } else {
+        stopAttachCameraStream();
+    }
+    if (wasOpen) popOverlayHistoryIfManual(instant);
+};
+
+window.flipAttachCamera = async function () {
+    if (attachCamHoldingVideo) return;
+    attachCamFacing = attachCamFacing === 'environment' ? 'user' : 'environment';
+    const flipBtn = document.getElementById('tg-fscam-flip-btn');
+    if (flipBtn) flipBtn.classList.toggle('is-flipped');
+    triggerHaptic(10);
+    await startAttachLiveCamera(attachCamHasAudio);
+};
+
+function resetFullscreenCameraShutterUI() {
+    const btn = document.getElementById('tg-fscam-shutter-btn');
+    const timerBox = document.getElementById('tg-fscam-timer');
+    const ring = document.getElementById('tg-fscam-ring-prog');
+    const hint = document.getElementById('tg-fscam-hint');
+    if (btn) btn.classList.remove('is-recording');
+    if (timerBox) timerBox.classList.add('hidden');
+    if (hint) hint.classList.remove('hidden');
+    if (ring) {
+        ring.style.strokeDasharray = `${ATTACH_CAM_RING_CIRC}`;
+        ring.style.strokeDashoffset = `${ATTACH_CAM_RING_CIRC}`;
+    }
+}
+
+function captureFullscreenCameraPhoto() {
+    const fsVid = document.getElementById('tg-fscam-video');
+    if (!fsVid || !fsVid.videoWidth || !fsVid.videoHeight) return;
+
+    const flash = document.getElementById('tg-fscam-flash');
+    if (flash) {
+        flash.classList.remove('is-flashing');
+        void flash.offsetWidth;
+        flash.classList.add('is-flashing');
+    }
+    triggerHaptic(16);
+
+    const maxSide = 1200;
+    const scale = Math.min(1, maxSide / Math.max(fsVid.videoWidth, fsVid.videoHeight));
+    const w = Math.max(1, Math.round(fsVid.videoWidth * scale));
+    const h = Math.max(1, Math.round(fsVid.videoHeight * scale));
+
+    const canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext('2d');
+    if (attachCamFacing === 'user') {
+        ctx.translate(w, 0);
+        ctx.scale(-1, 1);
+    }
+    ctx.drawImage(fsVid, 0, 0, w, h);
+
+    let dataUrl = canvas.toDataURL('image/jpeg', 0.8);
+    if (dataUrl.length > MAX_IMAGE_DATA_URL_LENGTH) {
+        dataUrl = canvas.toDataURL('image/jpeg', 0.6);
+    }
+    if (dataUrl.length > MAX_IMAGE_DATA_URL_LENGTH) {
+        const c2 = document.createElement('canvas');
+        c2.width = Math.round(w * 0.72);
+        c2.height = Math.round(h * 0.72);
+        c2.getContext('2d').drawImage(canvas, 0, 0, c2.width, c2.height);
+        dataUrl = c2.toDataURL('image/jpeg', 0.52);
+    }
+
+    setTimeout(() => {
+        closeFullscreenAttachCamera(true, false);
+        closeAttachSheet(true);
+        openImagePreviewModal(dataUrl);
+    }, 150);
+}
+
+async function startFullscreenCameraVideoRecord() {
+    if (!isFullscreenAttachCameraOpen()) return;
+    attachCamHoldingVideo = true;
+    triggerHaptic(20);
+
+    // اطمینان از فعال بودن صدا برای ضبط فیلم
+    if (!attachCamHasAudio) {
+        await startAttachLiveCamera(true);
+    }
+    if (!attachCamStream || !attachCamHoldingVideo || !isFullscreenAttachCameraOpen()) return;
+
+    const btn = document.getElementById('tg-fscam-shutter-btn');
+    const timerBox = document.getElementById('tg-fscam-timer');
+    const timerText = document.getElementById('tg-fscam-timer-text');
+    const ring = document.getElementById('tg-fscam-ring-prog');
+    const hint = document.getElementById('tg-fscam-hint');
+
+    if (btn) btn.classList.add('is-recording');
+    if (timerBox) timerBox.classList.remove('hidden');
+    if (hint) hint.classList.add('hidden');
+    if (timerText) timerText.textContent = '00:00';
+
+    attachCamChunks = [];
+    const mime = getSupportedVideoNoteMimeType();
+    try {
+        const opts = mime
+            ? { mimeType: mime, videoBitsPerSecond: 300000, audioBitsPerSecond: 48000 }
+            : { videoBitsPerSecond: 300000, audioBitsPerSecond: 48000 };
+        attachCamRecorder = new MediaRecorder(attachCamStream, opts);
+    } catch (_) {
+        try {
+            attachCamRecorder = new MediaRecorder(attachCamStream);
+        } catch (err) {
+            console.error('Camera video recorder error:', err);
+            attachCamHoldingVideo = false;
+            resetFullscreenCameraShutterUI();
+            return;
+        }
+    }
+
+    attachCamRecStartMs = Date.now();
+    attachCamRecorder.ondataavailable = (e) => {
+        if (e.data && e.data.size > 0) attachCamChunks.push(e.data);
+    };
+
+    attachCamRecorder.onstop = () => {
+        const chunks = attachCamChunks.slice();
+        const elapsedSec = Math.max(1, Math.round((Date.now() - attachCamRecStartMs) / 1000));
+        const recMime = (attachCamRecorder?.mimeType || mime || 'video/webm').split(';')[0];
+        attachCamRecorder = null;
+        attachCamChunks = [];
+        clearAttachCamTimers();
+        resetFullscreenCameraShutterUI();
+
+        if (chunks.length === 0) return;
+        const blob = new Blob(chunks, { type: recMime });
+        closeFullscreenAttachCamera(true, false);
+        closeAttachSheet(true);
+        openVideoPreviewModal(blob, recMime, elapsedSec);
+    };
+
+    attachCamRecorder.start(250);
+
+    attachCamRecTimer = setInterval(() => {
+        const elapsedMs = Date.now() - attachCamRecStartMs;
+        const elapsedSec = Math.floor(elapsedMs / 1000);
+        if (timerText) timerText.textContent = formatVoiceDuration(elapsedSec);
+        if (ring) {
+            const ratio = Math.min(1, elapsedMs / (ATTACH_CAM_MAX_VIDEO_SEC * 1000));
+            ring.style.strokeDashoffset = `${ATTACH_CAM_RING_CIRC * (1 - ratio)}`;
+        }
+        if (elapsedMs >= ATTACH_CAM_MAX_VIDEO_SEC * 1000) {
+            stopFullscreenCameraVideoRecord();
+        }
+    }, 60);
+}
+
+function stopFullscreenCameraVideoRecord() {
+    if (attachCamRecTimer) {
+        clearInterval(attachCamRecTimer);
+        attachCamRecTimer = null;
+    }
+    attachCamHoldingVideo = false;
+    if (attachCamRecorder && attachCamRecorder.state !== 'inactive') {
+        try { attachCamRecorder.stop(); } catch (_) {}
+    }
+}
+
+let fsShutterBound = false;
+function initFullscreenShutterListeners() {
+    if (fsShutterBound) return;
+    const btn = document.getElementById('tg-fscam-shutter-btn');
+    if (!btn) return;
+    fsShutterBound = true;
+
+    btn.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        attachCamPointerDown = true;
+        attachCamHoldingVideo = false;
+        if (attachCamHoldTimer) clearTimeout(attachCamHoldTimer);
+        attachCamHoldTimer = setTimeout(() => {
+            attachCamHoldTimer = null;
+            if (!attachCamPointerDown) return;
+            startFullscreenCameraVideoRecord();
+        }, 250);
+    });
+
+    const onRelease = (e) => {
+        if (!attachCamPointerDown) return;
+        e.preventDefault();
+        attachCamPointerDown = false;
+        if (attachCamHoldTimer) {
+            clearTimeout(attachCamHoldTimer);
+            attachCamHoldTimer = null;
+            if (!attachCamHoldingVideo) {
+                captureFullscreenCameraPhoto();
+            }
+            return;
+        }
+        if (attachCamHoldingVideo) {
+            stopFullscreenCameraVideoRecord();
+        }
+    };
+
+    btn.addEventListener('pointerup', onRelease);
+    btn.addEventListener('pointercancel', onRelease);
+    btn.addEventListener('contextmenu', (e) => e.preventDefault());
+}
+
+// ==================== پیش‌نمایش و ارسال ویدیو در چت ====================
+let pendingVideoPreview = null;
+
+function openVideoPreviewModal(blob, mime, durationSec) {
+    const modal = document.getElementById('video-preview-modal');
+    const vidEl = document.getElementById('video-preview-el');
+    const capEl = document.getElementById('video-caption-input');
+    if (!modal || !vidEl || !blob) return;
+
+    if (pendingVideoPreview?.blobUrl) {
+        try { URL.revokeObjectURL(pendingVideoPreview.blobUrl); } catch (_) {}
+    }
+
+    const blobUrl = URL.createObjectURL(blob);
+    pendingVideoPreview = {
+        blob,
+        blobUrl,
+        mime: (mime || blob.type || 'video/webm').split(';')[0],
+        duration: Math.max(1, Math.round(Number(durationSec) || 1))
+    };
+
+    vidEl.src = blobUrl;
+    vidEl.currentTime = 0;
+    if (capEl) capEl.value = '';
+    const wasHidden = modal.classList.contains('hidden');
+    openAnimatedModal(modal);
+    if (wasHidden) pushOverlayHistory('video-preview');
+}
+
+window.closeVideoPreviewModal = function (instant = false) {
+    const modal = document.getElementById('video-preview-modal');
+    const vidEl = document.getElementById('video-preview-el');
+    if (vidEl) {
+        try { vidEl.pause(); } catch (_) {}
+        vidEl.src = '';
+    }
+    if (pendingVideoPreview?.blobUrl) {
+        try { URL.revokeObjectURL(pendingVideoPreview.blobUrl); } catch (_) {}
+    }
+    pendingVideoPreview = null;
+    if (!modal) return;
+    const wasOpen = !modal.classList.contains('hidden') && !modal.classList.contains('is-closing');
+    closeAnimatedModal(modal, instant);
+    if (wasOpen) popOverlayHistoryIfManual(instant);
+};
+
+window.confirmSendPreviewVideo = async function (event) {
+    if (event) event.preventDefault();
+    if (!pendingVideoPreview || !currentUser || !firebaseReady || !activeRoomId) {
+        closeVideoPreviewModal();
+        return;
+    }
+
+    const sendBtn = document.getElementById('confirm-send-video-btn');
+    const item = { ...pendingVideoPreview };
+    const caption = (document.getElementById('video-caption-input')?.value || '').trim().replace(/[|\[\]]/g, '').slice(0, 140);
+    const roomAtSend = activeRoomId;
+    const targetAtSend = activeTargetUser;
+    const replyData = replyingToMessage ? { ...replyingToMessage } : null;
+
+    if (sendBtn) sendBtn.disabled = true;
+    showChatNotice(t('sendingVideoNotice'), true, 0);
+
+    try {
+        const rawDataUrl = await readBlobAsDataUrl(item.blob);
+        const base64Body = String(rawDataUrl || '').split(',')[1] || '';
+        const wrappedUrl = `data:audio/webm;base64,${base64Body}`;
+
+        if (!base64Body || wrappedUrl.length > MAX_AUDIO_DATA_URL_LENGTH) {
+            throw new Error('VIDEO_TOO_LARGE');
+        }
+
+        const safeMime = (item.mime || 'video/webm').replace(/[|\[\]]/g, '').slice(0, 48);
+        const marker = caption
+            ? `[nova-video:${safeMime}|${item.duration}|${encodeURIComponent(caption)}]`
+            : `[nova-video:${safeMime}|${item.duration}]`;
+
+        const timeStr = getCurrentTime();
+        const payload = {
+            text: marker,
+            audio: wrappedUrl,
+            audioDuration: item.duration,
+            senderUid: currentUser.uid,
+            senderKey: currentUser.key,
+            senderName: currentUser.username,
+            time: timeStr,
+            timestamp: fb.serverTimestamp()
+        };
+        if (replyData) payload.replyTo = replyData;
+
+        await fb.push(fb.ref(db, `messages/${roomAtSend}`), payload);
+        playChatSound('send');
+        const previewText = caption ? `${t('videoClipLabel')}: ${caption}` : t('videoClipLabel');
+        if (isPrivateRoom(roomAtSend) && targetAtSend) {
+            syncPrivateChatContacts(targetAtSend, previewText, timeStr);
+        } else if (isGroupRoom(roomAtSend)) {
+            updateGroupLastMessage(roomAtSend, previewText, timeStr);
+        }
+        cancelReplyMessage();
+        closeVideoPreviewModal();
+        hideChatNotice();
+    } catch (err) {
+        console.error('Send video clip error:', err);
+        if (err?.message === 'VIDEO_TOO_LARGE') {
+            showChatNotice(t('videoClipTooLargeNotice'));
+        } else {
+            showChatNotice('خطا در ارسال ویدیو! اتصال اینترنت را بررسی کنید.');
+        }
+    } finally {
+        if (sendBtn) sendBtn.disabled = false;
+    }
+};
+
+function createTelegramVideoClipCard(msgId, msg, meta) {
+    const wrap = document.createElement('div');
+    wrap.className = 'tg-video-clip-card';
+
+    const mediaBox = document.createElement('div');
+    mediaBox.className = 'tg-video-clip-box';
+
+    const videoEl = document.createElement('video');
+    videoEl.playsInline = true;
+    videoEl.controls = true;
+    videoEl.preload = 'metadata';
+    videoEl.src = getVideoNoteObjectUrl(msgId, msg.audio, meta.mime);
+
+    const durBadge = document.createElement('span');
+    durBadge.className = 'tg-video-clip-dur';
+    durBadge.setAttribute('dir', 'ltr');
+    durBadge.textContent = formatVoiceDuration(meta.duration || msg.audioDuration || 0);
+
+    videoEl.addEventListener('play', () => durBadge.classList.add('hidden'));
+    videoEl.addEventListener('pause', () => durBadge.classList.remove('hidden'));
+    videoEl.addEventListener('ended', () => durBadge.classList.remove('hidden'));
+
+    mediaBox.append(videoEl, durBadge);
+    wrap.appendChild(mediaBox);
+
+    if (meta.caption) {
+        const capP = document.createElement('p');
+        capP.className = 'tg-video-clip-caption';
+        renderTextWithLinks(capP, meta.caption);
+        wrap.appendChild(capP);
+    }
+
+    return wrap;
+}
+
+// ==================== کنترل شیت پیوست سبک تلگرام ====================
+let activeAttachTab = 'gallery';
+let attachMusicPreviewAudio = null;
+let attachMusicPreviewId = null;
+let pendingGpsCoords = null;
+let activeLocationMapLayer = 'm';
+
+function stopAttachMusicPreview() {
+    if (attachMusicPreviewAudio) {
+        try { attachMusicPreviewAudio.pause(); } catch (_) {}
+        attachMusicPreviewAudio.src = '';
+        attachMusicPreviewAudio = null;
+    }
+    attachMusicPreviewId = null;
+    document.querySelectorAll('.tg-music-sheet-play.is-playing').forEach((btn) => {
+        btn.classList.remove('is-playing');
+        btn.textContent = '';
+        btn.appendChild(createVoiceSvgIcon('play'));
+    });
+}
+
+function isAttachMenuOpen() {
+    const sheet = document.getElementById('tg-attach-sheet');
+    return Boolean(sheet && !sheet.classList.contains('hidden') && !sheet.classList.contains('is-closing'));
+}
+
+window.openAttachSheet = function (initialTab = 'gallery') {
+    if (!currentUser || !firebaseReady) return;
+    if (isPrivateRoom(activeRoomId) && activeTargetUser && (blockedUsersMap[activeTargetUser.uid] || isBlockedByTarget)) {
+        showChatNotice(t('cannotSendBlocked'));
+        return;
+    }
+    const sheet = document.getElementById('tg-attach-sheet');
+    const btn = document.getElementById('attach-menu-btn');
+    if (!sheet) return;
+
+    if (emojiPicker) emojiPicker.classList.add('hidden');
+    const wasHidden = sheet.classList.contains('hidden');
+    if (btn) btn.classList.add('is-open');
+
+    openAnimatedModal(sheet);
+    switchAttachTab(initialTab);
+    triggerHaptic(10);
+    if (wasHidden) pushOverlayHistory('attach-sheet');
+};
+
+window.closeAttachSheet = function (instant = false) {
+    stopAttachMusicPreview();
+    if (!isFullscreenAttachCameraOpen()) {
+        stopAttachCameraStream();
+    }
+    const sheet = document.getElementById('tg-attach-sheet');
+    const btn = document.getElementById('attach-menu-btn');
+    if (btn) btn.classList.remove('is-open');
+    if (!sheet) return;
+    const wasOpen = !sheet.classList.contains('hidden') && !sheet.classList.contains('is-closing');
+    closeAnimatedModal(sheet, instant);
+    if (wasOpen) popOverlayHistoryIfManual(instant);
+};
+
+window.closeAttachMenu = window.closeAttachSheet;
+window.closeLocationModal = window.closeAttachSheet;
+
+window.toggleAttachMenu = function () {
+    if (isAttachMenuOpen()) {
+        closeAttachSheet();
+    } else {
+        openAttachSheet('gallery');
+    }
+};
+
+window.switchAttachTab = function (tab) {
+    const valid = ['gallery', 'file', 'location', 'music', 'contact'];
+    const nextTab = valid.includes(tab) ? tab : 'gallery';
+    activeAttachTab = nextTab;
+
+    if (nextTab !== 'music') stopAttachMusicPreview();
+    if (nextTab !== 'gallery' && !isFullscreenAttachCameraOpen()) {
+        stopAttachCameraStream();
+    }
+
+    const titleMap = {
+        gallery: 'attachGalleryTitle',
+        file: 'attachFileTitle',
+        location: 'attachLocationTitle',
+        music: 'attachMusicTitle',
+        contact: 'attachContactTitle'
+    };
+    const titleEl = document.getElementById('tg-attach-sheet-title');
+    if (titleEl) titleEl.textContent = t(titleMap[nextTab]);
+
+    const importBtn = document.getElementById('tg-gallery-import-btn');
+    if (importBtn) importBtn.classList.toggle('hidden', nextTab !== 'gallery');
+
+    valid.forEach((key) => {
+        const panel = document.getElementById(`attach-panel-${key}`);
+        if (panel) panel.classList.toggle('hidden', key !== nextTab);
+    });
+
+    document.querySelectorAll('.tg-attach-tab[data-attach-tab]').forEach((btn) => {
+        const active = btn.dataset.attachTab === nextTab;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-selected', String(active));
+    });
+
+    if (nextTab === 'gallery') {
+        loadDeviceGalleryItems().then(() => {
+            renderAttachGalleryGrid();
+            startAttachLiveCamera(false);
+        });
+    } else if (nextTab === 'file') {
+        renderAttachRecentFiles();
+    } else if (nextTab === 'location') {
+        if (!pendingGpsCoords) {
+            requestCurrentGpsLocation();
+        } else {
+            renderPickerHdMap();
+        }
+    } else if (nextTab === 'music') {
+        loadLocalMusicLibrary().then(() => renderAttachMusicList());
+    } else if (nextTab === 'contact') {
+        renderAttachContactsList();
+    }
+};
+
+// -------------------- تب ۱: دوربین زنده + گالری عکس و فیلم دستگاه --------------------
+window.openDeviceGalleryPicker = function () {
+    document.getElementById('gallery-media-input')?.click();
+};
+
+window.handleGalleryMediaImport = async function (event) {
+    const files = Array.from(event.target.files || []);
+    event.target.value = '';
+    if (files.length === 0) return;
+
+    let added = 0;
+    for (const file of files.slice(0, 20)) {
+        try {
+            if (file.type.startsWith('image/')) {
+                if (file.size > MAX_RAW_IMAGE_BYTES) continue;
+                const compressed = await compressImageForChat(file);
+                const item = {
+                    id: `gal_img_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+                    type: 'image',
+                    name: file.name || 'photo.jpg',
+                    mime: 'image/jpeg',
+                    size: file.size,
+                    dataUrl: compressed,
+                    addedAt: Date.now()
+                };
+                await saveDeviceGalleryItem(item);
+                added += 1;
+            } else if (file.type.startsWith('video/')) {
+                const { thumb, duration } = await captureVideoThumbnailAndDuration(file);
+                const item = {
+                    id: `gal_vid_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+                    type: 'video',
+                    name: file.name || 'video.mp4',
+                    mime: (file.type || 'video/mp4').split(';')[0],
+                    size: file.size,
+                    duration,
+                    thumbUrl: thumb,
+                    blob: file,
+                    addedAt: Date.now()
+                };
+                await saveDeviceGalleryItem(item);
+                added += 1;
+            }
+        } catch (err) {
+            console.error('Gallery import item error:', err);
+        }
+    }
+
+    if (added > 0) {
+        showChatNotice(`${formatNum(added)} ${t('galleryAddedNotice')}`, true, 2200);
+        if (isAttachMenuOpen() && activeAttachTab === 'gallery') {
+            renderAttachGalleryGrid();
+            attachStreamToVisibleCameraViews();
+        }
+    }
+};
+
+function renderAttachGalleryGrid() {
+    const grid = document.getElementById('tg-gallery-grid');
+    if (!grid) return;
+    grid.textContent = '';
+
+    // کاشی ۱ دقیقاً مثل تلگرام: پیش‌نمایش زنده دوربین (با یک کلیک تمام‌صفحه می‌شود)
+    const camTile = document.createElement('button');
+    camTile.type = 'button';
+    camTile.className = 'tg-gallery-tile tg-camera-live-tile';
+    camTile.setAttribute('aria-label', 'Camera');
+
+    const camVid = document.createElement('video');
+    camVid.id = 'tg-cam-tile-video';
+    camVid.className = 'tg-cam-tile-video';
+    camVid.autoplay = true;
+    camVid.muted = true;
+    camVid.playsInline = true;
+
+    const camOverlay = document.createElement('span');
+    camOverlay.className = 'tg-cam-tile-icon';
+    camOverlay.innerHTML = '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>';
+
+    camTile.append(camVid, camOverlay);
+    camTile.addEventListener('click', () => openFullscreenAttachCamera());
+    grid.appendChild(camTile);
+
+    if (deviceGalleryItems.length === 0) {
+        const emptyBtn = document.createElement('button');
+        emptyBtn.type = 'button';
+        emptyBtn.className = 'tg-gallery-empty-tile';
+        emptyBtn.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" ry="3"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>';
+        const lbl = document.createElement('span');
+        lbl.textContent = t('galleryEmptyTapHint');
+        emptyBtn.appendChild(lbl);
+        emptyBtn.addEventListener('click', () => openDeviceGalleryPicker());
+        grid.appendChild(emptyBtn);
+        return;
+    }
+
+    const frag = document.createDocumentFragment();
+    deviceGalleryItems.forEach((item) => {
+        const tile = document.createElement('button');
+        tile.type = 'button';
+        tile.className = 'tg-gallery-tile';
+
+        if (item.type === 'video') {
+            if (item.thumbUrl) {
+                const img = document.createElement('img');
+                img.src = item.thumbUrl;
+                img.alt = '';
+                img.loading = 'lazy';
+                tile.appendChild(img);
+            } else {
+                tile.classList.add('tg-gallery-vid-fallback');
+            }
+            const badge = document.createElement('span');
+            badge.className = 'tg-gallery-vid-badge';
+            badge.setAttribute('dir', 'ltr');
+            badge.textContent = `▶ ${formatVoiceDuration(item.duration || 0)}`;
+            tile.appendChild(badge);
+
+            tile.addEventListener('click', () => {
+                closeAttachSheet(true);
+                if (item.blob) {
+                    openVideoPreviewModal(item.blob, item.mime, item.duration || 1);
+                }
+            });
+        } else if (isValidImageDataUrl(item.dataUrl)) {
+            const img = document.createElement('img');
+            img.src = item.dataUrl;
+            img.alt = '';
+            img.loading = 'lazy';
+            img.decoding = 'async';
+            tile.appendChild(img);
+
+            tile.addEventListener('click', () => {
+                closeAttachSheet(true);
+                openImagePreviewModal(item.dataUrl);
+            });
+        }
+        frag.appendChild(tile);
+    });
+    grid.appendChild(frag);
+}
+
+// -------------------- تب ۲: فایل‌ها --------------------
+window.pickAttachGeneralFile = function () {
+    closeAttachSheet(true);
+    document.getElementById('general-file-input')?.click();
+};
+
+function collectRecentFilesFromChats() {
+    const seen = new Set();
+    const files = [];
+    const scan = (list) => {
+        for (let i = list.length - 1; i >= 0; i -= 1) {
+            const m = list[i];
+            const meta = parseFileMessage(m);
+            if (!meta) continue;
+            const sig = `${meta.name}_${meta.size}`;
+            if (seen.has(sig)) continue;
+            seen.add(sig);
+            files.push({ ...meta, audio: m.audio });
+            if (files.length >= 15) return true;
+        }
+        return false;
+    };
+    if (scan(Array.from(messagesData.values()))) return files;
+    for (const entries of roomMessagesCache.values()) {
+        if (scan(entries.map(([, m]) => m))) break;
+    }
+    return files;
+}
+
+function renderAttachRecentFiles() {
+    const listEl = document.getElementById('tg-recent-files-list');
+    if (!listEl) return;
+    listEl.textContent = '';
+
+    const files = collectRecentFilesFromChats();
+    if (files.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'tg-attach-empty-hint';
+        empty.textContent = t('noRecentFiles');
+        listEl.appendChild(empty);
+        return;
+    }
+
+    const frag = document.createDocumentFragment();
+    files.forEach((item) => {
+        const ext = getFileExtensionBadge(item.name, item.mime);
+        const row = document.createElement('div');
+        row.className = 'tg-attach-list-row';
+        row.addEventListener('click', () => sendPreparedFileItem(item));
+
+        const badge = document.createElement('div');
+        badge.className = `tg-file-badge ${getFileBadgeColorClass(ext)}`;
+        badge.textContent = ext;
+
+        const info = document.createElement('div');
+        info.className = 'tg-attach-row-info';
+        const title = document.createElement('div');
+        title.className = 'tg-attach-row-title';
+        title.setAttribute('dir', 'auto');
+        title.textContent = item.name;
+        const sub = document.createElement('div');
+        sub.className = 'tg-attach-row-sub';
+        sub.setAttribute('dir', 'ltr');
+        sub.textContent = `${formatAttachFileSize(item.size)} • ${ext}`;
+        info.append(title, sub);
+
+        const sendPill = document.createElement('button');
+        sendPill.type = 'button';
+        sendPill.className = 'tg-mini-pill-btn';
+        sendPill.textContent = t('sendTrackBtn');
+        sendPill.addEventListener('click', (e) => {
+            e.stopPropagation();
+            sendPreparedFileItem(item);
+        });
+
+        row.append(badge, info, sendPill);
+        frag.appendChild(row);
+    });
+    listEl.appendChild(frag);
+}
+
+async function sendPreparedFileItem(item) {
+    if (!item || !isValidAudioDataUrl(item.audio) || !currentUser || !firebaseReady || !activeRoomId) return;
+    closeAttachSheet();
+    showChatNotice(t('sendingFileNotice'), true, 0);
+
+    const roomAtSend = activeRoomId;
+    const targetAtSend = activeTargetUser;
+    const replyData = replyingToMessage ? { ...replyingToMessage } : null;
+
+    try {
+        const safeName = (item.name || 'File').replace(/[|\[\]]/g, '_').slice(0, 72);
+        const origMime = (item.mime || 'application/octet-stream').replace(/[|\[\]]/g, '').slice(0, 64);
+        const marker = `[nova-file:${encodeURIComponent(safeName)}|${item.size || 0}|${origMime}]`;
+        const timeStr = getCurrentTime();
+        const payload = {
+            text: marker,
+            audio: item.audio,
+            senderUid: currentUser.uid,
+            senderKey: currentUser.key,
+            senderName: currentUser.username,
+            time: timeStr,
+            timestamp: fb.serverTimestamp()
+        };
+        if (replyData) payload.replyTo = replyData;
+
+        await fb.push(fb.ref(db, `messages/${roomAtSend}`), payload);
+        playChatSound('send');
+        const previewText = `${t('fileLabel')}: ${safeName}`;
+        if (isPrivateRoom(roomAtSend) && targetAtSend) {
+            syncPrivateChatContacts(targetAtSend, previewText, timeStr);
+        } else if (isGroupRoom(roomAtSend)) {
+            updateGroupLastMessage(roomAtSend, previewText, timeStr);
+        }
+        cancelReplyMessage();
+        hideChatNotice();
+    } catch (err) {
+        console.error('Send file item error:', err);
+        showChatNotice('خطا در ارسال فایل!');
+    }
+}
+
+window.handleGeneralFileSend = async function (event) {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file || !currentUser || !firebaseReady || !activeRoomId) return;
+
+    if (isPrivateRoom(activeRoomId) && activeTargetUser && (blockedUsersMap[activeTargetUser.uid] || isBlockedByTarget)) {
+        showChatNotice(t('cannotSendBlocked'));
+        return;
+    }
+
+    if (editingMessageId) cancelEditMessage();
+
+    if (file.size > 680 * 1024) {
+        showChatNotice(t('fileTooLargeNotice'));
+        return;
+    }
+
+    showChatNotice(t('sendingFileNotice'), true, 0);
+    try {
+        const rawDataUrl = await readFileAsDataUrl(file);
+        const base64Body = String(rawDataUrl || '').split(',')[1] || '';
+        const wrappedUrl = `data:audio/webm;base64,${base64Body}`;
+        if (!base64Body || wrappedUrl.length > MAX_AUDIO_DATA_URL_LENGTH) {
+            throw new Error('FILE_TOO_LARGE');
+        }
+        await sendPreparedFileItem({
+            name: file.name || 'File',
+            size: file.size,
+            mime: file.type || 'application/octet-stream',
+            audio: wrappedUrl
+        });
+    } catch (err) {
+        console.error('Send file error:', err);
+        if (err?.message === 'FILE_TOO_LARGE') {
+            showChatNotice(t('fileTooLargeNotice'));
+        } else {
+            showChatNotice('خطا در ارسال فایل! اتصال اینترنت را بررسی کنید.');
+        }
+    }
+};
+
+// -------------------- تب ۴: موزیک‌ها (لیست کامل تلگرامی + پیش‌نمایش پخش + ذخیره دائمی) --------------------
+window.pickAttachMusicFiles = function () {
+    document.getElementById('music-file-input')?.click();
+};
+
+function probeAudioFileDuration(file) {
+    return new Promise((resolve) => {
+        try {
+            const url = URL.createObjectURL(file);
+            const audio = document.createElement('audio');
+            audio.preload = 'metadata';
+            const done = (dur) => {
+                try { URL.revokeObjectURL(url); } catch (_) {}
+                resolve(Number.isFinite(dur) && dur > 0 ? Math.round(dur) : 0);
+            };
+            const timer = setTimeout(() => done(0), 2500);
+            audio.onloadedmetadata = () => { clearTimeout(timer); done(audio.duration); };
+            audio.onerror = () => { clearTimeout(timer); done(0); };
+            audio.src = url;
+        } catch (_) {
+            resolve(0);
+        }
+    });
+}
+
+window.handleMusicLibraryAdd = async function (event) {
+    const files = Array.from(event.target.files || []);
+    event.target.value = '';
+    if (files.length === 0) return;
+
+    let addedCount = 0;
+    let skippedTooLarge = 0;
+
+    for (const file of files) {
+        if (file.size > 680 * 1024) {
+            skippedTooLarge += 1;
+            continue;
+        }
+        try {
+            const [rawDataUrl, durationSec] = await Promise.all([
+                readFileAsDataUrl(file),
+                probeAudioFileDuration(file)
+            ]);
+            const base64Body = String(rawDataUrl || '').split(',')[1] || '';
+            const originalMime = (file.type && file.type.startsWith('audio/')) ? file.type.split(';')[0] : 'audio/mpeg';
+            const safeAudioUrl = `data:${originalMime};base64,${base64Body}`;
+            if (!base64Body || !isValidAudioDataUrl(safeAudioUrl) || safeAudioUrl.length > MAX_AUDIO_DATA_URL_LENGTH) {
+                skippedTooLarge += 1;
+                continue;
+            }
+            const track = {
+                id: `trk_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+                name: (file.name || 'Music.mp3').replace(/[|\[\]]/g, '_').slice(0, 72),
+                size: file.size,
+                mime: originalMime,
+                duration: durationSec || 1,
+                audio: safeAudioUrl,
+                addedAt: Date.now(),
+                isLocal: true
+            };
+            await saveTrackToMusicLibrary(track);
+            addedCount += 1;
+        } catch (err) {
+            console.error('Add music track error:', err);
+        }
+    }
+
+    if (skippedTooLarge > 0 && addedCount === 0) {
+        showChatNotice(t('musicTooLargeNotice'));
+    } else if (addedCount > 0) {
+        showChatNotice(`${formatNum(addedCount)} ${t('musicAddedToLibNotice')}`, true, 2400);
+    }
+
+    if (isAttachMenuOpen() && activeAttachTab === 'music') {
+        renderAttachMusicList();
+    }
+};
+
+function collectAllAvailableMusicTracks() {
+    const seen = new Set();
+    const all = [];
+
+    localMusicLibrary.forEach((trk) => {
+        if (!trk || !isValidAudioDataUrl(trk.audio)) return;
+        const sig = `${trk.name}_${trk.size}`;
+        if (seen.has(sig)) return;
+        seen.add(sig);
+        all.push(trk);
+    });
+
+    const scanMsgs = (list) => {
+        for (let i = list.length - 1; i >= 0; i -= 1) {
+            const m = list[i];
+            const meta = parseMusicMessage(m);
+            if (!meta) continue;
+            const sig = `${meta.name}_${meta.size}`;
+            if (seen.has(sig)) continue;
+            seen.add(sig);
+            all.push({
+                id: `chat_${sig}`,
+                name: meta.name,
+                size: meta.size,
+                mime: meta.mime,
+                duration: typeof m.audioDuration === 'number' ? m.audioDuration : 0,
+                audio: m.audio,
+                isLocal: false
+            });
+        }
+    };
+
+    scanMsgs(Array.from(messagesData.values()));
+    for (const entries of roomMessagesCache.values()) {
+        scanMsgs(entries.map(([, m]) => m));
+    }
+
+    return all;
+}
+
+window.renderAttachMusicList = function () {
+    const listEl = document.getElementById('tg-music-list');
+    if (!listEl) return;
+
+    const query = (document.getElementById('tg-music-search-input')?.value || '').trim().toLowerCase();
+    const tracks = collectAllAvailableMusicTracks().filter((trk) => {
+        if (!query) return true;
+        return String(trk.name || '').toLowerCase().includes(query);
+    });
+
+    listEl.textContent = '';
+
+    if (tracks.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'tg-attach-empty-hint';
+        empty.textContent = t('noMusicTracks');
+        listEl.appendChild(empty);
+        return;
+    }
+
+    const frag = document.createDocumentFragment();
+    tracks.forEach((trk) => {
+        const row = document.createElement('div');
+        row.className = 'tg-attach-list-row tg-music-sheet-row';
+        row.addEventListener('click', () => sendPreparedMusicTrack(trk));
+
+        const playBtn = document.createElement('button');
+        playBtn.type = 'button';
+        playBtn.className = `tg-music-play-btn tg-music-sheet-play${attachMusicPreviewId === trk.id ? ' is-playing' : ''}`;
+        playBtn.setAttribute('aria-label', 'Play / Pause');
+        playBtn.appendChild(createVoiceSvgIcon(attachMusicPreviewId === trk.id ? 'pause' : 'play'));
+        playBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (attachMusicPreviewId === trk.id && attachMusicPreviewAudio && !attachMusicPreviewAudio.paused) {
+                stopAttachMusicPreview();
+                return;
+            }
+            stopAttachMusicPreview();
+            stopActiveVoicePlayback();
+            attachMusicPreviewAudio = new Audio(trk.audio);
+            attachMusicPreviewId = trk.id;
+            playBtn.classList.add('is-playing');
+            playBtn.textContent = '';
+            playBtn.appendChild(createVoiceSvgIcon('pause'));
+            attachMusicPreviewAudio.onended = () => stopAttachMusicPreview();
+            attachMusicPreviewAudio.play().catch(() => stopAttachMusicPreview());
+        });
+
+        const info = document.createElement('div');
+        info.className = 'tg-attach-row-info';
+        const title = document.createElement('div');
+        title.className = 'tg-attach-row-title';
+        title.setAttribute('dir', 'auto');
+        title.textContent = stripFileExtension(trk.name);
+
+        const ext = getFileExtensionBadge(trk.name, trk.mime);
+        const sub = document.createElement('div');
+        sub.className = 'tg-attach-row-sub';
+        sub.setAttribute('dir', 'ltr');
+        sub.textContent = `${formatVoiceDuration(trk.duration)} • ${ext} • ${formatAttachFileSize(trk.size)}`;
+        info.append(title, sub);
+
+        const actions = document.createElement('div');
+        actions.className = 'tg-music-row-actions';
+
+        if (trk.isLocal) {
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'tg-music-del-btn';
+            delBtn.title = t('deleteMsg');
+            delBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
+            delBtn.addEventListener('click', async (e) => {
+                e.stopPropagation();
+                if (attachMusicPreviewId === trk.id) stopAttachMusicPreview();
+                await removeTrackFromMusicLibrary(trk.id);
+                renderAttachMusicList();
+            });
+            actions.appendChild(delBtn);
+        }
+
+        const sendBtn = document.createElement('button');
+        sendBtn.type = 'button';
+        sendBtn.className = 'tg-mini-pill-btn';
+        sendBtn.textContent = t('sendTrackBtn');
+        sendBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            sendPreparedMusicTrack(trk);
+        });
+        actions.appendChild(sendBtn);
+
+        row.append(playBtn, info, actions);
+        frag.appendChild(row);
+    });
+
+    listEl.appendChild(frag);
+};
+
+async function sendPreparedMusicTrack(trk) {
+    if (!trk || !isValidAudioDataUrl(trk.audio) || !currentUser || !firebaseReady || !activeRoomId) return;
+    stopAttachMusicPreview();
+    closeAttachSheet();
+    showChatNotice(t('sendingMusicNotice'), true, 0);
+
+    const roomAtSend = activeRoomId;
+    const targetAtSend = activeTargetUser;
+    const replyData = replyingToMessage ? { ...replyingToMessage } : null;
+
+    try {
+        const safeName = (trk.name || 'Music.mp3').replace(/[|\[\]]/g, '_').slice(0, 72);
+        const originalMime = (trk.mime && trk.mime.startsWith('audio/')) ? trk.mime.split(';')[0] : 'audio/mpeg';
+        const marker = `[nova-music:${encodeURIComponent(safeName)}|${trk.size || 0}|${originalMime}]`;
+        const timeStr = getCurrentTime();
+        const payload = {
+            text: marker,
+            audio: trk.audio,
+            audioDuration: trk.duration || 1,
+            senderUid: currentUser.uid,
+            senderKey: currentUser.key,
+            senderName: currentUser.username,
+            time: timeStr,
+            timestamp: fb.serverTimestamp()
+        };
+        if (replyData) payload.replyTo = replyData;
+
+        await fb.push(fb.ref(db, `messages/${roomAtSend}`), payload);
+        playChatSound('send');
+        const previewText = `${t('musicLabel')}: ${stripFileExtension(safeName)}`;
+        if (isPrivateRoom(roomAtSend) && targetAtSend) {
+            syncPrivateChatContacts(targetAtSend, previewText, timeStr);
+        } else if (isGroupRoom(roomAtSend)) {
+            updateGroupLastMessage(roomAtSend, previewText, timeStr);
+        }
+        cancelReplyMessage();
+        hideChatNotice();
+    } catch (err) {
+        console.error('Send music error:', err);
+        showChatNotice('خطا در ارسال موزیک! اتصال اینترنت را بررسی کنید.');
+    }
+}
+
+// -------------------- تب ۵: مخاطبینی که تا حالا بهشون پیام دادیم --------------------
+window.renderAttachContactsList = function () {
+    const listEl = document.getElementById('tg-contacts-share-list');
+    if (!listEl || !currentUser) return;
+
+    const query = (document.getElementById('tg-contact-search-input')?.value || '').trim().toLowerCase();
+    const contacts = Object.values(contactsMap)
+        .filter((c) => {
+            if (!c || !c.uid || !c.key || !c.username || c.uid === currentUser.uid) return false;
+            const live = contactProfilesMap[c.key];
+            const searchable = `${c.username} ${live?.displayName || ''}`.toLowerCase();
+            return !query || searchable.includes(query);
+        })
+        .map((c) => {
+            const live = contactProfilesMap[c.key];
+            return {
+                uid: c.uid,
+                key: c.key,
+                username: live?.username || c.username,
+                displayName: live?.displayName || '',
+                avatar: live?.avatar || '',
+                avatarColor: live?.avatarColor || 'default',
+                online: live?.online === true,
+                updatedAt: typeof c.updatedAt === 'number' ? c.updatedAt : 0
+            };
+        })
+        .sort((a, b) => b.updatedAt - a.updatedAt);
+
+    listEl.textContent = '';
+
+    if (contacts.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'tg-attach-empty-hint';
+        empty.textContent = t('noMessagedContacts');
+        listEl.appendChild(empty);
+        return;
+    }
+
+    const frag = document.createDocumentFragment();
+    contacts.forEach((user) => {
+        const row = document.createElement('div');
+        row.className = 'tg-attach-list-row';
+        row.addEventListener('click', () => sendSharedContact(user));
+
+        const avWrap = document.createElement('div');
+        avWrap.className = 'avatar-wrapper';
+        const dot = document.createElement('span');
+        dot.className = `status-dot ${user.online ? 'online' : 'offline'}`;
+        avWrap.append(createAvatarElement(user), dot);
+
+        const info = document.createElement('div');
+        info.className = 'tg-attach-row-info';
+        const title = document.createElement('div');
+        title.className = 'tg-attach-row-title';
+        title.setAttribute('dir', user.displayName ? 'auto' : 'ltr');
+        title.textContent = getUserDisplayLabel(user);
+        const sub = document.createElement('div');
+        sub.className = 'tg-attach-row-sub';
+        sub.setAttribute('dir', 'ltr');
+        sub.textContent = `@${user.username}`;
+        info.append(title, sub);
+
+        const sendBtn = document.createElement('button');
+        sendBtn.type = 'button';
+        sendBtn.className = 'tg-mini-pill-btn';
+        sendBtn.textContent = t('sendTrackBtn');
+        sendBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            sendSharedContact(user);
+        });
+
+        row.append(avWrap, info, sendBtn);
+        frag.appendChild(row);
+    });
+    listEl.appendChild(frag);
+};
+
+async function sendSharedContact(user) {
+    if (!user || !user.uid || !user.key || !user.username || !currentUser || !firebaseReady || !activeRoomId) return;
+    closeAttachSheet();
+
+    const roomAtSend = activeRoomId;
+    const targetAtSend = activeTargetUser;
+    const replyData = replyingToMessage ? { ...replyingToMessage } : null;
+
+    const cleanDisplay = String(user.displayName || '').replace(/[|\[\]]/g, '').slice(0, 40);
+    const color = getSafeAvatarColor(user.avatarColor);
+    const marker = `[nova-contact:${user.uid}|${user.key}|${user.username}|${encodeURIComponent(cleanDisplay)}|${color}]`;
+
+    try {
+        const timeStr = getCurrentTime();
+        const payload = {
+            text: marker,
+            senderUid: currentUser.uid,
+            senderKey: currentUser.key,
+            senderName: currentUser.username,
+            time: timeStr,
+            timestamp: fb.serverTimestamp()
+        };
+        if (replyData) payload.replyTo = replyData;
+
+        await fb.push(fb.ref(db, `messages/${roomAtSend}`), payload);
+        playChatSound('send');
+        const previewText = `${t('contactLabel')}: ${cleanDisplay || '@' + user.username}`;
+        if (isPrivateRoom(roomAtSend) && targetAtSend) {
+            syncPrivateChatContacts(targetAtSend, previewText, timeStr);
+        } else if (isGroupRoom(roomAtSend)) {
+            updateGroupLastMessage(roomAtSend, previewText, timeStr);
+        }
+        cancelReplyMessage();
+    } catch (err) {
+        console.error('Send contact error:', err);
+        showChatNotice('خطا در ارسال مخاطب!');
+    }
+}
+
+// ==================== کارت‌های پیام داخل چت (موزیک، فایل، موقعیت HD، مخاطب) ====================
+function createTelegramMusicPlayer(msgId, msg, meta) {
+    const fallbackDuration =
+        typeof msg.audioDuration === 'number' && Number.isFinite(msg.audioDuration) && msg.audioDuration > 0
+            ? msg.audioDuration
+            : 0;
+
+    const card = document.createElement('div');
+    card.className = 'tg-music-card';
+    card.setAttribute('dir', 'ltr');
+
+    const audioEl = document.createElement('audio');
+    audioEl.preload = 'none';
+    audioEl.src = msg.audio;
+
+    const playBtn = document.createElement('button');
+    playBtn.type = 'button';
+    playBtn.className = 'tg-music-play-btn';
+    playBtn.setAttribute('aria-label', 'Play / Pause');
+    playBtn.appendChild(createVoiceSvgIcon('play'));
+
+    const infoWrap = document.createElement('div');
+    infoWrap.className = 'tg-music-info';
+
+    const titleEl = document.createElement('div');
+    titleEl.className = 'tg-music-title';
+    titleEl.setAttribute('dir', 'auto');
+    titleEl.textContent = stripFileExtension(meta.name);
+
+    const progressTrack = document.createElement('div');
+    progressTrack.className = 'tg-music-progress-track';
+    const progressFill = document.createElement('div');
+    progressFill.className = 'tg-music-progress-fill';
+    progressTrack.appendChild(progressFill);
+
+    const subRow = document.createElement('div');
+    subRow.className = 'tg-music-sub';
+    const ext = getFileExtensionBadge(meta.name, meta.mime);
+    const timeEl = document.createElement('span');
+    timeEl.className = 'tg-music-time';
+    timeEl.textContent = `${formatVoiceDuration(fallbackDuration)} • ${ext} • ${formatAttachFileSize(meta.size)}`;
+    subRow.appendChild(timeEl);
+
+    infoWrap.append(titleEl, progressTrack, subRow);
+
+    const dlBtn = document.createElement('button');
+    dlBtn.type = 'button';
+    dlBtn.className = 'tg-attach-dl-btn';
+    dlBtn.title = t('downloadMusicMenu');
+    dlBtn.setAttribute('aria-label', t('downloadMusicMenu'));
+    dlBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>';
+    dlBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        downloadWrappedAttachment(msg.audio, meta.name, meta.mime, true);
+    });
+
+    card.append(playBtn, infoWrap, dlBtn, audioEl);
+
+    const getEffDur = () => (Number.isFinite(audioEl.duration) && audioEl.duration > 0 ? audioEl.duration : fallbackDuration);
+
+    const updateUI = () => {
+        const total = getEffDur();
+        const cur = Number.isFinite(audioEl.currentTime) ? audioEl.currentTime : 0;
+        const pct = total > 0 ? Math.min(100, (cur / total) * 100) : 0;
+        progressFill.style.width = `${pct.toFixed(1)}%`;
+        if (!audioEl.paused || cur > 0.05) {
+            timeEl.textContent = `${formatVoiceDuration(cur)} / ${formatVoiceDuration(total)} • ${ext}`;
+        } else {
+            timeEl.textContent = `${formatVoiceDuration(total)} • ${ext} • ${formatAttachFileSize(meta.size)}`;
+        }
+    };
+
+    const setPlaying = (playing) => {
+        card.classList.toggle('is-playing', playing);
+        playBtn.textContent = '';
+        playBtn.appendChild(createVoiceSvgIcon(playing ? 'pause' : 'play'));
+    };
+
+    const controller = {
+        audioEl,
+        pause() {
+            audioEl.pause();
+            setPlaying(false);
+        }
+    };
+
+    playBtn.addEventListener('click', async (e) => {
+        e.stopPropagation();
+        if (!audioEl.paused) {
+            audioEl.pause();
+            return;
+        }
+        if (activeVoicePlayer && activeVoicePlayer !== controller) {
+            activeVoicePlayer.pause();
+        }
+        activeVoicePlayer = controller;
+        try {
+            await audioEl.play();
+        } catch (err) {
+            console.error('Music playback error:', err);
+            setPlaying(false);
+            if (activeVoicePlayer === controller) activeVoicePlayer = null;
+            showChatNotice('پخش این فایل صوتی با خطا مواجه شد.');
+        }
+    });
+
+    progressTrack.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const rect = progressTrack.getBoundingClientRect();
+        if (!rect.width) return;
+        const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+        const total = getEffDur();
+        if (total > 0) {
+            try {
+                audioEl.currentTime = ratio * total;
+                updateUI();
+            } catch (_) {}
+        }
+    });
+
+    audioEl.addEventListener('loadedmetadata', updateUI);
+    audioEl.addEventListener('timeupdate', updateUI);
+    audioEl.addEventListener('play', () => { setPlaying(true); updateUI(); });
+    audioEl.addEventListener('pause', () => {
+        setPlaying(false);
+        if (activeVoicePlayer === controller) activeVoicePlayer = null;
+    });
+    audioEl.addEventListener('ended', () => {
+        audioEl.currentTime = 0;
+        setPlaying(false);
+        progressFill.style.width = '0%';
+        updateUI();
+        if (activeVoicePlayer === controller) activeVoicePlayer = null;
+    });
+
+    return card;
+}
+
+function createTelegramFileCard(msgId, msg, meta) {
+    const ext = getFileExtensionBadge(meta.name, meta.mime);
+    const badgeColor = getFileBadgeColorClass(ext);
+
+    const card = document.createElement('div');
+    card.className = 'tg-file-card';
+    card.addEventListener('click', (e) => {
+        e.stopPropagation();
+        downloadWrappedAttachment(msg.audio, meta.name, meta.mime, false);
+    });
+
+    const iconBox = document.createElement('div');
+    iconBox.className = `tg-file-badge ${badgeColor}`;
+    iconBox.textContent = ext;
+
+    const info = document.createElement('div');
+    info.className = 'tg-file-info';
+
+    const nameEl = document.createElement('div');
+    nameEl.className = 'tg-file-name';
+    nameEl.setAttribute('dir', 'auto');
+    nameEl.textContent = meta.name;
+
+    const sizeEl = document.createElement('div');
+    sizeEl.className = 'tg-file-meta';
+    sizeEl.setAttribute('dir', 'ltr');
+    sizeEl.textContent = `${formatAttachFileSize(meta.size)} • ${ext}`;
+
+    info.append(nameEl, sizeEl);
+
+    const dlBtn = document.createElement('button');
+    dlBtn.type = 'button';
+    dlBtn.className = 'tg-attach-dl-btn';
+    dlBtn.title = t('downloadFileMenu');
+    dlBtn.setAttribute('aria-label', t('downloadFileMenu'));
+    dlBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>';
+    dlBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        downloadWrappedAttachment(msg.audio, meta.name, meta.mime, false);
+    });
+
+    card.append(iconBox, info, dlBtn);
+    return card;
+}
+
+function createTelegramLocationCard(msgId, loc) {
+    const latStr = loc.lat.toFixed(5);
+    const lngStr = loc.lng.toFixed(5);
+    const mapsUrl = `https://www.google.com/maps?q=${loc.lat.toFixed(6)},${loc.lng.toFixed(6)}`;
+
+    const card = document.createElement('div');
+    card.className = 'tg-location-card';
+
+    const mapWrap = document.createElement('a');
+    mapWrap.className = 'tg-location-map-wrap hd-map-card';
+    mapWrap.href = mapsUrl;
+    mapWrap.target = '_blank';
+    mapWrap.rel = 'noopener noreferrer';
+    mapWrap.title = t('openInMapsBtn');
+
+    const mapCanvas = document.createElement('div');
+    mapCanvas.className = 'tg-hd-map-canvas';
+    renderHdMapGrid(mapCanvas, loc.lat, loc.lng, 16, loc.layer || 'm');
+
+    const pinWrap = document.createElement('div');
+    pinWrap.className = 'tg-hd-map-pin';
+    pinWrap.setAttribute('aria-hidden', 'true');
+    pinWrap.innerHTML = '<span class="tg-pin-pulse"></span><span class="tg-pin-head"></span>';
+
+    mapWrap.append(mapCanvas, pinWrap);
+
+    const details = document.createElement('div');
+    details.className = 'tg-location-details';
+
+    const textCol = document.createElement('div');
+    textCol.className = 'tg-location-text-col';
+
+    const titleEl = document.createElement('div');
+    titleEl.className = 'tg-location-title';
+    titleEl.setAttribute('dir', 'auto');
+    titleEl.textContent = loc.label || t('locationLabel');
+
+    const coordsEl = document.createElement('div');
+    coordsEl.className = 'tg-location-coords';
+    coordsEl.setAttribute('dir', 'ltr');
+    coordsEl.textContent = `${latStr}, ${lngStr}`;
+
+    textCol.append(titleEl, coordsEl);
+
+    const openBtn = document.createElement('a');
+    openBtn.className = 'tg-location-open-btn';
+    openBtn.href = mapsUrl;
+    openBtn.target = '_blank';
+    openBtn.rel = 'noopener noreferrer';
+    openBtn.textContent = t('openInMapsBtn');
+
+    details.append(textCol, openBtn);
+    card.append(mapWrap, details);
+    return card;
+}
+
+function createTelegramContactCard(msgId, contact) {
+    const liveProfile = contactProfilesMap[contact.key] || senderProfilesCache.get(contact.key) || contact;
+    const displayLabel = getUserDisplayLabel({
+        username: liveProfile.username || contact.username,
+        displayName: liveProfile.displayName || contact.displayName
+    });
+
+    const card = document.createElement('div');
+    card.className = 'tg-contact-card';
+
+    const avatarEl = createAvatarElement({
+        username: liveProfile.username || contact.username,
+        displayName: liveProfile.displayName || contact.displayName,
+        avatar: liveProfile.avatar || '',
+        avatarColor: liveProfile.avatarColor || contact.avatarColor
+    });
+
+    const info = document.createElement('div');
+    info.className = 'tg-contact-info';
+
+    const nameEl = document.createElement('div');
+    nameEl.className = 'tg-contact-name';
+    nameEl.setAttribute('dir', 'auto');
+    nameEl.textContent = displayLabel;
+
+    const userEl = document.createElement('div');
+    userEl.className = 'tg-contact-username';
+    userEl.setAttribute('dir', 'ltr');
+    userEl.textContent = `@${contact.username}`;
+
+    info.append(nameEl, userEl);
+
+    const isSelf = currentUser && contact.uid === currentUser.uid;
+    card.append(avatarEl, info);
+
+    if (!isSelf) {
+        const msgBtn = document.createElement('button');
+        msgBtn.type = 'button';
+        msgBtn.className = 'tg-contact-msg-btn';
+        msgBtn.textContent = t('contactMessageBtn');
+        msgBtn.addEventListener('click', async (e) => {
+            e.stopPropagation();
+            if (!currentUser || !firebaseReady) return;
+            msgBtn.disabled = true;
+            try {
+                const found = await lookupUserByKey(contact.key);
+                const target = found || {
+                    uid: contact.uid,
+                    key: contact.key,
+                    username: contact.username,
+                    displayName: contact.displayName,
+                    avatarColor: contact.avatarColor
+                };
+                await saveContactForMe(target);
+                const roomId = getPrivateRoomId(currentUser.uid, target.uid);
+                selectRoom(roomId, target, true);
+            } catch (err) {
+                console.error('Open shared contact chat error:', err);
+                showChatNotice('خطا در باز کردن گفتگو با این مخاطب.');
+            } finally {
+                msgBtn.disabled = false;
+            }
+        });
+        card.appendChild(msgBtn);
+    }
+
+    return card;
+}
+
+// -------------------- تب ۳: GPS و نقشه HD داخل شیت --------------------
+window.openLocationModal = function () {
+    openAttachSheet('location');
+};
+
+function renderPickerHdMap() {
+    if (!pendingGpsCoords) return;
+    const mapEl = document.getElementById('location-hd-map');
+    const pinEl = document.getElementById('location-hd-pin');
+    const ctrlsEl = document.getElementById('location-map-controls');
+    const placeholderEl = document.getElementById('location-map-placeholder');
+
+    if (mapEl) {
+        renderHdMapGrid(mapEl, pendingGpsCoords.lat, pendingGpsCoords.lng, 16, activeLocationMapLayer);
+        mapEl.classList.remove('hidden');
+    }
+    if (pinEl) pinEl.classList.remove('hidden');
+    if (ctrlsEl) ctrlsEl.classList.remove('hidden');
+    if (placeholderEl) placeholderEl.classList.add('hidden');
+}
+
+window.setLocationMapLayer = function (layer) {
+    activeLocationMapLayer = layer === 'y' ? 'y' : 'm';
+    document.getElementById('map-layer-std-btn')?.classList.toggle('active', activeLocationMapLayer === 'm');
+    document.getElementById('map-layer-sat-btn')?.classList.toggle('active', activeLocationMapLayer === 'y');
+    if (pendingGpsCoords) renderPickerHdMap();
+};
+
+window.requestCurrentGpsLocation = function () {
+    const statusEl = document.getElementById('location-status-text');
+    const errEl = document.getElementById('location-error');
+    const sendBtn = document.getElementById('send-location-btn');
+    const retryBtn = document.getElementById('location-retry-btn');
+    const coordsEl = document.getElementById('location-coords-text');
+    const mapEl = document.getElementById('location-hd-map');
+    const pinEl = document.getElementById('location-hd-pin');
+    const ctrlsEl = document.getElementById('location-map-controls');
+    const placeholderEl = document.getElementById('location-map-placeholder');
+
+    if (errEl) errEl.classList.add('hidden');
+    if (statusEl) statusEl.textContent = t('locationFetching');
+    if (sendBtn) sendBtn.disabled = true;
+    if (retryBtn) retryBtn.disabled = true;
+    if (!pendingGpsCoords) {
+        if (mapEl) mapEl.classList.add('hidden');
+        if (pinEl) pinEl.classList.add('hidden');
+        if (ctrlsEl) ctrlsEl.classList.add('hidden');
+        if (placeholderEl) placeholderEl.classList.remove('hidden');
+    }
+
+    if (!('geolocation' in navigator)) {
+        if (errEl) {
+            errEl.textContent = t('locationErrorUnavailable');
+            errEl.classList.remove('hidden');
+        }
+        if (retryBtn) retryBtn.disabled = false;
+        return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+        (pos) => {
+            const lat = pos.coords.latitude;
+            const lng = pos.coords.longitude;
+            const acc = Math.round(pos.coords.accuracy || 0);
+            pendingGpsCoords = { lat, lng, acc };
+
+            if (coordsEl) {
+                coordsEl.textContent = acc > 0
+                    ? `${lat.toFixed(5)}, ${lng.toFixed(5)} (±${acc}m)`
+                    : `${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+            }
+            if (statusEl) statusEl.textContent = t('locationReady');
+            renderPickerHdMap();
+            if (sendBtn) sendBtn.disabled = false;
+            if (retryBtn) retryBtn.disabled = false;
+        },
+        (err) => {
+            console.error('GPS error:', err);
+            if (errEl) {
+                errEl.textContent = err && err.code === 1
+                    ? t('locationErrorDenied')
+                    : t('locationErrorUnavailable');
+                errEl.classList.remove('hidden');
+            }
+            if (statusEl) statusEl.textContent = t('locationErrorUnavailable');
+            if (retryBtn) retryBtn.disabled = false;
+        },
+        { enableHighAccuracy: true, timeout: 14000, maximumAge: 10000 }
+    );
+};
+
+window.confirmSendLocation = async function (event) {
+    if (event) event.preventDefault();
+    if (!pendingGpsCoords || !currentUser || !firebaseReady || !activeRoomId) return;
+
+    const sendBtn = document.getElementById('send-location-btn');
+    if (sendBtn) sendBtn.disabled = true;
+
+    const { lat, lng } = pendingGpsCoords;
+    const rawLabel = (document.getElementById('location-label-input')?.value || '').trim().replace(/[|\[\]]/g, '').slice(0, 80);
+    const layerTag = activeLocationMapLayer === 'y' ? '|y' : '';
+    const marker = rawLabel
+        ? `[nova-loc:${lat.toFixed(6)},${lng.toFixed(6)}|${encodeURIComponent(rawLabel)}${layerTag}]`
+        : `[nova-loc:${lat.toFixed(6)},${lng.toFixed(6)}|${layerTag}]`;
+
+    const roomAtSend = activeRoomId;
+    const targetAtSend = activeTargetUser;
+    const replyData = replyingToMessage ? { ...replyingToMessage } : null;
+
+    try {
+        const timeStr = getCurrentTime();
+        const payload = {
+            text: marker,
+            senderUid: currentUser.uid,
+            senderKey: currentUser.key,
+            senderName: currentUser.username,
+            time: timeStr,
+            timestamp: fb.serverTimestamp()
+        };
+        if (replyData) payload.replyTo = replyData;
+
+        await fb.push(fb.ref(db, `messages/${roomAtSend}`), payload);
+        playChatSound('send');
+        const previewText = rawLabel ? `${t('locationLabel')}: ${rawLabel}` : t('locationLabel');
+        if (isPrivateRoom(roomAtSend) && targetAtSend) {
+            syncPrivateChatContacts(targetAtSend, previewText, timeStr);
+        } else if (isGroupRoom(roomAtSend)) {
+            updateGroupLastMessage(roomAtSend, previewText, timeStr);
+        }
+        cancelReplyMessage();
+        const labelInput = document.getElementById('location-label-input');
+        if (labelInput) labelInput.value = '';
+        closeAttachSheet();
+    } catch (err) {
+        console.error('Send location error:', err);
+        showChatNotice('خطا در ارسال موقعیت مکانی! اتصال اینترنت را بررسی کنید.');
+    } finally {
+        if (sendBtn) sendBtn.disabled = false;
+    }
+};
+
+// mirori-v127

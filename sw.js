@@ -1,5 +1,5 @@
-const APP_VERSION = 124;
-const CACHE_NAME = 'mirori-v124';
+const APP_VERSION = 127;
+const CACHE_NAME = 'mirori-v127';
 const APP_SHELL_ASSETS = [
     './',
     './index.html',
@@ -97,6 +97,21 @@ const MIRORI_RELEASES = [
         v: 124,
         fa: 'رفع مشکل چپ‌به‌راست شدن متن هنگام تایپ و نمایش پیام‌ها (تثبیت جهت راست‌به‌چپ RTL)',
         en: 'Fixed left-to-right text direction bug in message composer and bubbles (enforced RTL)'
+    },
+    {
+        v: 125,
+        fa: 'تغییر آیکون پیوست چت به گیره تلگرامی + منوی پیوست جدید برای ارسال تصویر، موزیک (پخش‌کننده داخل چت)، فایل (با دانلود مستقیم) و موقعیت مکانی GPS با نقشه زنده',
+        en: 'Telegram-style paperclip attachment menu with Photo, Music player, File sharing, and live GPS Location cards'
+    },
+    {
+        v: 126,
+        fa: 'شیت پیوست کامل تلگرامی (باز شدن مستقیم روی گالری عکس + نوار تب‌های پایین) + نقشه موقعیت مکانی HD رِتینا با حالت نقشه/ماهواره‌ای + کادر کامل لیست موزیک‌ها با پخش پیش‌نمایش + بخش ارسال مخاطبین چت‌شده',
+        en: 'Full Telegram-style Attachment Sheet opening directly on Gallery + HD Retina Location Map (Map/Satellite) + Full Music Drawer with preview + Share Messaged Contacts'
+    },
+    {
+        v: 127,
+        fa: 'رفع کامل باگ کار نکردن تب‌های پایین شیت پیوست + حذف عکس‌های چت و جایگزینی با کادر زنده دوربین تلگرامی (باز شدن تمام‌صفحه با یک کلیک، ضربه روی دایره سفید برای عکس و نگه داشتن برای فیلم) + گالری عکس و ویدیو دستگاه',
+        en: 'Fixed bottom attachment tabs not responding + Replaced chat photos with live Telegram-style Camera tile (tap to fullscreen, tap white circle for photo, hold for video) + Device Photo/Video gallery'
     }
 ];
 

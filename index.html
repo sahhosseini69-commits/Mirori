@@ -598,10 +598,16 @@
 
                 <textarea id="message-input" rows="1" dir="rtl" placeholder="پیام خود را بنویسید..." data-i18n-placeholder="messagePlaceholder" autocomplete="off" aria-label="متن پیام"></textarea>
 
-                <label class="icon-btn tg-attach-btn" id="image-upload-label" title="ارسال تصویر (یا پیست با Ctrl+V)" aria-label="ارسال تصویر" style="cursor: pointer;">
-                    <input type="file" id="image-input" accept="image/*" hidden onchange="sendImage(event)">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
-                </label>
+                <input type="file" id="image-input" accept="image/*" hidden onchange="sendImage(event)">
+                <input type="file" id="gallery-media-input" accept="image/*,video/*" multiple hidden onchange="handleGalleryMediaImport(event)">
+                <input type="file" id="music-file-input" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac,.flac" multiple hidden onchange="handleMusicLibraryAdd(event)">
+                <input type="file" id="general-file-input" hidden onchange="handleGeneralFileSend(event)">
+
+                <button type="button" class="icon-btn tg-attach-btn" id="attach-menu-btn" onclick="toggleAttachMenu()" title="پیوست (تصویر، موزیک، فایل، موقعیت مکانی)" aria-label="پیوست">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
+                    </svg>
+                </button>
 
                 <div class="tg-action-btn-wrap">
                     <div id="record-mode-hint" class="tg-record-mode-hint hidden" role="status" aria-live="polite"></div>
@@ -1221,6 +1227,182 @@
                 <div class="modal-actions">
                     <button type="button" class="secondary-btn" onclick="closeImagePreviewModal()" data-i18n="cancel">انصراف</button>
                     <button type="submit" class="primary-btn" id="confirm-send-image-btn" data-i18n="sendPhotoBtn">ارسال تصویر</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- شیت پیوست کامل سبک تلگرام (دوربین زنده + گالری عکس و فیلم + فایل + موقعیت HD + موزیک + مخاطبین) -->
+    <div class="modal-overlay hidden" id="tg-attach-sheet" onclick="if (event.target === this) closeAttachSheet();">
+        <div class="glass-card modal-box tg-attach-sheet-box" onclick="event.stopPropagation();" role="dialog" aria-modal="true" aria-labelledby="tg-attach-sheet-title">
+            <div class="tg-attach-sheet-header">
+                <h3 id="tg-attach-sheet-title" data-i18n="attachGalleryTitle">گالری</h3>
+                <div class="tg-attach-header-actions">
+                    <button type="button" class="tg-mini-pill-btn tg-gallery-header-import-btn" id="tg-gallery-import-btn" onclick="openDeviceGalleryPicker()" data-i18n="loadDeviceGalleryBtn">گالری گوشی</button>
+                    <button type="button" class="icon-btn tg-settings-close-btn" onclick="closeAttachSheet()" title="بستن" aria-label="بستن">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="tg-attach-sheet-body">
+                <!-- تب ۱: گالری عکس و فیلم + پیش‌نمایش زنده دوربین مثل تلگرام -->
+                <div class="tg-attach-panel" id="attach-panel-gallery">
+                    <div class="tg-gallery-grid" id="tg-gallery-grid"></div>
+                </div>
+
+                <!-- تب ۲: فایل‌ها -->
+                <div class="tg-attach-panel hidden" id="attach-panel-file">
+                    <button type="button" class="tg-attach-browse-row" onclick="pickAttachGeneralFile()">
+                        <span class="tg-attach-browse-icon c-file">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                        </span>
+                        <span class="tg-attach-browse-text">
+                            <strong data-i18n="browseDeviceFiles">انتخاب فایل از حافظه دستگاه</strong>
+                            <small data-i18n="browseDeviceFilesSub">PDF، ZIP، APK، DOCX و هر فایل دیگر (حداکثر ۶۵۰ کیلوبایت)</small>
+                        </span>
+                    </button>
+                    <div class="tg-attach-sub-label" data-i18n="recentFilesLabel">فایل‌های اخیر</div>
+                    <div class="tg-attach-list" id="tg-recent-files-list"></div>
+                </div>
+
+                <!-- تب ۳: موقعیت مکانی GPS با نقشه HD -->
+                <div class="tg-attach-panel hidden" id="attach-panel-location">
+                    <div class="location-map-stage hd-map-stage" id="location-map-stage">
+                        <div class="tg-hd-map-canvas hidden" id="location-hd-map"></div>
+                        <div class="tg-hd-map-pin hidden" id="location-hd-pin" aria-hidden="true">
+                            <span class="tg-pin-pulse"></span>
+                            <span class="tg-pin-head"></span>
+                        </div>
+                        <div class="tg-map-controls-bar hidden" id="location-map-controls">
+                            <button type="button" class="tg-map-ctrl-chip active" id="map-layer-std-btn" onclick="setLocationMapLayer('m')" data-i18n="mapStandard">نقشه</button>
+                            <button type="button" class="tg-map-ctrl-chip" id="map-layer-sat-btn" onclick="setLocationMapLayer('y')" data-i18n="mapSatellite">ماهواره‌ای</button>
+                        </div>
+                        <div class="location-map-placeholder" id="location-map-placeholder">
+                            <span class="location-gps-pulse" aria-hidden="true"></span>
+                            <span class="location-status-text" id="location-status-text" data-i18n="locationFetching">در حال دریافت موقعیت GPS...</span>
+                        </div>
+                    </div>
+
+                    <div class="location-coords-row">
+                        <code class="location-coords-badge" id="location-coords-text" dir="ltr">--, --</code>
+                        <button type="button" class="tg-mini-pill-btn" id="location-retry-btn" onclick="requestCurrentGpsLocation()" data-i18n="locationRetryBtn">به‌روزرسانی GPS</button>
+                    </div>
+
+                    <form id="location-form" onsubmit="confirmSendLocation(event)" style="margin-top: 10px;">
+                        <div class="profile-field" style="margin-bottom: 10px;">
+                            <input type="text" id="location-label-input" dir="rtl" maxlength="80" placeholder="نام مکان یا توضیح کوتاه (اختیاری)..." data-i18n-placeholder="locationLabelPlaceholder" autocomplete="off">
+                        </div>
+                        <div id="location-error" class="auth-error hidden" role="alert" style="margin-bottom: 8px;"></div>
+                        <button type="submit" class="primary-btn" id="send-location-btn" style="width: 100%;" disabled data-i18n="sendLocationBtn">ارسال موقعیت مکانی فعلی</button>
+                    </form>
+                </div>
+
+                <!-- تب ۴: موزیک‌ها (کادر کامل تلگرامی با لیست تمام موزیک‌ها و پخش پیش‌نمایش) -->
+                <div class="tg-attach-panel hidden" id="attach-panel-music">
+                    <div class="tg-attach-search-row">
+                        <input type="text" id="tg-music-search-input" dir="rtl" placeholder="جستجو در موزیک‌ها..." data-i18n-placeholder="musicSearchPlaceholder" oninput="renderAttachMusicList()" autocomplete="off">
+                        <button type="button" class="tg-mini-pill-btn tg-music-add-btn" onclick="pickAttachMusicFiles()" data-i18n="addMusicBtn">+ افزودن موزیک</button>
+                    </div>
+                    <div class="tg-attach-list" id="tg-music-list"></div>
+                </div>
+
+                <!-- تب ۵: مخاطبین (لیست تمام مخاطبینی که تا حالا بهشون پیام دادیم) -->
+                <div class="tg-attach-panel hidden" id="attach-panel-contact">
+                    <div class="tg-attach-search-row">
+                        <input type="text" id="tg-contact-search-input" dir="rtl" placeholder="جستجوی مخاطب..." data-i18n-placeholder="contactSearchPlaceholder" oninput="renderAttachContactsList()" autocomplete="off">
+                    </div>
+                    <div class="tg-attach-list" id="tg-contacts-share-list"></div>
+                </div>
+            </div>
+
+            <!-- نوار تب‌های دایره‌ای پایین شیت (دقیقاً به سبک تلگرام) -->
+            <div class="tg-attach-tabs-bar" role="tablist" aria-label="بخش‌های پیوست">
+                <button type="button" class="tg-attach-tab active" data-attach-tab="gallery" onclick="switchAttachTab('gallery')" role="tab" aria-selected="true">
+                    <span class="tg-attach-tab-dot c-photo">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" ry="3"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                    </span>
+                    <span class="tg-attach-tab-text" data-i18n="attachPhoto">گالری</span>
+                </button>
+                <button type="button" class="tg-attach-tab" data-attach-tab="file" onclick="switchAttachTab('file')" role="tab" aria-selected="false">
+                    <span class="tg-attach-tab-dot c-file">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                    </span>
+                    <span class="tg-attach-tab-text" data-i18n="attachFile">فایل</span>
+                </button>
+                <button type="button" class="tg-attach-tab" data-attach-tab="location" onclick="switchAttachTab('location')" role="tab" aria-selected="false">
+                    <span class="tg-attach-tab-dot c-gps">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                    </span>
+                    <span class="tg-attach-tab-text" data-i18n="attachLocation">موقعیت</span>
+                </button>
+                <button type="button" class="tg-attach-tab" data-attach-tab="music" onclick="switchAttachTab('music')" role="tab" aria-selected="false">
+                    <span class="tg-attach-tab-dot c-music">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+                    </span>
+                    <span class="tg-attach-tab-text" data-i18n="attachMusic">موزیک</span>
+                </button>
+                <button type="button" class="tg-attach-tab" data-attach-tab="contact" onclick="switchAttachTab('contact')" role="tab" aria-selected="false">
+                    <span class="tg-attach-tab-dot c-contact">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                    </span>
+                    <span class="tg-attach-tab-text" data-i18n="attachContact">مخاطب</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- دوربین تمام‌صفحه سبک تلگرام (ضربه: عکس / نگه داشتن: ویدیو) -->
+    <div class="tg-fscam-overlay hidden" id="tg-fullscreen-camera" role="dialog" aria-modal="true" aria-label="دوربین">
+        <video id="tg-fscam-video" autoplay playsinline muted></video>
+        <div class="tg-fscam-flash" id="tg-fscam-flash" aria-hidden="true"></div>
+
+        <div class="tg-fscam-topbar">
+            <button type="button" class="tg-fscam-icon-btn" onclick="closeFullscreenAttachCamera()" title="بستن" aria-label="بستن">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+            <div class="tg-fscam-timer hidden" id="tg-fscam-timer" dir="ltr">
+                <span class="voice-rec-dot" aria-hidden="true"></span>
+                <span id="tg-fscam-timer-text">00:00</span>
+            </div>
+            <button type="button" class="tg-fscam-icon-btn" id="tg-fscam-flip-btn" onclick="flipAttachCamera()" title="تغییر دوربین" aria-label="تغییر دوربین">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M17 2l4 4-4 4"></path>
+                    <path d="M3 11v-1a4 4 0 0 1 4-4h14"></path>
+                    <path d="M7 22l-4-4 4-4"></path>
+                    <path d="M21 13v1a4 4 0 0 1-4 4H3"></path>
+                </svg>
+            </button>
+        </div>
+
+        <div class="tg-fscam-bottombar">
+            <div class="tg-fscam-hint" id="tg-fscam-hint" data-i18n="smartCamHint">ضربه: عکس • نگه دارید: ویدیو</div>
+            <div class="tg-fscam-shutter-wrap">
+                <svg class="tg-fscam-ring-svg" viewBox="0 0 88 88" aria-hidden="true">
+                    <circle class="tg-fscam-ring-bg" cx="44" cy="44" r="40"></circle>
+                    <circle class="tg-fscam-ring-prog" id="tg-fscam-ring-prog" cx="44" cy="44" r="40"></circle>
+                </svg>
+                <button type="button" class="tg-fscam-shutter-btn" id="tg-fscam-shutter-btn" aria-label="گرفتن عکس یا ضبط فیلم">
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- پنجره پیش‌نمایش ویدیو + کپشن قبل از ارسال در چت -->
+    <div class="modal-overlay hidden" id="video-preview-modal" onclick="if (event.target === this) closeVideoPreviewModal();">
+        <div class="glass-card modal-box profile-modal-box image-preview-box" onclick="event.stopPropagation();" role="dialog" aria-modal="true" aria-labelledby="video-preview-title">
+            <h3 id="video-preview-title" data-i18n="sendVideoTitle">ارسال ویدیو</h3>
+            <div class="image-preview-stage video-preview-stage">
+                <video id="video-preview-el" playsinline controls></video>
+            </div>
+            <form id="video-preview-form" onsubmit="confirmSendPreviewVideo(event)">
+                <div class="profile-field">
+                    <input type="text" id="video-caption-input" dir="rtl" maxlength="1000" placeholder="افزودن توضیح (کپشن) اختیاری..." data-i18n-placeholder="captionPlaceholder" autocomplete="off">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="secondary-btn" onclick="closeVideoPreviewModal()" data-i18n="cancel">انصراف</button>
+                    <button type="submit" class="primary-btn" id="confirm-send-video-btn" data-i18n="sendVideoBtn">ارسال ویدیو</button>
                 </div>
             </form>
         </div>
