@@ -7497,12 +7497,12 @@ body.nova-animating .tg-live-dot {
     .modal-overlay {
         backdrop-filter: none !important;
         -webkit-backdrop-filter: none !important;
-        background: rgba(0, 0, 0, 0.56) !important;
+        background: rgba(0, 0, 0, 0.56);
         animation: tgOverlayIn 0.22s ease-out both !important;
     }
 
     body.app-theme-tg-day .modal-overlay {
-        background: rgba(15, 23, 42, 0.36) !important;
+        background: rgba(15, 23, 42, 0.36);
     }
 
     .modal-box.glass-card {
@@ -19990,103 +19990,6 @@ body.app-theme-tg-day .tg-folder-tab.active {
     background-size: 100% 100% !important;
 }
 
-/* معماری Pre-Composited GPU برای #settings-modal (صفر لگ هنگام باز و بسته شدن) */
-#settings-modal {
-    display: flex !important;
-    visibility: visible;
-    opacity: 1;
-    pointer-events: auto;
-    animation: none !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-    background: rgba(0, 0, 0, 0.62) !important;
-    will-change: opacity;
-    transition:
-        opacity 0.24s cubic-bezier(0.32, 0.72, 0, 1),
-        visibility 0s linear 0s !important;
-}
-
-body.app-theme-tg-day #settings-modal {
-    background: rgba(15, 23, 42, 0.36) !important;
-}
-
-#settings-modal.hidden {
-    display: flex !important;
-    visibility: hidden !important;
-    opacity: 0 !important;
-    pointer-events: none !important;
-    transition:
-        opacity 0.22s cubic-bezier(0.32, 0.72, 0, 1),
-        visibility 0s linear 0.22s !important;
-}
-
-#settings-modal.is-closing {
-    opacity: 0 !important;
-    pointer-events: none !important;
-    animation: none !important;
-    transition:
-        opacity 0.22s cubic-bezier(0.32, 0.72, 0, 1),
-        visibility 0s linear 0.22s !important;
-}
-
-#settings-modal .tg-settings-modal {
-    animation: none !important;
-    contain: layout style paint;
-    will-change: transform, opacity;
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
-    transform: translate3d(0, 0, 0) scale(1);
-    opacity: 1;
-    transition:
-        transform 0.3s cubic-bezier(0.32, 0.72, 0, 1),
-        opacity 0.22s cubic-bezier(0.32, 0.72, 0, 1) !important;
-}
-
-#settings-modal.hidden .tg-settings-modal,
-#settings-modal.is-closing .tg-settings-modal {
-    animation: none !important;
-    transform: translate3d(0, 22px, 0) scale(0.96) !important;
-    opacity: 0 !important;
-}
-
-@media (max-width: 768px) {
-    #settings-modal .tg-settings-topbar,
-    #settings-modal .tg-settings-hero {
-        backdrop-filter: none !important;
-        -webkit-backdrop-filter: none !important;
-    }
-
-    #settings-modal .tg-settings-modal {
-        transform: translate3d(0, 0, 0);
-        opacity: 1 !important;
-        transition: transform 0.32s cubic-bezier(0.32, 0.72, 0, 1) !important;
-    }
-
-    #settings-modal.hidden .tg-settings-modal,
-    #settings-modal.is-closing .tg-settings-modal {
-        transform: translate3d(0, 100%, 0) !important;
-        opacity: 1 !important;
-        transition: transform 0.25s cubic-bezier(0.32, 0.72, 0, 1) !important;
-    }
-}
-
-#settings-modal.sheet-overlay-dragging {
-    transition: none !important;
-}
-
-#settings-modal .tg-settings-modal.sheet-dragging {
-    transition: none !important;
-}
-
-#settings-modal.sheet-overlay-settling {
-    transition: opacity 0.24s cubic-bezier(0.32, 0.72, 0, 1) !important;
-}
-
-#settings-modal .tg-settings-modal.sheet-settling {
-    transition: transform 0.24s cubic-bezier(0.32, 0.72, 0, 1) !important;
-}
-
-
 /* =========================================================
    پک بهینه‌سازی جهانی صفر-لگ + لنز شیشه مایع iOS در کل برنامه (v133)
    - لنز شیشه مایع متحرک iOS برای تمام تب‌های سنجاقک، تنظیمات، نقشه، استوری، گروه و ایموجی
@@ -20291,93 +20194,6 @@ body.app-theme-tg-day .tg-live-loc-bar.tg-liquid-group .tg-liquid-lens {
     border-color: transparent !important;
 }
 
-/* ۴. معماری Pre-Composited GPU برای شیت سنجاقک (#tg-attach-sheet) — صفر لگ در باز و بسته شدن */
-#tg-attach-sheet {
-    display: flex !important;
-    visibility: visible;
-    opacity: 1;
-    pointer-events: auto;
-    animation: none !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-    background: rgba(0, 0, 0, 0.58) !important;
-    will-change: opacity;
-    transition:
-        opacity 0.22s cubic-bezier(0.32, 0.72, 0, 1),
-        visibility 0s linear 0s !important;
-}
-
-body.app-theme-tg-day #tg-attach-sheet {
-    background: rgba(15, 23, 42, 0.36) !important;
-}
-
-#tg-attach-sheet.hidden {
-    display: flex !important;
-    visibility: hidden !important;
-    opacity: 0 !important;
-    pointer-events: none !important;
-    transition:
-        opacity 0.2s cubic-bezier(0.32, 0.72, 0, 1),
-        visibility 0s linear 0.2s !important;
-}
-
-#tg-attach-sheet.is-closing {
-    opacity: 0 !important;
-    pointer-events: none !important;
-    animation: none !important;
-    transition:
-        opacity 0.2s cubic-bezier(0.32, 0.72, 0, 1),
-        visibility 0s linear 0.2s !important;
-}
-
-#tg-attach-sheet .tg-attach-sheet-box {
-    animation: none !important;
-    contain: layout style paint;
-    will-change: transform, opacity;
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
-    transform: translate3d(0, 0, 0) scale(1);
-    opacity: 1;
-    transition:
-        transform 0.3s cubic-bezier(0.32, 0.72, 0, 1),
-        opacity 0.22s cubic-bezier(0.32, 0.72, 0, 1) !important;
-}
-
-#tg-attach-sheet.hidden .tg-attach-sheet-box,
-#tg-attach-sheet.is-closing .tg-attach-sheet-box {
-    animation: none !important;
-    transform: translate3d(0, 22px, 0) scale(0.96) !important;
-    opacity: 0 !important;
-}
-
-@media (max-width: 768px) {
-    #tg-attach-sheet .tg-attach-sheet-box {
-        transform: translate3d(0, 0, 0);
-        opacity: 1 !important;
-        transition: transform 0.32s cubic-bezier(0.32, 0.72, 0, 1) !important;
-    }
-
-    #tg-attach-sheet.hidden .tg-attach-sheet-box,
-    #tg-attach-sheet.is-closing .tg-attach-sheet-box {
-        transform: translate3d(0, 100%, 0) !important;
-        opacity: 1 !important;
-        transition: transform 0.24s cubic-bezier(0.32, 0.72, 0, 1) !important;
-    }
-}
-
-#tg-attach-sheet.sheet-overlay-dragging,
-#tg-attach-sheet .tg-attach-sheet-box.sheet-dragging {
-    transition: none !important;
-}
-
-#tg-attach-sheet.sheet-overlay-settling {
-    transition: opacity 0.24s cubic-bezier(0.32, 0.72, 0, 1) !important;
-}
-
-#tg-attach-sheet .tg-attach-sheet-box.sheet-settling {
-    transition: transform 0.24s cubic-bezier(0.32, 0.72, 0, 1) !important;
-}
-
 /* ۵. بهینه‌سازی دوربین تمام‌صفحه سنجاقک + انیمیشن چرخش بدون لگ */
 #tg-fscam-video {
     transition: opacity 0.18s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
@@ -20405,4 +20221,1858 @@ body.nova-sheet-open .tg-live-dot {
     .chat-list:not(.stories-flip-moving) .chat-item {
         contain: layout style;
     }
+}
+
+
+/* =========================================================
+   سیستم یکپارچه نرمی و ملایمت iOS برای باز و بسته شدن تمام بخش‌های اپ (v135)
+   - منحنی رسمی iOS UIKit: cubic-bezier(0.32, 0.72, 0, 1)
+   - باز شدن نرم و باوقار (0.42s - 0.44s) و بسته شدن ملایم و بدون پرش (0.34s - 0.36s)
+   ========================================================= */
+:root {
+    --ios-fluid: cubic-bezier(0.32, 0.72, 0, 1);
+    --ios-gentle: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes novaIosFadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes novaIosFadeOut {
+    from { opacity: 1; }
+    to   { opacity: 0; }
+}
+
+@keyframes novaIosModalIn {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 26px, 0) scale(0.94);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+@keyframes novaIosModalOut {
+    from {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: translate3d(0, 24px, 0) scale(0.95);
+    }
+}
+
+@keyframes novaIosSheetSilkUp {
+    from {
+        opacity: 0.82;
+        transform: translate3d(0, 100%, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes novaIosSheetSilkDown {
+    from {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+    to {
+        opacity: 0.78;
+        transform: translate3d(0, 100%, 0);
+    }
+}
+
+@keyframes novaIosAlertIn {
+    from {
+        opacity: 0;
+        transform: scale(1.06);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes novaIosAlertOut {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+}
+
+/* ۱. تمام مودال‌ها و پنجره‌های برنامه (تنظیمات، سنجاقک، پروفایل، گروه، فوروارد، حذف، پیش‌نمایش، زمان‌بندی، پوشه‌ها و...) */
+.modal-overlay:not(.hidden):not(.is-closing) {
+    animation: novaIosFadeIn 0.36s var(--ios-fluid) both !important;
+    transition: none !important;
+}
+
+.modal-overlay.is-closing {
+    pointer-events: none !important;
+    animation: novaIosFadeOut 0.36s var(--ios-fluid) forwards !important;
+    transition: none !important;
+}
+
+.modal-overlay:not(.hidden):not(.is-closing) .modal-box {
+    animation: novaIosModalIn 0.42s var(--ios-fluid) both !important;
+    transition: transform 0.36s var(--ios-fluid), opacity 0.34s var(--ios-fluid) !important;
+}
+
+.modal-overlay.is-closing .modal-box {
+    animation: novaIosModalOut 0.36s var(--ios-fluid) forwards !important;
+    transition: none !important;
+}
+
+
+
+/* شیت‌های پایین صفحه روی موبایل — حرکت نرم، آرام و باوقار iOS در باز و بسته شدن */
+@media (max-width: 768px) {
+    .modal-overlay:not(#delete-msg-modal):not(#settings-modal):not(#tg-attach-sheet):not(.hidden):not(.is-closing) .modal-box {
+        animation: novaIosSheetSilkUp 0.44s var(--ios-fluid) both !important;
+    }
+
+    .modal-overlay:not(#delete-msg-modal):not(#settings-modal):not(#tg-attach-sheet).is-closing .modal-box {
+        animation: novaIosSheetSilkDown 0.36s var(--ios-fluid) forwards !important;
+    }
+
+    #delete-msg-modal:not(.hidden):not(.is-closing) .modal-box {
+        animation: novaIosAlertIn 0.36s var(--ios-fluid) both !important;
+    }
+
+    #delete-msg-modal.is-closing .modal-box {
+        animation: novaIosAlertOut 0.32s var(--ios-fluid) forwards !important;
+    }
+
+    /* سر خوردن ملایم و نرم شیت پس از رها کردن انگشت (Drag-to-Dismiss) */
+    .modal-overlay.sheet-overlay-dragging,
+    .modal-overlay .modal-box.sheet-dragging {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .modal-overlay.sheet-overlay-settling {
+        animation: none !important;
+        transition: opacity 0.36s var(--ios-fluid) !important;
+    }
+
+    .modal-overlay .modal-box.sheet-settling {
+        animation: none !important;
+        transition: transform 0.36s var(--ios-fluid) !important;
+    }
+}
+
+/* ۲. ورود و خروج ابریشمی چت و بخش بایگانی در موبایل (0.44s iOS Navigation Curve) */
+@media (max-width: 768px) {
+    .app-layout .sidebar,
+    .sidebar-primary-layer {
+        transition: transform 0.44s var(--ios-fluid) !important;
+    }
+
+    .app-layout .sidebar::after,
+    .archived-view-scrim {
+        transition: opacity 0.44s var(--ios-fluid) !important;
+    }
+
+    .app-layout .chat-main,
+    .archived-view-panel {
+        transition:
+            transform 0.44s var(--ios-fluid),
+            visibility 0s linear 0.44s !important;
+    }
+
+    .app-layout.mobile-chat-open .chat-main,
+    .sidebar.is-archived-open .archived-view-panel {
+        transition:
+            transform 0.44s var(--ios-fluid),
+            visibility 0s linear 0s !important;
+    }
+}
+
+/* ۳. بزرگ‌نمایی عکس (Lightbox) با باز و بسته شدن نرم iOS */
+.lightbox-overlay:not(.hidden):not(.is-closing) {
+    animation: novaIosFadeIn 0.34s var(--ios-fluid) both !important;
+}
+
+.lightbox-overlay:not(.hidden):not(.is-closing) img {
+    animation: novaIosAlertIn 0.38s var(--ios-fluid) both !important;
+}
+
+.lightbox-overlay.is-closing {
+    pointer-events: none !important;
+    animation: novaIosFadeOut 0.32s var(--ios-fluid) forwards !important;
+}
+
+.lightbox-overlay.is-closing img {
+    animation: novaIosAlertOut 0.32s var(--ios-fluid) forwards !important;
+}
+
+/* ۴. نمایشگر استوری و شیت بازدیدکنندگان استوری */
+.story-viewer-overlay:not(.hidden):not(.is-closing) {
+    animation: novaIosFadeIn 0.36s var(--ios-fluid) both !important;
+}
+
+.story-viewer-overlay:not(.hidden):not(.is-closing) .story-viewer-card {
+    animation: novaIosModalIn 0.42s var(--ios-fluid) both !important;
+}
+
+.story-viewer-overlay.is-closing {
+    animation: novaIosFadeOut 0.34s var(--ios-fluid) forwards !important;
+}
+
+.story-viewer-overlay.is-closing .story-viewer-card {
+    animation: novaIosModalOut 0.34s var(--ios-fluid) forwards !important;
+}
+
+.story-viewers-sheet:not(.hidden):not(.is-closing) {
+    animation: novaIosFadeIn 0.32s var(--ios-fluid) both !important;
+}
+
+.story-viewers-sheet:not(.hidden):not(.is-closing) .story-viewers-box {
+    animation: novaIosSheetSilkUp 0.4s var(--ios-fluid) both !important;
+}
+
+.story-viewers-sheet.is-closing {
+    pointer-events: none !important;
+    animation: novaIosFadeOut 0.32s var(--ios-fluid) forwards !important;
+}
+
+.story-viewers-sheet.is-closing .story-viewers-box {
+    animation: novaIosSheetSilkDown 0.32s var(--ios-fluid) forwards !important;
+}
+
+/* ۵. پیش‌نمایش چت (Chat Peek) با باز و بسته شدن ملایم iOS */
+.chat-peek-overlay {
+    transition:
+        opacity 0.36s var(--ios-fluid),
+        visibility 0s linear 0.36s !important;
+}
+
+.chat-peek-overlay.is-open {
+    transition:
+        opacity 0.36s var(--ios-fluid),
+        visibility 0s linear 0s !important;
+}
+
+.chat-peek-wrap {
+    transition:
+        transform 0.4s var(--ios-fluid),
+        opacity 0.34s var(--ios-fluid) !important;
+}
+
+/* ۶. منوی گزینه‌های ارسال، منوی بایگانی و دوربین تمام‌صفحه سنجاقک */
+.send-options-overlay:not(.hidden):not(.is-closing),
+.archive-options-overlay:not(.hidden):not(.is-closing) {
+    animation: novaIosFadeIn 0.32s var(--ios-fluid) both !important;
+}
+
+.send-options-overlay.is-closing,
+.archive-options-overlay.is-closing {
+    animation: novaIosFadeOut 0.3s var(--ios-fluid) forwards !important;
+}
+
+.send-options-overlay:not(.hidden):not(.is-closing) .send-options-anchor,
+.archive-options-overlay:not(.hidden):not(.is-closing) .archive-options-card {
+    animation: novaIosModalIn 0.36s var(--ios-fluid) both !important;
+}
+
+.send-options-overlay.is-closing .send-options-anchor,
+.archive-options-overlay.is-closing .archive-options-card {
+    animation: novaIosModalOut 0.3s var(--ios-fluid) forwards !important;
+}
+
+.tg-fscam-overlay:not(.hidden):not(.is-closing) {
+    animation: novaIosFadeIn 0.36s var(--ios-fluid) both !important;
+}
+
+.tg-fscam-overlay.is-closing {
+    pointer-events: none !important;
+    animation: novaIosFadeOut 0.32s var(--ios-fluid) forwards !important;
+}
+
+/* ۷. منوی سه‌نقطه پیام، پنل ایموجی و نوارهای کمکی با ریتم آرام iOS */
+.msg-context-menu {
+    animation: novaMenuSilkIn 0.32s var(--ios-fluid) both !important;
+}
+
+.emoji-picker {
+    animation: emojiPopUp 0.34s var(--ios-fluid) both !important;
+}
+
+.pinned-banner,
+.chat-search-bar,
+.multi-select-bar {
+    animation: novaSlideDownSilk 0.34s var(--ios-fluid) both !important;
+}
+
+.reply-banner,
+.edit-banner,
+.blocked-banner,
+.voice-record-bar,
+.typing-indicator,
+.scheduled-banner,
+.mention-popup,
+.scroll-bottom-btn {
+    animation: novaSlideUpSilk 0.34s var(--ios-fluid) both !important;
+}
+
+
+/* =========================================================
+   تنظیمات و انیمیشن سوایپ گفتگوها (بایگانی / بی‌صدا / جابه‌جایی پوشه‌ها) (v136)
+   ========================================================= */
+.tg-settings-swipe-block {
+    padding: 11px 13px 13px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+body.app-theme-tg-day .tg-settings-swipe-block {
+    border-top-color: rgba(15, 23, 42, 0.07);
+}
+
+.tg-swipe-pills {
+    display: flex !important;
+    width: 100%;
+    margin-top: 9px;
+    gap: 4px;
+}
+
+.tg-swipe-pills .tg-font-pill {
+    flex: 1 1 0;
+    text-align: center;
+    padding: 7px 6px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+/* لایه اکشن پشت ردیف گفتگو هنگام کشیدن به چپ یا راست */
+.chat-item.is-swipe-dragging,
+.chat-item.is-swipe-settling {
+    overflow: hidden !important;
+    touch-action: pan-y;
+}
+
+.chat-item.is-swipe-dragging > *:not(.chat-swipe-reveal) {
+    transition: none !important;
+    will-change: transform;
+}
+
+.chat-item.is-swipe-settling > *:not(.chat-swipe-reveal) {
+    transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1) !important;
+}
+
+.chat-swipe-reveal {
+    position: absolute;
+    top: 2px;
+    bottom: 2px;
+    width: 118px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0;
+    color: #ffffff;
+    transition: opacity 0.24s cubic-bezier(0.32, 0.72, 0, 1), filter 0.18s ease;
+}
+
+.chat-swipe-reveal.edge-left {
+    left: 2px;
+}
+
+.chat-swipe-reveal.edge-right {
+    right: 2px;
+}
+
+.chat-swipe-reveal.is-archive {
+    background: linear-gradient(135deg, #0ea5e9, #2563eb);
+}
+
+.chat-swipe-reveal.is-unarchive {
+    background: linear-gradient(135deg, #06b6d4, #0d9488);
+}
+
+.chat-swipe-reveal.is-mute {
+    background: linear-gradient(135deg, #f59e0b, #ea580c);
+}
+
+.chat-swipe-reveal.is-unmute {
+    background: linear-gradient(135deg, #10b981, #059669);
+}
+
+.chat-swipe-reveal.is-ready {
+    filter: brightness(1.12);
+}
+
+.chat-swipe-reveal-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.2;
+    padding: 0 8px;
+    text-align: center;
+    transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* کشیدن لیست چت برای جابه‌جایی بین پوشه‌ها وقتی اکشن سوایپ غیرفعال است */
+.chat-list.is-folder-swiping {
+    transition: none !important;
+    will-change: transform !important;
+}
+
+.chat-list.is-folder-settling {
+    transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1) !important;
+    will-change: transform !important;
+}
+
+
+/* رفع باگ قرار گرفتن دکمه‌های Map/Satellite وسط نقشه روی پین (تداخل position با لنز شیشه‌ای) (v137) */
+.tg-map-controls-bar.tg-liquid-group {
+    position: absolute !important;
+    top: 10px !important;
+    right: 10px !important;
+    z-index: 6 !important;
+}
+
+
+/* =========================================================
+   ارتقای نرمی ابریشمی تلگرامی، باز/بسته شدن مخملی تنظیمات و سنجاقک
+   + رفع کامل اولویت کشیدن شیت با انگشت (Drag-to-Dismiss) (v138)
+   ========================================================= */
+:root {
+    --ios-velvet: cubic-bezier(0.22, 1, 0.36, 1);
+    --ios-velvet-out: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@keyframes novaVelvetModalIn {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 22px, 0) scale(0.96);
+    }
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+@keyframes novaVelvetModalOut {
+    0% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate3d(0, 18px, 0) scale(0.965);
+    }
+}
+
+@keyframes novaVelvetSheetUp {
+    0% {
+        opacity: 0.9;
+        transform: translate3d(0, 100%, 0);
+    }
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes novaVelvetSheetDown {
+    0% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+    100% {
+        opacity: 0.88;
+        transform: translate3d(0, 100%, 0);
+    }
+}
+
+/* ۱. نرمی بالاتر لنز شیشه مایع تلگرامی هنگام جابه‌جایی بین تب‌ها و پوشه‌ها */
+.tg-liquid-lens {
+    transition:
+        transform 0.44s cubic-bezier(0.22, 1.08, 0.36, 1),
+        width 0.38s cubic-bezier(0.22, 1.04, 0.36, 1),
+        height 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.26s ease,
+        border-color 0.26s ease !important;
+}
+
+
+
+/* =========================================================
+   ۲. موتور انیمیشن WAAPI خالص GPU برای تنظیمات و سنجاقک (صفر تداخل CSS)
+      + نرمی ملایم و ابریشمی باز و بسته شدن چت‌ها در موبایل و دسکتاپ (v140)
+   ========================================================= */
+#settings-modal.modal-overlay,
+#settings-modal.modal-overlay:not(.hidden):not(.is-closing),
+#settings-modal.modal-overlay.is-closing,
+#tg-attach-sheet.modal-overlay,
+#tg-attach-sheet.modal-overlay:not(.hidden):not(.is-closing),
+#tg-attach-sheet.modal-overlay.is-closing {
+    animation: none !important;
+    transition: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background-color: rgba(0, 0, 0, 0.58);
+    will-change: background-color;
+}
+
+body.app-theme-tg-day #settings-modal.modal-overlay,
+body.app-theme-tg-day #tg-attach-sheet.modal-overlay {
+    background-color: rgba(15, 23, 42, 0.34);
+}
+
+#settings-modal.modal-overlay.hidden,
+#tg-attach-sheet.modal-overlay.hidden {
+    display: none !important;
+    pointer-events: none !important;
+}
+
+#settings-modal.modal-overlay.is-closing,
+#tg-attach-sheet.modal-overlay.is-closing {
+    pointer-events: none !important;
+}
+
+#settings-modal.modal-overlay .tg-settings-modal,
+#settings-modal.modal-overlay:not(.hidden):not(.is-closing) .tg-settings-modal,
+#settings-modal.modal-overlay.is-closing .tg-settings-modal,
+#tg-attach-sheet.modal-overlay .tg-attach-sheet-box,
+#tg-attach-sheet.modal-overlay:not(.hidden):not(.is-closing) .tg-attach-sheet-box,
+#tg-attach-sheet.modal-overlay.is-closing .tg-attach-sheet-box {
+    animation: none !important;
+    transition: none !important;
+    contain: layout style paint;
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+@media (max-width: 768px) {
+    #settings-modal .tg-settings-topbar,
+    #settings-modal .tg-settings-hero {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+    }
+
+    #settings-modal.modal-overlay.sheet-overlay-settling,
+    #tg-attach-sheet.modal-overlay.sheet-overlay-settling {
+        transition: background-color 0.52s cubic-bezier(0.26, 0.86, 0.32, 1) !important;
+    }
+
+    #settings-modal.modal-overlay .tg-settings-modal.sheet-settling,
+    #tg-attach-sheet.modal-overlay .tg-attach-sheet-box.sheet-settling {
+        transition: transform 0.56s cubic-bezier(0.26, 0.86, 0.32, 1) !important;
+    }
+}
+
+/* ۳. باز و بسته شدن ملایم، آرام و ابریشمی چت‌ها (موبایل و دسکتاپ) */
+.chat-main.room-entering .chat-messages {
+    animation: novaGentleChatOpen 0.48s cubic-bezier(0.26, 0.86, 0.32, 1) both !important;
+}
+
+.chat-main.room-entering .active-chat-info {
+    animation: novaGentleHeaderFade 0.42s cubic-bezier(0.26, 0.86, 0.32, 1) both;
+}
+
+@keyframes novaGentleChatOpen {
+    from {
+        opacity: 0.14;
+        transform: translate3d(0, 18px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes novaGentleHeaderFade {
+    from {
+        opacity: 0.38;
+        transform: translate3d(0, 5px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@media (max-width: 768px) {
+    .app-layout .sidebar,
+    .sidebar-primary-layer {
+        transition: transform 0.56s cubic-bezier(0.26, 0.86, 0.32, 1) !important;
+    }
+
+    .app-layout .sidebar::after,
+    .archived-view-scrim {
+        background: rgba(0, 0, 0, 0.34);
+        transition: opacity 0.56s cubic-bezier(0.26, 0.86, 0.32, 1) !important;
+    }
+
+    .app-layout.mobile-chat-open .sidebar {
+        transform: translate3d(20%, 0, 0) !important;
+    }
+
+    html[dir="ltr"] .app-layout.mobile-chat-open .sidebar {
+        transform: translate3d(-20%, 0, 0) !important;
+    }
+
+    .app-layout .chat-main,
+    .archived-view-panel {
+        transition:
+            transform 0.56s cubic-bezier(0.26, 0.86, 0.32, 1),
+            visibility 0s linear 0.56s !important;
+    }
+
+    .app-layout.mobile-chat-open .chat-main,
+    .sidebar.is-archived-open .archived-view-panel {
+        transition:
+            transform 0.56s cubic-bezier(0.26, 0.86, 0.32, 1),
+            visibility 0s linear 0s !important;
+    }
+}
+
+/* =========================================================
+   یکپارچه‌سازی نرمی ابریشمی ورود و خروج چت (0.56s cubic-bezier(0.26, 0.86, 0.32, 1))
+   روی بخش استوری، نمایشگر استوری، سوییچ تم‌ها، گزینه‌های تنظیمات،
+   گزینه‌های سنجاقک و دو پنجره کنار تنظیمات (گروه و پروفایل من) (v141)
+   ========================================================= */
+:root {
+    --chat-glide: cubic-bezier(0.26, 0.86, 0.32, 1);
+}
+
+/* ۱. تمام شیت‌ها و پنجره‌های کنار تنظیمات و زیرمنوها — انیمیشن WAAPI خالص GPU بدون تداخل CSS */
+:is(
+    #group-modal,
+    #my-profile-view-modal,
+    #story-create-modal,
+    #profile-modal,
+    #new-chat-modal,
+    #folders-modal,
+    #passcode-modal,
+    #forward-modal,
+    #group-info-modal,
+    #edit-group-modal,
+    #view-profile-modal,
+    #schedule-modal,
+    #scheduled-list-modal,
+    #image-preview-modal,
+    #video-preview-modal
+).modal-overlay {
+    animation: none !important;
+    transition: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background-color: rgba(0, 0, 0, 0.58);
+    will-change: background-color;
+}
+
+body.app-theme-tg-day :is(
+    #group-modal,
+    #my-profile-view-modal,
+    #story-create-modal,
+    #profile-modal,
+    #new-chat-modal,
+    #folders-modal,
+    #passcode-modal,
+    #forward-modal,
+    #group-info-modal,
+    #edit-group-modal,
+    #view-profile-modal,
+    #schedule-modal,
+    #scheduled-list-modal,
+    #image-preview-modal,
+    #video-preview-modal
+).modal-overlay {
+    background-color: rgba(15, 23, 42, 0.34);
+}
+
+:is(
+    #group-modal,
+    #my-profile-view-modal,
+    #story-create-modal,
+    #profile-modal,
+    #new-chat-modal,
+    #folders-modal,
+    #passcode-modal,
+    #forward-modal,
+    #group-info-modal,
+    #edit-group-modal,
+    #view-profile-modal,
+    #schedule-modal,
+    #scheduled-list-modal,
+    #image-preview-modal,
+    #video-preview-modal
+).modal-overlay.is-closing {
+    pointer-events: none !important;
+}
+
+:is(
+    #group-modal,
+    #my-profile-view-modal,
+    #story-create-modal,
+    #profile-modal,
+    #new-chat-modal,
+    #folders-modal,
+    #passcode-modal,
+    #forward-modal,
+    #group-info-modal,
+    #edit-group-modal,
+    #view-profile-modal,
+    #schedule-modal,
+    #scheduled-list-modal,
+    #image-preview-modal,
+    #video-preview-modal
+).modal-overlay .modal-box {
+    animation: none !important;
+    transition: none !important;
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+/* زیرمنو باز روی تنظیمات — کوچک شدن نرم پس‌زمینه تنظیمات با همان منحنی چت */
+#settings-modal .tg-settings-modal {
+    transition: transform 0.5s var(--chat-glide), opacity 0.44s var(--chat-glide) !important;
+}
+#settings-modal.modal-overlay.sheet-overlay-dragging .tg-settings-modal,
+#settings-modal.modal-overlay .tg-settings-modal.sheet-dragging {
+    transition: none !important;
+}
+
+/* ۲. بخش استوری (باز و بسته شدن کشوی استوری‌ها دقیقاً هم‌ریتم ورود و خروج چت) */
+.stories-strip {
+    transition: height 0.56s var(--chat-glide), border-color 0.42s var(--chat-glide) !important;
+}
+
+.chat-list.stories-flip-moving {
+    transition: transform 0.56s var(--chat-glide) !important;
+}
+
+.stories-strip .tg-stories-compact-bar,
+.stories-strip.is-collapsed .tg-stories-compact-bar {
+    transition:
+        opacity 0.36s var(--chat-glide) 0.1s,
+        transform 0.52s var(--chat-glide) 0.04s,
+        border-color 0.28s var(--chat-glide),
+        background-color 0.28s var(--chat-glide) !important;
+}
+
+.stories-strip:not(.is-collapsed) .tg-stories-compact-bar {
+    transition:
+        opacity 0.24s var(--chat-glide),
+        transform 0.44s var(--chat-glide) !important;
+}
+
+.stories-strip .tg-stories-drawer,
+.stories-strip:not(.is-collapsed) .tg-stories-drawer {
+    transition:
+        opacity 0.44s var(--chat-glide) 0.06s,
+        transform 0.56s var(--chat-glide) !important;
+}
+
+.stories-strip.is-collapsed .tg-stories-drawer {
+    transition:
+        opacity 0.28s var(--chat-glide),
+        transform 0.48s var(--chat-glide) !important;
+}
+
+.stories-strip .story-bubble-item {
+    transition:
+        transform 0.52s var(--chat-glide) calc(var(--story-idx, 0) * 24ms),
+        opacity 0.4s var(--chat-glide) calc(var(--story-idx, 0) * 20ms) !important;
+}
+
+/* ۳. خود استوری (نمایشگر تمام‌صفحه استوری، جابه‌جایی بین استوری‌ها و لیست بازدیدکنندگان) */
+.story-viewer-overlay {
+    animation: novaStoryBgIn 0.48s var(--chat-glide) both !important;
+}
+
+.story-viewer-card {
+    animation: novaIosStoryOpen 0.54s var(--chat-glide) both !important;
+}
+
+.story-viewer-overlay.is-closing {
+    animation: novaStoryBgOut 0.44s var(--chat-glide) forwards !important;
+}
+
+.story-viewer-overlay.is-closing .story-viewer-card {
+    animation: novaIosStoryClose 0.46s var(--chat-glide) forwards !important;
+}
+
+.story-viewer-content.story-slide-next-a,
+.story-viewer-content.story-slide-next-b,
+.story-viewer-content.story-slide-prev-a,
+.story-viewer-content.story-slide-prev-b {
+    animation-duration: 0.42s !important;
+    animation-timing-function: var(--chat-glide) !important;
+}
+
+.story-viewer-card.story-switch-next-a,
+.story-viewer-card.story-switch-next-b,
+.story-viewer-card.story-switch-prev-a,
+.story-viewer-card.story-switch-prev-b {
+    animation-duration: 0.48s !important;
+    animation-timing-function: var(--chat-glide) !important;
+}
+
+.story-viewers-sheet {
+    animation: tgOverlayIn 0.42s var(--chat-glide) both !important;
+}
+
+.story-viewers-sheet.is-closing {
+    pointer-events: none;
+    animation: tgOverlayOut 0.42s var(--chat-glide) forwards !important;
+}
+
+.story-viewers-box {
+    animation: novaIosSheetUp 0.5s var(--chat-glide) both !important;
+}
+
+.story-viewers-sheet.is-closing .story-viewers-box {
+    animation: novaIosSheetDown 0.44s var(--chat-glide) forwards !important;
+}
+
+/* ۴. نرمی ابریشمی سوییچ کردن بین تم‌ها (فقط در ۵۶۰ms تغییر تم فعال است تا اسکرول سبک بماند) */
+body.nova-theme-switching,
+body.nova-theme-switching .app-layout,
+body.nova-theme-switching .sidebar,
+body.nova-theme-switching .sidebar-header,
+body.nova-theme-switching .chat-main,
+body.nova-theme-switching .chat-header,
+body.nova-theme-switching .chat-input-area,
+body.nova-theme-switching .chat-item,
+body.nova-theme-switching .message,
+body.nova-theme-switching .tg-settings-modal,
+body.nova-theme-switching .tg-settings-card,
+body.nova-theme-switching .tg-settings-hero,
+body.nova-theme-switching .tg-settings-topbar,
+body.nova-theme-switching .tg-app-theme-card,
+body.nova-theme-switching .modal-box {
+    transition:
+        background-color 0.52s var(--chat-glide),
+        background 0.52s var(--chat-glide),
+        color 0.44s var(--chat-glide),
+        border-color 0.48s var(--chat-glide),
+        box-shadow 0.48s var(--chat-glide) !important;
+}
+
+/* ۵. نرمی گزینه‌های تنظیمات، سنجاقک، و دو پنجره کنار تنظیمات (گروه و پروفایل من) */
+.tg-settings-row,
+.tg-app-theme-card,
+.tg-theme-dot,
+.tg-font-pill,
+.tg-switch,
+.tg-switch span,
+.tg-mini-pill-btn,
+.tg-attach-tab,
+.tg-attach-tab-icon,
+.tg-attach-quick-btn,
+.tg-attach-item,
+.tg-gallery-tile,
+.modal-tab,
+.my-story-card,
+.my-profile-stat-card,
+.my-profile-action-btn,
+.story-bg-dot,
+.folder-row-card {
+    transition:
+        transform 0.38s var(--chat-glide),
+        background-color 0.34s var(--chat-glide),
+        border-color 0.34s var(--chat-glide),
+        color 0.3s var(--chat-glide),
+        box-shadow 0.36s var(--chat-glide),
+        opacity 0.3s var(--chat-glide) !important;
+}
+
+.tg-settings-row:not(.static):active,
+.tg-attach-item:active,
+.tg-attach-quick-btn:active,
+.my-story-card:active {
+    transform: scale(0.985) !important;
+    transition-duration: 0.16s !important;
+}
+
+.tg-app-theme-card:active,
+.tg-attach-tab:active,
+.modal-tab:active {
+    transform: scale(0.95) !important;
+    transition-duration: 0.15s !important;
+}
+
+/* انیمیشن نرم باز شدن لیست کاربران بلاک‌شده داخل تنظیمات */
+.tg-blocked-list:not(.hidden) {
+    animation: novaGentleHeaderFade 0.4s var(--chat-glide) both;
+}
+
+/* =========================================================
+   نرمی ابریشمی سوییچ تب‌های ساخت گروه (Liquid Lens)،
+   رفع کامل لگ باز و بسته شدن بخش استوری (Zero-Reflow FLIP)
+   و حذف دکمه‌های + و − لوکیشن برای زوم دو‌انگشتی نرم (v142)
+   ========================================================= */
+
+/* ۱. سوییچ ابریشمی کپسول شیشه‌ای تب‌ها (Create Group / Join with Code و بقیه تب‌ها) دقیقاً هم‌ریتم چت */
+.tg-liquid-lens {
+    transition:
+        transform 0.56s var(--chat-glide),
+        width 0.52s var(--chat-glide),
+        height 0.52s var(--chat-glide),
+        box-shadow 0.42s var(--chat-glide),
+        border-color 0.42s var(--chat-glide) !important;
+}
+
+#group-modal .modal-box {
+    overflow: hidden;
+}
+
+#group-modal .modal-tabs {
+    position: relative;
+}
+
+#group-modal .modal-tab {
+    position: relative;
+    z-index: 2;
+    transition: color 0.44s var(--chat-glide), opacity 0.36s var(--chat-glide) !important;
+}
+
+/* ۲. رفع کامل لگ باز و بسته شدن بخش استوری (حذف انیمیشن height و جایگزینی با GPU FLIP خالص) */
+.stories-strip {
+    transition: border-color 0.42s var(--chat-glide) !important;
+    will-change: auto !important;
+}
+
+.chat-list.stories-flip-moving,
+.tg-folders-bar.stories-flip-moving,
+.section-label.stories-flip-moving {
+    transition: none !important;
+    will-change: transform !important;
+    backface-visibility: hidden !important;
+    -webkit-backface-visibility: hidden !important;
+}
+
+.stories-strip .tg-stories-drawer,
+.stories-strip:not(.is-collapsed) .tg-stories-drawer {
+    will-change: transform, opacity;
+    transition:
+        opacity 0.46s var(--chat-glide) 0.04s,
+        transform 0.56s var(--chat-glide) !important;
+}
+
+.stories-strip.is-collapsed .tg-stories-drawer {
+    transition:
+        opacity 0.32s var(--chat-glide),
+        transform 0.52s var(--chat-glide) !important;
+}
+
+/* ۳. بخش لوکیشن: حذف کامل دکمه‌های + و − و آماده‌سازی نقشه برای زوم دو‌انگشتی (Pinch) ۶۰/۱۲۰ فریم */
+.tg-map-zoom-controls,
+#location-map-zoom-controls {
+    display: none !important;
+}
+
+.location-map-stage,
+#location-hd-map {
+    touch-action: none !important;
+    user-select: none !important;
+    -webkit-user-select: none !important;
+}
+
+#location-hd-map .tg-hd-map-plane {
+    will-change: transform;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+/* =========================================================
+   بخش پشتیبانی میروری داخل تنظیمات (#support-modal) + رفع باگ پس‌زمینه زیرمودال‌ها (v144)
+   ========================================================= */
+
+/* ۱. رفع کامل باگ دیده‌شدن لیست چت از پشت پنجره تنظیمات هنگام باز شدن زیرمودال‌ها (پشتیبانی، پروفایل، پوشه‌ها) */
+#settings-modal .tg-settings-modal {
+    transition: transform 0.52s var(--chat-glide) !important;
+}
+
+#settings-modal.settings-under-submodal .tg-settings-modal {
+    transform: scale(0.96) translate3d(0, 6px, 0) !important;
+    opacity: 1 !important;
+    filter: none !important;
+    pointer-events: none !important;
+}
+
+body.app-theme-tg-day #settings-modal.settings-under-submodal .tg-settings-modal {
+    opacity: 1 !important;
+    filter: none !important;
+}
+
+/* ۲. انیمیشن فوق‌نرم WAAPI و کشیدن با انگشت (Drag-to-Dismiss) برای پنجره پشتیبانی */
+#support-modal.modal-overlay {
+    animation: none !important;
+    transition: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background-color: rgba(0, 0, 0, 0.56);
+    will-change: background-color;
+}
+
+body.app-theme-tg-day #support-modal.modal-overlay {
+    background-color: rgba(15, 23, 42, 0.34);
+}
+
+#support-modal.modal-overlay.is-closing {
+    pointer-events: none !important;
+}
+
+#support-modal.modal-overlay.sheet-overlay-dragging {
+    animation: none !important;
+    transition: none !important;
+}
+
+#support-modal.modal-overlay.sheet-overlay-settling {
+    animation: none !important;
+    transition: opacity 0.46s var(--chat-glide) !important;
+}
+
+#support-modal.modal-overlay .modal-box {
+    animation: none !important;
+    transition: none !important;
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    overflow: hidden !important;
+    scrollbar-width: none !important;
+}
+
+#support-modal.modal-overlay .modal-box::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+}
+
+#support-modal.modal-overlay .modal-box.sheet-dragging {
+    animation: none !important;
+    transition: none !important;
+}
+
+#support-modal.modal-overlay .modal-box.sheet-settling {
+    animation: none !important;
+    transition: transform 0.56s var(--chat-glide) !important;
+}
+
+/* ۳. ابعاد فشرده و بدون اسکرول پنجره پشتیبانی در دسکتاپ و موبایل (حتی با کیبورد باز) */
+.support-modal-box {
+    max-width: 390px;
+    padding: 20px 20px 18px !important;
+}
+
+.support-hero-badge {
+    width: 44px;
+    height: 44px;
+    margin: 0 auto 8px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(14, 165, 233, 0.16));
+    border: 1px solid rgba(52, 211, 153, 0.38);
+    color: #34d399;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 20px -8px rgba(16, 185, 129, 0.45);
+}
+
+.support-hero-badge svg {
+    width: 22px;
+    height: 22px;
+}
+
+.support-modal-box h3 {
+    font-size: 16.5px;
+    margin-bottom: 4px;
+}
+
+.support-modal-box .subtitle {
+    font-size: 12px;
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+
+/* ۴. گزینه‌های موضوع با لنز شیشه مایع فوق‌نرم (Liquid Glass 2D Glide) */
+.support-topic-chips {
+    --lens-radius: 11px;
+    --lens-pad-y: 0px;
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    padding: 4px;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    margin-bottom: 10px;
+}
+
+.support-topic-chip {
+    position: relative;
+    z-index: 2;
+    padding: 8px 10px;
+    border-radius: 11px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #cbd5e1;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        color 0.34s var(--chat-glide),
+        transform 0.28s var(--chat-glide);
+}
+
+.support-topic-chip:hover {
+    color: #ffffff;
+}
+
+.support-topic-chip:active {
+    transform: scale(0.96);
+}
+
+.support-topic-chip.active {
+    color: #ffffff;
+}
+
+.support-topic-chips:not(.tg-liquid-group) .support-topic-chip.active {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.28), rgba(14, 165, 233, 0.22));
+    border-color: rgba(52, 211, 153, 0.62);
+}
+
+.support-textarea {
+    width: 100%;
+    height: 92px;
+    min-height: 82px;
+    max-height: 112px;
+    resize: none;
+    padding: 10px 13px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(3, 6, 14, 0.8);
+    color: #f8fafc;
+    font-size: 14px;
+    line-height: 1.55;
+    font-family: inherit;
+    outline: none;
+    transition:
+        border-color 0.32s var(--chat-glide),
+        box-shadow 0.32s var(--chat-glide),
+        background-color 0.32s var(--chat-glide);
+}
+
+.support-textarea:focus {
+    border-color: #34d399;
+    background: rgba(5, 10, 20, 0.92);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
+}
+
+.support-modal-box .modal-actions {
+    margin-top: 12px;
+}
+
+body.app-theme-tg-day .support-hero-badge {
+    background: rgba(16, 185, 129, 0.12);
+    border-color: rgba(16, 185, 129, 0.3);
+    color: #059669;
+    box-shadow: none;
+}
+
+body.app-theme-tg-day .support-topic-chips {
+    background: rgba(15, 23, 42, 0.05);
+    border-color: rgba(15, 23, 42, 0.08);
+}
+
+body.app-theme-tg-day .support-topic-chip {
+    color: #475569;
+}
+
+body.app-theme-tg-day .support-topic-chip.active {
+    color: #0284c7;
+}
+
+body.app-theme-tg-day .support-textarea {
+    background: #f1f5f9;
+    border-color: rgba(15, 23, 42, 0.12);
+    color: #0f172a;
+}
+
+body.app-theme-tg-day .support-textarea:focus {
+    background: #ffffff;
+    border-color: #10b981;
+}
+
+@media (max-width: 768px) {
+    #support-modal {
+        align-items: flex-end !important;
+        padding: 0 !important;
+    }
+
+    #support-modal .modal-box {
+        position: relative;
+        width: 100% !important;
+        max-width: 100% !important;
+        border-radius: 26px 26px 0 0 !important;
+        border-bottom: none !important;
+        padding: 20px 16px max(14px, env(safe-area-inset-bottom)) !important;
+        max-height: none !important;
+        overflow: hidden !important;
+    }
+
+    #support-modal .modal-box::before {
+        content: "";
+        position: absolute;
+        top: 8px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 38px;
+        height: 4px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.24);
+        pointer-events: none;
+        z-index: 10;
+    }
+
+    body.app-theme-tg-day #support-modal .modal-box::before {
+        background: rgba(15, 23, 42, 0.2);
+    }
+
+    .support-textarea {
+        font-size: 16px;
+        height: 82px;
+        min-height: 76px;
+    }
+}
+
+/* حالت فشرده خودکار هنگام باز شدن کیبورد موبایل برای جلوگیری کامل از اسکرول */
+@media (max-width: 768px) and (max-height: 560px) {
+    #support-modal .modal-box {
+        padding: 16px 14px 10px !important;
+    }
+
+    .support-hero-badge {
+        width: 34px;
+        height: 34px;
+        border-radius: 11px;
+        margin-bottom: 5px;
+    }
+
+    .support-hero-badge svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .support-modal-box h3 {
+        font-size: 15px;
+        margin-bottom: 2px;
+    }
+
+    .support-modal-box .subtitle {
+        font-size: 11.5px;
+        line-height: 1.4;
+        margin-bottom: 8px;
+    }
+
+    .support-topic-chips {
+        gap: 5px;
+        padding: 3px;
+        margin-bottom: 8px;
+    }
+
+    .support-topic-chip {
+        padding: 6px 8px;
+        font-size: 12px;
+    }
+
+    .support-textarea {
+        height: 62px;
+        min-height: 58px;
+        max-height: 68px;
+        padding: 8px 11px;
+    }
+
+    .support-modal-box .modal-actions {
+        margin-top: 8px;
+    }
+
+    .support-modal-box .modal-actions button {
+        padding: 10px 12px;
+    }
+}
+
+/* =========================================================
+   رفع باگ هم‌ترازی لنز شیشه مایع تنظیمات + رندر یکپارچه و بدون تیکه‌تیکه‌شدن نقشه GPS (v145)
+   ========================================================= */
+
+/* ۱. هم‌ترازی دقیق گزینه‌های تنظیمات (پس‌زمینه چت، اندازه متن، زبان) در فارسی و انگلیسی */
+.tg-wallpaper-pills.tg-liquid-group {
+    position: relative !important;
+    overflow: visible !important;
+    --lens-pad-y: 0px;
+    --lens-radius: 9px;
+}
+
+.tg-wallpaper-pills.tg-liquid-group .tg-font-pill {
+    position: relative !important;
+    z-index: 2 !important;
+    transition: color 0.28s var(--chat-glide), background-color 0.24s ease, border-color 0.24s ease !important;
+}
+
+.tg-wallpaper-pills.tg-liquid-group .tg-font-pill.active {
+    background: transparent !important;
+    border-color: transparent !important;
+    color: #ffffff !important;
+}
+
+body.app-theme-tg-day .tg-wallpaper-pills.tg-liquid-group .tg-font-pill.active {
+    color: #0284c7 !important;
+}
+
+/* ۲. دابل‌بافر نقشه GPS (جلوگیری کامل از تیکه‌تیکه شدن کاشی‌ها هنگام زوم و آن‌زوم) */
+.tg-hd-map-plane.is-buffering {
+    opacity: 0 !important;
+    transition: none !important;
+}
+
+.tg-hd-map-plane.is-ready {
+    opacity: 1 !important;
+    transition: opacity 0.16s ease-out !important;
+}
+
+.tg-hd-map-tile {
+    opacity: 0;
+    transition: opacity 0.12s ease-out;
+    will-change: opacity;
+}
+
+.tg-hd-map-tile.is-loaded {
+    opacity: 1;
+}
+
+/* =========================================================
+   صفحه اختصاصی دریافت پاسخ‌های پشتیبانی (صندوق پشتیبانی بدون ورود به چت) (v146)
+   ========================================================= */
+.settings-header-btn {
+    position: relative;
+}
+
+.settings-support-dot {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 0 2px #09111f, 0 0 8px rgba(16, 185, 129, 0.75);
+    pointer-events: none;
+}
+
+body.app-theme-tg-day .settings-support-dot {
+    box-shadow: 0 0 0 2px #ffffff;
+}
+
+.support-row-badge {
+    margin-inline-end: 4px;
+    background: linear-gradient(135deg, #10b981, #059669) !important;
+    box-shadow: 0 2px 10px rgba(16, 185, 129, 0.42) !important;
+}
+
+.support-modal-tabs {
+    margin-bottom: 10px !important;
+}
+
+.support-modal-tabs .modal-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 7px 10px;
+    font-size: 12.5px;
+}
+
+.support-tab-badge {
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #ffffff;
+    font-size: 10.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.support-inbox-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    height: 245px;
+    max-height: 245px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 6px 4px;
+    border-radius: 15px;
+    background: rgba(2, 5, 12, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    text-align: right;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148, 163, 184, 0.28) transparent;
+}
+
+html[dir="ltr"] .support-inbox-list {
+    text-align: left;
+}
+
+.support-inbox-empty {
+    margin: auto;
+    padding: 20px 14px;
+    text-align: center;
+    font-size: 12.5px;
+    line-height: 1.7;
+    color: #94a3b8;
+}
+
+.support-msg-card {
+    padding: 9px 11px;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    max-width: 92%;
+    word-wrap: break-word;
+    overflow-wrap: anywhere;
+}
+
+.support-msg-card.from-user {
+    align-self: flex-start;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.26);
+    border-bottom-right-radius: 5px;
+}
+
+.support-msg-card.from-admin {
+    align-self: flex-end;
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(14, 165, 233, 0.14));
+    border: 1px solid rgba(52, 211, 153, 0.42);
+    border-bottom-left-radius: 5px;
+}
+
+html[dir="ltr"] .support-msg-card.from-user {
+    align-self: flex-end;
+    border-bottom-right-radius: 5px;
+    border-bottom-left-radius: 14px;
+}
+
+html[dir="ltr"] .support-msg-card.from-admin {
+    align-self: flex-start;
+    border-bottom-left-radius: 5px;
+    border-bottom-right-radius: 14px;
+}
+
+.support-msg-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.support-msg-badge {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 999px;
+}
+
+.support-msg-badge.user {
+    background: rgba(56, 189, 248, 0.2);
+    color: #7dd3fc;
+}
+
+.support-msg-badge.admin {
+    background: rgba(16, 185, 129, 0.28);
+    color: #6ee7b7;
+}
+
+.support-msg-time {
+    font-size: 10px;
+    color: #94a3b8;
+}
+
+.support-msg-body {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #f1f5f9;
+    white-space: pre-wrap;
+}
+
+.support-msg-img {
+    max-width: 100%;
+    max-height: 160px;
+    border-radius: 10px;
+    object-fit: cover;
+    cursor: zoom-in;
+}
+
+.support-waiting-pill {
+    align-self: center;
+    margin-top: 2px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    font-size: 11px;
+    color: #94a3b8;
+}
+
+body.app-theme-tg-day .support-inbox-list {
+    background: #f1f5f9;
+    border-color: rgba(15, 23, 42, 0.08);
+}
+
+body.app-theme-tg-day .support-msg-card.from-user {
+    background: rgba(14, 165, 233, 0.12);
+    border-color: rgba(14, 165, 233, 0.26);
+}
+
+body.app-theme-tg-day .support-msg-card.from-admin {
+    background: rgba(16, 185, 129, 0.14);
+    border-color: rgba(16, 185, 129, 0.34);
+}
+
+body.app-theme-tg-day .support-msg-badge.user {
+    color: #0284c7;
+}
+
+body.app-theme-tg-day .support-msg-badge.admin {
+    color: #047857;
+}
+
+body.app-theme-tg-day .support-msg-body {
+    color: #0f172a;
+}
+
+body.app-theme-tg-day .support-waiting-pill {
+    background: #ffffff;
+    border-color: rgba(15, 23, 42, 0.08);
+    color: #64748b;
+}
+
+@media (max-width: 768px) and (max-height: 560px) {
+    .support-modal-tabs {
+        margin-bottom: 7px !important;
+    }
+
+    .support-modal-tabs .modal-tab {
+        padding: 5px 8px;
+        font-size: 12px;
+    }
+
+    .support-inbox-list {
+        height: 170px;
+        max-height: 170px;
+    }
+}
+
+/* =========================================================
+   همگام‌سازی کامل Chat Glide (0.56s cubic-bezier(0.26, 0.86, 0.32, 1))
+   روی تب‌های پشتیبانی، صفحه پشت تنظیمات و باز و بسته شدن کادر استوری (v147)
+   ========================================================= */
+#support-modal .support-modal-tabs .tg-liquid-lens {
+    transition:
+        transform 0.56s var(--chat-glide),
+        width 0.56s var(--chat-glide),
+        height 0.56s var(--chat-glide),
+        box-shadow 0.44s var(--chat-glide),
+        border-color 0.44s var(--chat-glide) !important;
+}
+
+#support-modal .support-modal-tabs .modal-tab {
+    transition: color 0.46s var(--chat-glide) !important;
+}
+
+#settings-modal .tg-settings-modal {
+    transition: none !important;
+    will-change: transform;
+}
+
+#settings-modal.settings-under-submodal .tg-settings-modal {
+    transform: scale(0.955) translate3d(0, 8px, 0) !important;
+    opacity: 1 !important;
+    filter: none !important;
+    pointer-events: none !important;
+}
+
+.stories-strip .tg-stories-drawer,
+.stories-strip.is-collapsed .tg-stories-drawer,
+.stories-strip .tg-stories-compact-bar,
+.stories-strip.is-collapsed .tg-stories-compact-bar,
+.stories-strip:not(.is-collapsed) .tg-stories-compact-bar {
+    transition: none !important;
+    will-change: transform, opacity;
+}
+
+/* =========================================================
+   حذف کامل لگ سوییچ تب‌های پشتیبانی، باز و بسته شدن پشتیبانی + صفحه پشتی تنظیمات
+   و باز و بسته شدن کادر استوری با ریتم خالص GPU Chat Glide (v148)
+   ========================================================= */
+
+/* ۱. پس‌زمینه محو خالص GPU (opacity به جای background-color) برای پنجره پشتیبانی */
+#support-modal.modal-overlay {
+    background-color: transparent !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    will-change: auto !important;
+}
+
+#support-modal.modal-overlay::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.56);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 0;
+    will-change: opacity;
+    transition: opacity 0.56s var(--chat-glide);
+}
+
+body.app-theme-tg-day #support-modal.modal-overlay::before {
+    background: rgba(15, 23, 42, 0.34);
+}
+
+#support-modal.modal-overlay.support-scrim-open::before {
+    opacity: 1;
+}
+
+#support-modal.modal-overlay .modal-box {
+    position: relative;
+    z-index: 1;
+    contain: layout style;
+}
+
+/* ۲. ارتفاع یکسان دو تب پشتیبانی (صفر تغییر ارتفاع و صفر Reflow در سوییچ بین Send Request و Support Replies) */
+#support-send-view,
+#support-inbox-view {
+    height: 306px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+#support-send-view #support-form {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 0;
+}
+
+#support-send-view .support-textarea {
+    flex: 1 1 auto;
+    min-height: 92px;
+    max-height: 140px;
+}
+
+#support-inbox-view .support-inbox-list {
+    flex: 1 1 auto;
+    height: auto !important;
+    max-height: none !important;
+    min-height: 0;
+}
+
+@media (max-width: 768px) and (max-height: 560px) {
+    #support-send-view,
+    #support-inbox-view {
+        height: 224px;
+    }
+
+    #support-send-view .support-textarea {
+        min-height: 58px;
+        max-height: 76px;
+    }
+}
+
+/* ۳. لنز شیشه مایع تب‌های پشتیبانی: حرکت خالص GPU (فقط transform بدون انیمیشن سایه و عرض) */
+#support-modal .support-modal-tabs .tg-liquid-lens {
+    will-change: transform;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transition: transform 0.56s var(--chat-glide) !important;
+}
+
+#support-modal .support-modal-tabs .tg-liquid-lens.is-gliding {
+    box-shadow:
+        0 4px 14px -4px rgba(56, 189, 248, 0.44),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.46),
+        inset 0 -1.5px 3px rgba(125, 211, 252, 0.28) !important;
+}
+
+/* ۴. سبک‌سازی صفحه پشتی تنظیمات در دسکتاپ و موبایل حین انیمیشن پشتیبانی (صفر لگ GPU) */
+body.nova-animating #settings-modal .tg-settings-topbar,
+body.nova-animating #settings-modal .tg-settings-hero,
+#settings-modal.settings-under-submodal .tg-settings-topbar,
+#settings-modal.settings-under-submodal .tg-settings-hero {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+#settings-modal .tg-settings-modal {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transform-origin: center top;
+}
+
+/* ۵. کادر استوری: حذف کامل تداخل انیمیشن تک‌تک توپ‌توپی‌ها + جلوگیری از بریدگی حین بسته‌شدن با Chat Glide */
+.stories-strip {
+    z-index: 2 !important;
+}
+
+.stories-strip.is-stories-animating {
+    overflow: visible !important;
+}
+
+.stories-strip .story-bubble-item,
+.stories-strip.is-collapsed .story-bubble-item,
+.stories-strip:not(.is-collapsed) .story-bubble-item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+}
+
+.stories-strip .tg-stories-drawer {
+    z-index: 2 !important;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.stories-strip .tg-stories-compact-bar {
+    z-index: 3 !important;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.section-label.stories-flip-moving,
+.tg-folders-bar.stories-flip-moving,
+.chat-list.stories-flip-moving {
+    position: relative;
+    z-index: 4 !important;
+}
+
+/* =========================================================
+   نرمی بسیار ملایم، یکپارچه و بدون پرش کادر استوری و لیست چت‌ها (Silky Chat Glide)
+   - حذف کامل پرش کادر پایینی استوری و پرش چت‌ها (همگام‌سازی کامل height با محتوا)
+   ========================================================= */
+.stories-strip {
+    --story-silk: cubic-bezier(0.22, 1, 0.36, 1);
+    position: relative !important;
+    overflow: hidden !important;
+    contain: layout style !important;
+    z-index: 2 !important;
+    will-change: height !important;
+    transition:
+        height 0.62s var(--story-silk),
+        border-color 0.46s var(--story-silk) !important;
+}
+
+.stories-strip.is-collapsed {
+    transition:
+        height 0.54s var(--story-silk),
+        border-color 0.38s var(--story-silk) !important;
+}
+
+/* جلوگیری از سرریز و پرش کادر پایینی در حین باز و بسته شدن */
+.stories-strip.is-stories-animating,
+.stories-strip.is-collapsing {
+    overflow: hidden !important;
+}
+
+.stories-strip.no-height-transition {
+    transition: none !important;
+}
+
+.stories-strip .tg-stories-drawer,
+.stories-strip:not(.is-collapsed) .tg-stories-drawer {
+    opacity: 1 !important;
+    transform: translate3d(0, 0, 0) scale(1) !important;
+    transform-origin: top center !important;
+    pointer-events: auto !important;
+    will-change: transform, opacity;
+    transition:
+        opacity 0.48s var(--story-silk) 0.06s,
+        transform 0.62s var(--story-silk) !important;
+}
+
+.stories-strip.is-collapsed .tg-stories-drawer {
+    opacity: 0 !important;
+    transform: translate3d(0, -10px, 0) scale(0.97) !important;
+    pointer-events: none !important;
+    transition:
+        opacity 0.32s var(--story-silk),
+        transform 0.52s var(--story-silk) !important;
+}
+
+.stories-strip .tg-stories-compact-bar,
+.stories-strip.is-collapsed .tg-stories-compact-bar {
+    opacity: 1 !important;
+    transform: translate3d(-50%, 0, 0) scale(1) !important;
+    pointer-events: auto !important;
+    will-change: transform, opacity;
+    transition:
+        opacity 0.42s var(--story-silk) 0.1s,
+        transform 0.54s var(--story-silk) 0.04s,
+        border-color 0.28s var(--story-silk),
+        background-color 0.28s var(--story-silk) !important;
+}
+
+.stories-strip:not(.is-collapsed) .tg-stories-compact-bar {
+    opacity: 0 !important;
+    transform: translate3d(-50%, -8px, 0) scale(0.92) !important;
+    pointer-events: none !important;
+    transition:
+        opacity 0.26s var(--story-silk),
+        transform 0.44s var(--story-silk) !important;
+}
+
+/* موج بسیار لطیف و ملایم پروفایل‌های داخل کادر استوری */
+.stories-strip .story-bubble-item,
+.stories-strip:not(.is-collapsed) .story-bubble-item {
+    opacity: 1 !important;
+    transform: translate3d(0, 0, 0) scale(1) !important;
+    transition:
+        transform 0.56s var(--story-silk) calc(var(--story-idx, 0) * 20ms),
+        opacity 0.44s var(--story-silk) calc(var(--story-idx, 0) * 18ms) !important;
+}
+
+.stories-strip.is-collapsed .story-bubble-item {
+    opacity: 0 !important;
+    transform: translate3d(0, -6px, 0) scale(0.93) !important;
+    transition:
+        transform 0.36s var(--story-silk),
+        opacity 0.26s var(--story-silk) !important;
+}
+
+.stories-strip.no-height-transition .tg-stories-drawer,
+.stories-strip.no-height-transition .tg-stories-compact-bar,
+.stories-strip.no-height-transition .story-bubble-item {
+    transition: none !important;
 }

@@ -467,7 +467,31 @@ const I18N = {
         swipeOptOff: 'غیرفعال (پوشه‌ها)',
         swipeSubArchive: 'با کشیدن هر گفتگو به سمت راست، بایگانی می‌شود',
         swipeSubMute: 'با کشیدن هر گفتگو به سمت راست، بی‌صدا (میوت) می‌شود',
-        swipeSubOff: 'غیرفعال • با کشیدن به چپ و راست بین پوشه‌ها جابه‌جا شوید'
+        swipeSubOff: 'غیرفعال • با کشیدن به چپ و راست بین پوشه‌ها جابه‌جا شوید',
+        settingsSupportGroup: 'پشتیبانی',
+        supportTitle: 'پشتیبانی میروری',
+        supportSub: 'ارسال پیام مستقیم به تیم پشتیبانی',
+        supportModalTitle: 'پشتیبانی میروری',
+        supportModalSubtitle: 'سوال، مشکل یا پیشنهاد خود را بنویسید تا به‌صورت خودکار برای پشتیبانی ارسال شود',
+        supportTopicGeneral: 'سوال عمومی',
+        supportTopicBug: 'گزارش باگ',
+        supportTopicIdea: 'پیشنهاد',
+        supportTopicAccount: 'مشکل حساب',
+        supportMessagePlaceholder: 'پیام خود را برای پشتیبانی بنویسید...',
+        supportSendBtn: 'ارسال به پشتیبانی',
+        supportSendingBtn: 'در حال ارسال...',
+        supportSentNotice: 'پیام شما با موفقیت برای پشتیبانی ارسال شد.',
+        supportNotFoundError: 'حساب پشتیبانی پیدا نشد. آیدی پشتیبانی را بررسی کنید.',
+        supportSelfError: 'شما با خود حساب پشتیبانی وارد شده‌اید.',
+        supportEmptyError: 'لطفاً متن پیام خود را وارد کنید.',
+        supportTabSend: 'ارسال درخواست',
+        supportTabInbox: 'پاسخ‌های پشتیبانی',
+        supportInboxEmpty: 'هنوز پیام یا پاسخی از پشتیبانی ثبت نشده است. از تب «ارسال درخواست» پیام خود را بفرستید.',
+        supportNewRequestBtn: '+ درخواست جدید',
+        supportTeamLabel: 'پشتیبانی میروری',
+        supportYouLabel: 'درخواست شما',
+        supportSentInBoxNotice: 'درخواست شما ارسال شد. پاسخ پشتیبانی همین‌جا نمایش داده می‌شود.',
+        supportWaitingReply: 'در انتظار پاسخ پشتیبانی...'
     },
     en: {
         pageTitle: 'Mirori | Online Messenger',
@@ -905,7 +929,31 @@ const I18N = {
         swipeOptOff: 'Off (Folders)',
         swipeSubArchive: 'Swipe a chat left to archive or unarchive',
         swipeSubMute: 'Swipe a chat left to mute or unmute',
-        swipeSubOff: 'Disabled • Swipe left/right to switch chat folders'
+        swipeSubOff: 'Disabled • Swipe left/right to switch chat folders',
+        settingsSupportGroup: 'Support',
+        supportTitle: 'Mirori Support',
+        supportSub: 'Send a direct message to support team',
+        supportModalTitle: 'Mirori Support',
+        supportModalSubtitle: 'Write your question, issue, or suggestion — it will be sent directly to support',
+        supportTopicGeneral: 'General',
+        supportTopicBug: 'Bug Report',
+        supportTopicIdea: 'Suggestion',
+        supportTopicAccount: 'Account',
+        supportMessagePlaceholder: 'Write your message to support...',
+        supportSendBtn: 'Send to Support',
+        supportSendingBtn: 'Sending...',
+        supportSentNotice: 'Your message was sent to support.',
+        supportNotFoundError: 'Support account not found. Please check the support ID.',
+        supportSelfError: 'You are currently signed in with the support account.',
+        supportEmptyError: 'Please enter your message first.',
+        supportTabSend: 'Send Request',
+        supportTabInbox: 'Support Replies',
+        supportInboxEmpty: 'No support messages or replies yet. Use the "Send Request" tab to contact support.',
+        supportNewRequestBtn: '+ New Request',
+        supportTeamLabel: 'Mirori Support',
+        supportYouLabel: 'Your Request',
+        supportSentInBoxNotice: 'Request sent! Support replies will appear right here.',
+        supportWaitingReply: 'Waiting for support reply...'
     }
 };
 
@@ -932,6 +980,8 @@ const SEARCH_DEBOUNCE_MS = 400;
 const TYPING_TIMEOUT_MS = 2600;
 const PUSH_WORKER_URL = 'https://nova-push.sah-hosseini-69.workers.dev';
 const FCM_VAPID_KEY = 'BKd2l9J3YWjc1E5JfNFjZp5ERzxUJQNHkJqwpkEmQXZAKYXzHTylr_SU3A1t-ZoZLXI1ibDmhkarB6flNViJOEo';
+// آیدی مقصد پشتیبانی (بدون @) — هر پیامی در بخش پشتیبانی ارسال شود به‌صورت خودکار به این آیدی می‌رود
+const SUPPORT_TARGET_USERNAME = 'Admin';
 
 const authScreen = document.getElementById('auth-screen');
 const chatScreen = document.getElementById('chat-screen');
@@ -2572,10 +2622,17 @@ function openAnimatedModal(el) {
         box.classList.remove('sheet-dragging', 'sheet-settling');
         box.style.transform = '';
     }
-    const isVelvetSheet = el.id === 'settings-modal' || el.id === 'tg-attach-sheet';
+    const VELVET_SHEET_IDS = new Set([
+        'settings-modal', 'tg-attach-sheet', 'group-modal', 'my-profile-view-modal',
+        'story-create-modal', 'profile-modal', 'new-chat-modal', 'folders-modal', 'support-modal',
+        'passcode-modal', 'forward-modal', 'group-info-modal', 'edit-group-modal',
+        'view-profile-modal', 'schedule-modal', 'scheduled-list-modal',
+        'image-preview-modal', 'video-preview-modal'
+    ]);
+    const isVelvetSheet = VELVET_SHEET_IDS.has(el.id);
     const isMobile = window.innerWidth <= 768;
-    const openMs = isVelvetSheet ? (isMobile ? 540 : 480) : 450;
-    markAppAnimating(openMs);
+    const openMs = isVelvetSheet ? (isMobile ? 560 : 480) : 450;
+    markAppAnimating(openMs + 20);
 
     el.classList.remove('hidden');
     syncSheetOpenBodyClass();
@@ -2583,10 +2640,10 @@ function openAnimatedModal(el) {
     if (isVelvetSheet && typeof el.animate === 'function') {
         const isDay = document.body.classList.contains('app-theme-tg-day');
         const scrimColor = isDay ? 'rgba(15, 23, 42, 0.34)' : 'rgba(0, 0, 0, 0.58)';
-        const easeIn = 'cubic-bezier(0.22, 0.9, 0.3, 1)';
+        const chatGlideEase = 'cubic-bezier(0.26, 0.86, 0.32, 1)';
         el._velvetOvAnim = el.animate(
             [{ backgroundColor: 'rgba(0, 0, 0, 0)' }, { backgroundColor: scrimColor }],
-            { duration: isMobile ? 420 : 380, easing: 'ease-out', fill: 'none' }
+            { duration: isMobile ? 520 : 440, easing: chatGlideEase, fill: 'none' }
         );
         if (box && typeof box.animate === 'function') {
             const boxFrames = isMobile
@@ -2595,18 +2652,19 @@ function openAnimatedModal(el) {
                     { transform: 'translate3d(0, 0, 0)', opacity: 1 }
                 ]
                 : [
-                    { transform: 'translate3d(0, 30px, 0) scale(0.94)', opacity: 0 },
+                    { transform: 'translate3d(0, 24px, 0) scale(0.96)', opacity: 0 },
                     { transform: 'translate3d(0, 0, 0) scale(1)', opacity: 1 }
                 ];
             box._velvetBoxAnim = box.animate(boxFrames, {
-                duration: isMobile ? 480 : 420,
-                easing: easeIn,
+                duration: openMs,
+                easing: chatGlideEase,
                 fill: 'none'
             });
         }
     }
 
     if (typeof syncLiquidGlassGroupsIn === 'function') {
+        syncLiquidGlassGroupsIn(el, false);
         requestAnimationFrame(() => syncLiquidGlassGroupsIn(el, false));
     }
 }
@@ -2632,9 +2690,16 @@ function closeAnimatedModal(el, instant = false, onDone = null) {
         return;
     }
 
-    const isVelvetSheet = el.id === 'settings-modal' || el.id === 'tg-attach-sheet';
+    const VELVET_SHEET_IDS = new Set([
+        'settings-modal', 'tg-attach-sheet', 'group-modal', 'my-profile-view-modal',
+        'story-create-modal', 'profile-modal', 'new-chat-modal', 'folders-modal', 'support-modal',
+        'passcode-modal', 'forward-modal', 'group-info-modal', 'edit-group-modal',
+        'view-profile-modal', 'schedule-modal', 'scheduled-list-modal',
+        'image-preview-modal', 'video-preview-modal'
+    ]);
+    const isVelvetSheet = VELVET_SHEET_IDS.has(el.id);
     const isMobile = window.innerWidth <= 768;
-    const closeMs = isVelvetSheet ? (isMobile ? 440 : 380) : 360;
+    const closeMs = isVelvetSheet ? (isMobile ? 560 : 460) : 360;
     markAppAnimating(closeMs + 40);
     el.classList.add('is-closing');
 
@@ -2645,11 +2710,11 @@ function closeAnimatedModal(el, instant = false, onDone = null) {
         const startBoxTransform = curBoxTransform && curBoxTransform !== 'none' ? curBoxTransform : 'translate3d(0, 0, 0)';
         cancelVelvetModalAnims(el);
 
-        // محو شدن پس‌زمینه بدون کم‌رنگ کردن خود شیت (رفع کامل غیب شدن ناگهانی)
-        const easeOut = 'cubic-bezier(0.32, 0.08, 0.24, 1)';
+        // دقیقاً همان منحنی و زمان نرم ورود و خروج چت‌ها (0.56s cubic-bezier(0.26, 0.86, 0.32, 1))
+        const chatGlideEase = 'cubic-bezier(0.26, 0.86, 0.32, 1)';
         el._velvetOvAnim = el.animate(
             [{ backgroundColor: curBg }, { backgroundColor: 'rgba(0, 0, 0, 0)' }],
-            { duration: Math.max(180, closeMs - 50), easing: 'ease-out', fill: 'forwards' }
+            { duration: Math.min(280, Math.max(180, closeMs - 160)), easing: chatGlideEase, fill: 'forwards' }
         );
         if (box && typeof box.animate === 'function') {
             const boxFrames = isMobile
@@ -2659,12 +2724,11 @@ function closeAnimatedModal(el, instant = false, onDone = null) {
                 ]
                 : [
                     { transform: startBoxTransform, opacity: 1 },
-                    { transform: 'translate3d(0, 16px, 0) scale(0.97)', opacity: 0.72, offset: 0.45 },
-                    { transform: 'translate3d(0, 32px, 0) scale(0.94)', opacity: 0 }
+                    { transform: 'translate3d(0, 24px, 0) scale(0.96)', opacity: 0 }
                 ];
             box._velvetBoxAnim = box.animate(boxFrames, {
                 duration: closeMs,
-                easing: easeOut,
+                easing: chatGlideEase,
                 fill: 'forwards'
             });
         }
@@ -2679,9 +2743,11 @@ function closeAnimatedModal(el, instant = false, onDone = null) {
             clearTimeout(tId);
             modalCloseTimers.delete(el);
         }
+        cancelVelvetModalAnims(el);
+        el.style.backgroundColor = '';
+        el.style.opacity = '';
         el.classList.add('hidden');
         el.classList.remove('is-closing');
-        cancelVelvetModalAnims(el);
         syncSheetOpenBodyClass();
         if (onDone) onDone();
     };
@@ -2696,9 +2762,24 @@ function closeAnimatedModal(el, instant = false, onDone = null) {
 
 function restoreSettingsFocusIfOpen() {
     if (!settingsModalEl || settingsModalEl.classList.contains('hidden')) return;
+    const settingsBox = settingsModalEl.querySelector('.tg-settings-modal');
+    const wasUnder = settingsModalEl.classList.contains('settings-under-submodal');
     settingsModalEl.classList.remove('settings-under-submodal');
+    if (wasUnder && settingsBox && typeof settingsBox.animate === 'function') {
+        if (settingsBox._underGlideAnim) {
+            try { settingsBox._underGlideAnim.cancel(); } catch (_) {}
+        }
+        settingsBox._underGlideAnim = settingsBox.animate(
+            [
+                { transform: 'scale(0.955) translate3d(0, 8px, 0)' },
+                { transform: 'scale(1) translate3d(0, 0, 0)' }
+            ],
+            { duration: 560, easing: 'cubic-bezier(0.26, 0.86, 0.32, 1)', fill: 'none' }
+        );
+        settingsBox._underGlideAnim.onfinish = () => { settingsBox._underGlideAnim = null; };
+    }
     if (typeof renderSettingsModalData === 'function') {
-        renderSettingsModalData();
+        renderSettingsModalData(true);
     }
 }
 
@@ -4053,14 +4134,55 @@ window.switchGroupModalTab = function (tab, shouldFocus = true) {
     const createTab = document.getElementById('tab-create-group');
     const joinTab = document.getElementById('tab-join-group');
     const errEl = document.getElementById('group-modal-error');
+    const modalBox = groupModalEl ? groupModalEl.querySelector('.modal-box') : null;
+    const tabsWrap = groupModalEl ? groupModalEl.querySelector('.modal-tabs') : null;
 
     if (errEl) errEl.classList.add('hidden');
 
     const isCreate = tab === 'create';
+    const wasCreate = !createForm.classList.contains('hidden');
+    const tabChanged = wasCreate !== isCreate;
+
+    const beforeH = (tabChanged && modalBox) ? modalBox.offsetHeight : 0;
+
     createForm.classList.toggle('hidden', !isCreate);
     joinForm.classList.toggle('hidden', isCreate);
     createTab.classList.toggle('active', isCreate);
     joinTab.classList.toggle('active', !isCreate);
+
+    if (tabsWrap && typeof updateLiquidGlassLensForGroup === 'function') {
+        updateLiquidGlassLensForGroup(tabsWrap, tabChanged && shouldFocus);
+    }
+
+    const activeForm = isCreate ? createForm : joinForm;
+    if (shouldFocus && tabChanged && activeForm && typeof activeForm.animate === 'function') {
+        const chatGlide = 'cubic-bezier(0.26, 0.86, 0.32, 1)';
+        if (modalBox && beforeH > 0) {
+            const afterH = modalBox.offsetHeight;
+            if (Math.abs(afterH - beforeH) > 2) {
+                if (modalBox._tabHeightAnim) {
+                    try { modalBox._tabHeightAnim.cancel(); } catch (_) {}
+                }
+                modalBox._tabHeightAnim = modalBox.animate(
+                    [{ height: `${beforeH}px` }, { height: `${afterH}px` }],
+                    { duration: 540, easing: chatGlide, fill: 'none' }
+                );
+                modalBox._tabHeightAnim.onfinish = () => { modalBox._tabHeightAnim = null; };
+            }
+        }
+        const dir = (isEnglish() ? 1 : -1) * (isCreate ? -1 : 1);
+        if (activeForm._tabSlideAnim) {
+            try { activeForm._tabSlideAnim.cancel(); } catch (_) {}
+        }
+        activeForm._tabSlideAnim = activeForm.animate(
+            [
+                { opacity: 0, transform: `translate3d(${dir * 26}px, 0, 0)` },
+                { opacity: 1, transform: 'translate3d(0, 0, 0)' }
+            ],
+            { duration: 560, easing: chatGlide, fill: 'none' }
+        );
+        if (typeof triggerHaptic === 'function') triggerHaptic(8);
+    }
 
     if (shouldFocus && window.innerWidth > 768) {
         setTimeout(() => {
@@ -6198,6 +6320,7 @@ function cleanupListeners() {
     clearGroupListeners();
     clearRoomTypingListeners();
     clearStoriesListeners();
+    if (typeof clearSupportInboxListener === 'function') clearSupportInboxListener();
     stopScheduledMessagesTicker();
     activeRoomToken += 1;
     searchRequestToken += 1;
@@ -6217,6 +6340,7 @@ function resetToAuthScreen() {
     closeProfileModal(true);
     closePasscodeModal(true);
     closeNewChatModal(true);
+    if (typeof closeSupportModal === 'function') closeSupportModal(true);
     if (typeof closeFoldersModal === 'function') closeFoldersModal(true);
     if (typeof closeMyProfileModal === 'function') closeMyProfileModal(true);
     closeSettingsModal(true);
@@ -6773,6 +6897,7 @@ function enterApp() {
             contactsMap = snapshot.val() || {};
             syncContactStatusListeners();
             syncStoriesListeners();
+    if (typeof syncSupportInboxListener === 'function') syncSupportInboxListener();
             renderUsersList(searchChatInput?.value || '');
             updateActiveHeaderStatus();
             updateDocumentTitleUnread();
@@ -6807,6 +6932,7 @@ window.logout = async function () {
     closeProfileModal(true);
     closePasscodeModal(true);
     closeNewChatModal(true);
+    if (typeof closeSupportModal === 'function') closeSupportModal(true);
     closeSettingsModal(true);
     closeViewProfileModal();
     closeGroupModal();
@@ -7003,6 +7129,11 @@ function closeTopOverlayIfOpen() {
     const foldersModal = document.getElementById('folders-modal');
     if (foldersModal && !foldersModal.classList.contains('hidden')) {
         closeFoldersModal();
+        return true;
+    }
+    const supportModal = document.getElementById('support-modal');
+    if (supportModal && !supportModal.classList.contains('hidden')) {
+        closeSupportModal();
         return true;
     }
     if (typeof myProfileViewModalEl !== 'undefined' && myProfileViewModalEl && !myProfileViewModalEl.classList.contains('hidden')) {
@@ -7329,10 +7460,14 @@ function renderUsersListImmediate(filterText = '') {
             return (Number(b.updatedAt) || 0) - (Number(a.updatedAt) || 0);
         });
 
+    const supportKeyLower = normalizeUsername(SUPPORT_TARGET_USERNAME).toLowerCase();
+    const isCurrentUserSupportAdmin = Boolean(currentUser && currentUser.key === supportKeyLower);
+
     const allContacts = Object.values(contactsMap)
         .filter((contact) => {
             if (!contact || !contact.uid || !contact.key || !contact.username) return false;
             if (contact.uid === currentUser.uid) return false;
+            if (!isCurrentUserSupportAdmin && contact.key === supportKeyLower) return false;
             const liveProfile = contactProfilesMap[contact.key];
             const searchable = `${contact.username} ${liveProfile?.displayName || ''}`.toLowerCase();
             if (normalizedFilter && !searchable.includes(normalizedFilter)) return false;
@@ -9873,6 +10008,7 @@ window.findAndStartChat = async function () {
         if (targetUser && targetUser.uid) {
             await saveContactForMe(targetUser);
             closeNewChatModal(true);
+    if (typeof closeSupportModal === 'function') closeSupportModal(true);
             closeSettingsModal(true);
             overlayHistoryDepth = 0;
             const roomId = getPrivateRoomId(currentUser.uid, targetUser.uid);
@@ -10504,6 +10640,8 @@ function initMobileSheetDragToDismiss() {
         { overlay: editGroupModalEl, close: (instant) => closeEditGroupModal(instant) },
         { overlay: passcodeModalEl, close: (instant) => closePasscodeModal(instant) },
         { overlay: document.getElementById('new-chat-modal'), close: (instant) => closeNewChatModal(instant) },
+        { overlay: document.getElementById('folders-modal'), close: (instant) => closeFoldersModal(instant) },
+        { overlay: document.getElementById('support-modal'), close: (instant) => closeSupportModal(instant) },
         { overlay: document.getElementById('tg-attach-sheet'), close: (instant) => closeAttachSheet(instant) }
     ];
 
@@ -10552,10 +10690,17 @@ function initMobileSheetDragToDismiss() {
 
         function finishInstantClose() {
             const hadHistory = !isHandlingPopstate && overlayHistoryDepth > 0;
-            // اول مخفی کن تا هیچ فریم ماتی بعد از بسته شدن نمایش داده نشود
+            overlay.style.setProperty('display', 'none', 'important');
+            overlay.style.setProperty('opacity', '0', 'important');
+            overlay.style.setProperty('pointer-events', 'none', 'important');
             overlay.classList.add('hidden');
             close(true);
             clearSheetDragStyles();
+            requestAnimationFrame(() => {
+                overlay.style.removeProperty('display');
+                overlay.style.removeProperty('opacity');
+                overlay.style.removeProperty('pointer-events');
+            });
             if (hadHistory) {
                 ignoreNextPopstateCount += 1;
                 try {
@@ -10573,7 +10718,7 @@ function initMobileSheetDragToDismiss() {
 
             const isHeaderGrab = Boolean(e.target.closest('.tg-attach-sheet-header, .tg-settings-topbar'));
             if (!isHeaderGrab) {
-                const scrollable = e.target.closest('.tg-settings-scroll, .forward-list, .group-members-list, .shared-media-body, .tg-attach-list, .tg-gallery-grid, .tg-attach-sheet-body');
+                const scrollable = e.target.closest('.tg-settings-scroll, .forward-list, .group-members-list, .shared-media-body, .tg-attach-list, .tg-gallery-grid, .tg-attach-sheet-body, .support-inbox-list');
                 if (scrollable && scrollable.scrollTop > 2) return;
                 const attachBody = e.target.closest('.tg-attach-sheet-body');
                 if (attachBody && attachBody.scrollTop > 2) return;
@@ -10668,7 +10813,7 @@ function initMobileSheetDragToDismiss() {
                     document.body.classList.remove('nova-animating');
                     return;
                 }
-                const settleMs = Math.round(240 + remainRatio * 140);
+                const settleMs = Math.round(300 + remainRatio * 260);
                 const targetY = Math.ceil(sheetH + 24);
                 let finished = false;
                 const done = () => {
@@ -10679,20 +10824,23 @@ function initMobileSheetDragToDismiss() {
                 };
 
                 if (typeof box.animate === 'function') {
-                    const easeOut = 'cubic-bezier(0.25, 0.85, 0.32, 1)';
+                    const chatGlideEase = 'cubic-bezier(0.26, 0.86, 0.32, 1)';
                     settleOvAnim = overlay.animate(
                         [{ backgroundColor: startBg }, { backgroundColor: 'rgba(0, 0, 0, 0)' }],
-                        { duration: Math.max(160, settleMs - 40), easing: 'ease-out', fill: 'forwards' }
+                        { duration: Math.max(200, settleMs - 60), easing: chatGlideEase, fill: 'forwards' }
                     );
                     settleBoxAnim = box.animate(
                         [
                             { transform: `translate3d(0, ${currentDy}px, 0)` },
                             { transform: `translate3d(0, ${targetY}px, 0)` }
                         ],
-                        { duration: settleMs, easing: easeOut, fill: 'forwards' }
+                        { duration: settleMs, easing: chatGlideEase, fill: 'forwards' }
                     );
+                    settleOvAnim.onfinish = () => {
+                        overlay.style.backgroundColor = 'transparent';
+                    };
                     settleBoxAnim.onfinish = done;
-                    settleTimer = setTimeout(done, settleMs + 30);
+                    settleTimer = setTimeout(done, settleMs + 20);
                 } else {
                     overlay.classList.add('sheet-overlay-settling');
                     box.classList.add('sheet-settling');
@@ -10701,7 +10849,7 @@ function initMobileSheetDragToDismiss() {
                     settleTimer = setTimeout(done, settleMs);
                 }
             } else {
-                const snapMs = 280;
+                const snapMs = 420;
                 let finished = false;
                 const done = () => {
                     if (finished) return;
@@ -10711,16 +10859,17 @@ function initMobileSheetDragToDismiss() {
                 };
 
                 if (typeof box.animate === 'function') {
+                    const chatGlideEase = 'cubic-bezier(0.26, 0.86, 0.32, 1)';
                     settleOvAnim = overlay.animate(
                         [{ backgroundColor: startBg }, { backgroundColor: fullBg }],
-                        { duration: snapMs, easing: 'ease-out', fill: 'none' }
+                        { duration: snapMs, easing: chatGlideEase, fill: 'none' }
                     );
                     settleBoxAnim = box.animate(
                         [
                             { transform: `translate3d(0, ${currentDy}px, 0)` },
                             { transform: 'translate3d(0, 0, 0)' }
                         ],
-                        { duration: snapMs, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'none' }
+                        { duration: snapMs, easing: chatGlideEase, fill: 'none' }
                     );
                     settleBoxAnim.onfinish = done;
                     settleTimer = setTimeout(done, snapMs + 30);
@@ -10943,11 +11092,22 @@ function applySavedAppearanceSettings() {
     });
 }
 
+let themeSwitchAnimTimer = null;
+function triggerSmoothThemeTransition() {
+    document.body.classList.add('nova-theme-switching');
+    if (themeSwitchAnimTimer) clearTimeout(themeSwitchAnimTimer);
+    themeSwitchAnimTimer = setTimeout(() => {
+        themeSwitchAnimTimer = null;
+        document.body.classList.remove('nova-theme-switching');
+    }, 560);
+}
+
 window.setAppTheme = function (theme) {
     const safeAppTheme = normalizeAppThemeKey(theme);
     try {
         localStorage.setItem('novaAppTheme', safeAppTheme);
     } catch (_) {}
+    triggerSmoothThemeTransition();
     applySavedAppearanceSettings();
 };
 
@@ -10956,6 +11116,7 @@ window.setBubbleTheme = function (theme) {
     try {
         localStorage.setItem('novaBubbleTheme', safeTheme);
     } catch (_) {}
+    triggerSmoothThemeTransition();
     applySavedAppearanceSettings();
 };
 
@@ -10964,6 +11125,7 @@ window.setMessageFontSize = function (size) {
     try {
         localStorage.setItem('novaFontSize', safeSize);
     } catch (_) {}
+    triggerSmoothThemeTransition();
     applySavedAppearanceSettings();
 };
 
@@ -11134,6 +11296,633 @@ window.openNewChatFromSettings = function () {
     openNewChatModal();
 };
 
+let activeSupportTopic = 'general';
+let activeSupportTab = 'send';
+let supportTargetUserCache = null;
+let supportInboxMessages = [];
+let unsubscribeSupportInbox = null;
+let supportInboxInitialized = false;
+
+function getSupportLastReadKey() {
+    return currentUser?.uid ? `novaSupportLastRead_${currentUser.uid}` : '';
+}
+
+function getSupportLastReadTs() {
+    const key = getSupportLastReadKey();
+    if (!key) return 0;
+    try {
+        const val = Number(localStorage.getItem(key) || '0');
+        return Number.isFinite(val) ? val : 0;
+    } catch (_) {
+        return 0;
+    }
+}
+
+function markSupportInboxRead() {
+    if (!currentUser) return;
+    let maxTs = Date.now();
+    supportInboxMessages.forEach((m) => {
+        if (typeof m?.timestamp === 'number' && m.timestamp > maxTs) maxTs = m.timestamp;
+    });
+    const key = getSupportLastReadKey();
+    if (key) {
+        try { localStorage.setItem(key, String(maxTs)); } catch (_) {}
+    }
+    if (supportTargetUserCache && firebaseReady && db) {
+        const roomId = getPrivateRoomId(currentUser.uid, supportTargetUserCache.uid);
+        fb.set(fb.ref(db, `readStatus/${roomId}/${currentUser.uid}`), fb.serverTimestamp()).catch(() => {});
+        const sKey = supportTargetUserCache.key;
+        if (contactsMap[sKey]?.unreadCount) {
+            fb.update(fb.ref(db, `contacts/${currentUser.uid}/${sKey}`), { unreadCount: 0 }).catch(() => {});
+        }
+    }
+    updateSupportUnreadBadges();
+}
+
+function getSupportUnreadCount() {
+    if (!currentUser) return 0;
+    const supportKey = normalizeUsername(SUPPORT_TARGET_USERNAME).toLowerCase();
+    if (currentUser.key === supportKey) return 0;
+    const lastRead = getSupportLastReadTs();
+    let count = 0;
+    supportInboxMessages.forEach((m) => {
+        if (!m || m.senderUid === currentUser.uid) return;
+        const ts = typeof m.timestamp === 'number' ? m.timestamp : 0;
+        if (ts > lastRead) count += 1;
+    });
+    return count;
+}
+
+function updateSupportUnreadBadges() {
+    const count = getSupportUnreadCount();
+    const headerDot = document.getElementById('settings-btn-dot');
+    const rowBadge = document.getElementById('settings-support-badge');
+    const tabBadge = document.getElementById('support-inbox-tab-badge');
+
+    if (headerDot) headerDot.classList.toggle('hidden', count <= 0);
+    if (rowBadge) {
+        rowBadge.classList.toggle('hidden', count <= 0);
+        if (count > 0) rowBadge.textContent = count > 99 ? (isEnglish() ? '99+' : '+۹۹') : formatNum(count);
+    }
+    if (tabBadge) {
+        tabBadge.classList.toggle('hidden', count <= 0);
+        if (count > 0) tabBadge.textContent = count > 99 ? (isEnglish() ? '99+' : '+۹۹') : formatNum(count);
+    }
+}
+
+function clearSupportInboxListener() {
+    if (unsubscribeSupportInbox) {
+        try { unsubscribeSupportInbox(); } catch (_) {}
+        unsubscribeSupportInbox = null;
+    }
+    supportTargetUserCache = null;
+    supportInboxMessages = [];
+    supportInboxInitialized = false;
+    updateSupportUnreadBadges();
+}
+
+async function syncSupportInboxListener() {
+    clearSupportInboxListener();
+    if (!currentUser || !firebaseReady || !db) return;
+    const supportKey = normalizeUsername(SUPPORT_TARGET_USERNAME).toLowerCase();
+    if (!supportKey || !USERNAME_REGEX.test(supportKey) || currentUser.key === supportKey) return;
+
+    try {
+        const supportUser = await lookupUserByKey(supportKey);
+        if (!supportUser || !supportUser.uid || !currentUser || supportUser.uid === currentUser.uid) return;
+        supportTargetUserCache = supportUser;
+
+        const roomId = getPrivateRoomId(currentUser.uid, supportUser.uid);
+        const q = fb.query(
+            fb.ref(db, `messages/${roomId}`),
+            fb.orderByChild('timestamp'),
+            fb.limitToLast(60)
+        );
+
+        unsubscribeSupportInbox = fb.onValue(q, (snap) => {
+            if (!currentUser) return;
+            const prevCount = supportInboxMessages.length;
+            const list = [];
+            snap.forEach((child) => {
+                const val = child.val();
+                if (val) list.push({ id: child.key, ...val });
+            });
+            supportInboxMessages = list;
+
+            const modalEl = document.getElementById('support-modal');
+            const isInboxVisible = Boolean(modalEl && !modalEl.classList.contains('hidden') && activeSupportTab === 'inbox');
+
+            if (supportInboxInitialized && list.length > prevCount) {
+                const latest = list[list.length - 1];
+                if (latest && latest.senderUid !== currentUser.uid) {
+                    if (typeof playChatSound === 'function') playChatSound('receive');
+                }
+            }
+            supportInboxInitialized = true;
+
+            if (isInboxVisible) {
+                renderSupportInboxList();
+                markSupportInboxRead();
+            } else {
+                updateSupportUnreadBadges();
+            }
+        }, () => {});
+    } catch (_) {}
+}
+
+let lastSupportInboxSig = '';
+
+function renderSupportInboxList(force = false) {
+    const listEl = document.getElementById('support-inbox-list');
+    if (!listEl || !currentUser) return;
+
+    const sig = Array.isArray(supportInboxMessages)
+        ? `${currentLang}|${supportInboxMessages.length}|${supportInboxMessages.map((m) => `${m.id || ''}:${m.timestamp || 0}:${(m.text || '').length}`).join(',')}`
+        : `${currentLang}|empty`;
+    if (!force && sig === lastSupportInboxSig && listEl.childElementCount > 0) {
+        return;
+    }
+    lastSupportInboxSig = sig;
+
+    if (!Array.isArray(supportInboxMessages) || supportInboxMessages.length === 0) {
+        listEl.innerHTML = '';
+        const empty = document.createElement('div');
+        empty.className = 'support-inbox-empty';
+        empty.textContent = t('supportInboxEmpty');
+        listEl.appendChild(empty);
+        return;
+    }
+
+    const frag = document.createDocumentFragment();
+    supportInboxMessages.forEach((msg) => {
+        const isMine = msg.senderUid === currentUser.uid;
+        const card = document.createElement('div');
+        card.className = `support-msg-card ${isMine ? 'from-user' : 'from-admin'}`;
+
+        const head = document.createElement('div');
+        head.className = 'support-msg-head';
+
+        const badge = document.createElement('span');
+        badge.className = `support-msg-badge ${isMine ? 'user' : 'admin'}`;
+        badge.textContent = isMine ? t('supportYouLabel') : t('supportTeamLabel');
+
+        const timeEl = document.createElement('span');
+        timeEl.className = 'support-msg-time';
+        timeEl.textContent = typeof msg.time === 'string' ? msg.time : '';
+
+        head.append(badge, timeEl);
+        card.appendChild(head);
+
+        if (isValidImageDataUrl(msg.image)) {
+            const img = document.createElement('img');
+            img.className = 'support-msg-img';
+            img.src = msg.image;
+            img.alt = 'Support attachment';
+            img.loading = 'lazy';
+            img.addEventListener('click', () => openImageLightbox(msg.image));
+            card.appendChild(img);
+        }
+
+        if (typeof msg.text === 'string' && msg.text.trim()) {
+            const body = document.createElement('div');
+            body.className = 'support-msg-body';
+            body.textContent = msg.text.trim();
+            card.appendChild(body);
+        }
+
+        frag.appendChild(card);
+    });
+
+    const lastMsg = supportInboxMessages[supportInboxMessages.length - 1];
+    if (lastMsg && lastMsg.senderUid === currentUser.uid) {
+        const waitHint = document.createElement('div');
+        waitHint.className = 'support-waiting-pill';
+        waitHint.textContent = t('supportWaitingReply');
+        frag.appendChild(waitHint);
+    }
+
+    listEl.replaceChildren(frag);
+    requestAnimationFrame(() => {
+        listEl.scrollTop = listEl.scrollHeight;
+    });
+}
+
+let supportMarkReadTimer = null;
+
+window.switchSupportModalTab = function (tab, animate = true) {
+    const sendView = document.getElementById('support-send-view');
+    const inboxView = document.getElementById('support-inbox-view');
+    const sendTab = document.getElementById('tab-support-send');
+    const inboxTab = document.getElementById('tab-support-inbox');
+    const tabsWrap = document.getElementById('support-modal-tabs');
+    if (!sendView || !inboxView) return;
+
+    const nextTab = tab === 'inbox' ? 'inbox' : 'send';
+    const tabChanged = activeSupportTab !== nextTab;
+
+    activeSupportTab = nextTab;
+    const isSend = nextTab === 'send';
+
+    if (animate && tabChanged) {
+        markAppAnimating(590);
+    }
+
+    sendView.classList.toggle('hidden', !isSend);
+    inboxView.classList.toggle('hidden', isSend);
+    if (sendTab) sendTab.classList.toggle('active', isSend);
+    if (inboxTab) inboxTab.classList.toggle('active', !isSend);
+
+    if (!isSend) {
+        renderSupportInboxList();
+        if (supportMarkReadTimer) clearTimeout(supportMarkReadTimer);
+        if (animate && tabChanged) {
+            supportMarkReadTimer = setTimeout(() => {
+                supportMarkReadTimer = null;
+                markSupportInboxRead();
+            }, 580);
+        } else {
+            markSupportInboxRead();
+        }
+    } else {
+        const chipsWrap = document.getElementById('support-topic-chips');
+        if (chipsWrap && typeof updateLiquidGlassLensForGroup === 'function') {
+            requestAnimationFrame(() => updateLiquidGlassLensForGroup(chipsWrap, false));
+        }
+    }
+
+    if (tabsWrap && typeof updateLiquidGlassLensForGroup === 'function') {
+        updateLiquidGlassLensForGroup(tabsWrap, animate && tabChanged);
+    }
+
+    const activeView = isSend ? sendView : inboxView;
+    if (animate && tabChanged && activeView && typeof activeView.animate === 'function') {
+        const chatGlide = 'cubic-bezier(0.26, 0.86, 0.32, 1)';
+        const dir = (isEnglish() ? 1 : -1) * (isSend ? -1 : 1);
+        if (activeView._tabSlideAnim) {
+            try { activeView._tabSlideAnim.cancel(); } catch (_) {}
+        }
+        activeView._tabSlideAnim = activeView.animate(
+            [
+                { opacity: 0, transform: `translate3d(${dir * 26}px, 0, 0)` },
+                { opacity: 1, transform: 'translate3d(0, 0, 0)' }
+            ],
+            { duration: 560, easing: chatGlide, fill: 'none' }
+        );
+        activeView._tabSlideAnim.onfinish = () => { activeView._tabSlideAnim = null; };
+        if (typeof triggerHaptic === 'function') triggerHaptic(8);
+    }
+};
+
+function animateSettingsUnderBackdrop(isUnder, instant = false) {
+    if (!settingsModalEl || settingsModalEl.classList.contains('hidden')) return;
+    const settingsBox = settingsModalEl.querySelector('.tg-settings-modal');
+    if (settingsBox && settingsBox._underGlideAnim) {
+        try { settingsBox._underGlideAnim.cancel(); } catch (_) {}
+        settingsBox._underGlideAnim = null;
+    }
+
+    if (instant || !settingsBox || typeof settingsBox.animate !== 'function') {
+        settingsModalEl.classList.toggle('settings-under-submodal', Boolean(isUnder));
+        return;
+    }
+
+    const chatGlide = 'cubic-bezier(0.26, 0.86, 0.32, 1)';
+    if (isUnder) {
+        settingsModalEl.classList.add('settings-under-submodal');
+        settingsBox._underGlideAnim = settingsBox.animate(
+            [
+                { transform: 'scale(1) translate3d(0, 0, 0)' },
+                { transform: 'scale(0.955) translate3d(0, 8px, 0)' }
+            ],
+            { duration: 560, easing: chatGlide, fill: 'none' }
+        );
+    } else {
+        settingsModalEl.classList.remove('settings-under-submodal');
+        settingsBox._underGlideAnim = settingsBox.animate(
+            [
+                { transform: 'scale(0.955) translate3d(0, 8px, 0)' },
+                { transform: 'scale(1) translate3d(0, 0, 0)' }
+            ],
+            { duration: 560, easing: chatGlide, fill: 'none' }
+        );
+    }
+    settingsBox._underGlideAnim.onfinish = () => { settingsBox._underGlideAnim = null; };
+}
+
+window.openSupportFromSettings = function () {
+    openSupportModal(true);
+};
+
+window.selectSupportTopic = function (topic, animateLens = true) {
+    const valid = ['general', 'bug', 'idea', 'account'];
+    activeSupportTopic = valid.includes(topic) ? topic : 'general';
+    const chipsWrap = document.getElementById('support-topic-chips');
+    if (chipsWrap) {
+        chipsWrap.querySelectorAll('.support-topic-chip').forEach((btn) => {
+            btn.classList.toggle('active', btn.dataset.topic === activeSupportTopic);
+        });
+        if (typeof updateLiquidGlassLensForGroup === 'function') {
+            updateLiquidGlassLensForGroup(chipsWrap, animateLens);
+        }
+    }
+    if (animateLens && typeof triggerHaptic === 'function') triggerHaptic(8);
+};
+
+window.openSupportModal = function (fromSettings = false) {
+    const modalEl = document.getElementById('support-modal');
+    if (!currentUser || !modalEl) return;
+
+    markAppAnimating(620);
+
+    const errEl = document.getElementById('support-error');
+    if (errEl) errEl.classList.add('hidden');
+    selectSupportTopic('general', false);
+    if (!unsubscribeSupportInbox) syncSupportInboxListener();
+
+    const defaultTab = getSupportUnreadCount() > 0 ? 'inbox' : 'send';
+    activeSupportTab = defaultTab === 'inbox' ? 'send' : 'inbox';
+    switchSupportModalTab(defaultTab, false);
+
+    const wasHidden = modalEl.classList.contains('hidden');
+    const prevTimer = modalCloseTimers.get(modalEl);
+    if (prevTimer) {
+        clearTimeout(prevTimer);
+        modalCloseTimers.delete(modalEl);
+    }
+    cancelVelvetModalAnims(modalEl);
+    modalEl.classList.remove('is-closing', 'is-entering', 'sheet-overlay-dragging', 'sheet-overlay-settling', 'support-scrim-open');
+    modalEl.style.opacity = '';
+    modalEl.style.backgroundColor = '';
+
+    const box = modalEl.querySelector('.modal-box');
+    const isMobile = window.innerWidth <= 768;
+    if (box) {
+        box.classList.remove('sheet-dragging', 'sheet-settling');
+        box.style.transform = isMobile ? 'translate3d(0, 100%, 0)' : 'translate3d(0, 26px, 0) scale(0.96)';
+        box.style.opacity = isMobile ? '1' : '0';
+    }
+
+    modalEl.classList.remove('hidden');
+    syncSheetOpenBodyClass();
+
+    // محاسبه فوری موقعیت لنز پیش از شروع فریم انیمیشن (تا در حین حرکت هیچ Reflow رخ ندهد)
+    if (typeof syncLiquidGlassGroupsIn === 'function') {
+        syncLiquidGlassGroupsIn(modalEl, false);
+    }
+
+    // شروع هم‌زمان و بدون افت فریم پنجره پشتیبانی + محوشدگی پس‌زمینه + انیمیشن صفحه پشتی تنظیمات در یک فریم تمیز GPU
+    requestAnimationFrame(() => {
+        if (modalEl.classList.contains('hidden')) return;
+        const chatGlide = 'cubic-bezier(0.26, 0.86, 0.32, 1)';
+        modalEl.classList.add('support-scrim-open');
+
+        if (fromSettings || (settingsModalEl && !settingsModalEl.classList.contains('hidden'))) {
+            animateSettingsUnderBackdrop(true, false);
+        }
+
+        if (box && typeof box.animate === 'function') {
+            box.style.transform = '';
+            box.style.opacity = '';
+            const frames = isMobile
+                ? [
+                    { transform: 'translate3d(0, 100%, 0)', opacity: 1 },
+                    { transform: 'translate3d(0, 0, 0)', opacity: 1 }
+                ]
+                : [
+                    { transform: 'translate3d(0, 26px, 0) scale(0.96)', opacity: 0 },
+                    { transform: 'translate3d(0, 0, 0) scale(1)', opacity: 1 }
+                ];
+            box._velvetBoxAnim = box.animate(frames, {
+                duration: 560,
+                easing: chatGlide,
+                fill: 'none'
+            });
+            box._velvetBoxAnim.onfinish = () => { box._velvetBoxAnim = null; };
+        }
+    });
+
+    if (wasHidden) pushOverlayHistory('support');
+    if (defaultTab === 'send' && window.innerWidth > 768) {
+        setTimeout(() => document.getElementById('support-message-input')?.focus(), 80);
+    }
+};
+
+window.closeSupportModal = function (instant = false) {
+    const modalEl = document.getElementById('support-modal');
+    if (!modalEl) return;
+    const wasOpen = !modalEl.classList.contains('hidden') && !modalEl.classList.contains('is-closing');
+    if (!wasOpen && !instant) return;
+
+    if (supportMarkReadTimer) {
+        clearTimeout(supportMarkReadTimer);
+        supportMarkReadTimer = null;
+    }
+
+    const prevTimer = modalCloseTimers.get(modalEl);
+    if (prevTimer) {
+        clearTimeout(prevTimer);
+        modalCloseTimers.delete(modalEl);
+    }
+
+    const box = modalEl.querySelector('.modal-box');
+    const isMobile = window.innerWidth <= 768;
+
+    if (instant) {
+        cancelVelvetModalAnims(modalEl);
+        modalEl.classList.remove('is-closing', 'support-scrim-open');
+        modalEl.classList.add('hidden');
+        if (box) {
+            box.style.transform = '';
+            box.style.opacity = '';
+        }
+        animateSettingsUnderBackdrop(false, true);
+        syncSheetOpenBodyClass();
+        const errEl = document.getElementById('support-error');
+        if (errEl) errEl.classList.add('hidden');
+        if (typeof renderSettingsModalData === 'function') renderSettingsModalData(true);
+        if (wasOpen) popOverlayHistoryIfManual(true);
+        return;
+    }
+
+    markAppAnimating(600);
+    modalEl.classList.add('is-closing');
+    modalEl.classList.remove('support-scrim-open');
+
+    // هم‌زمان با بسته شدن پشتیبانی، صفحه پشتی تنظیمات هم با همان Chat Glide (560ms) بالا بیاید
+    animateSettingsUnderBackdrop(false, false);
+
+    const finishClose = () => {
+        const tId = modalCloseTimers.get(modalEl);
+        if (tId) {
+            clearTimeout(tId);
+            modalCloseTimers.delete(modalEl);
+        }
+        cancelVelvetModalAnims(modalEl);
+        modalEl.classList.add('hidden');
+        modalEl.classList.remove('is-closing', 'support-scrim-open');
+        if (box) {
+            box.style.transform = '';
+            box.style.opacity = '';
+        }
+        syncSheetOpenBodyClass();
+        const errEl = document.getElementById('support-error');
+        if (errEl) errEl.classList.add('hidden');
+        if (typeof renderSettingsModalData === 'function') renderSettingsModalData(true);
+    };
+
+    if (box && typeof box.animate === 'function') {
+        const curBoxTransform = getComputedStyle(box).transform;
+        const startTransform = curBoxTransform && curBoxTransform !== 'none' ? curBoxTransform : 'translate3d(0, 0, 0)';
+        cancelVelvetModalAnims(modalEl);
+        const chatGlide = 'cubic-bezier(0.26, 0.86, 0.32, 1)';
+        const frames = isMobile
+            ? [
+                { transform: startTransform, opacity: 1 },
+                { transform: 'translate3d(0, 100%, 0)', opacity: 1 }
+            ]
+            : [
+                { transform: startTransform, opacity: 1 },
+                { transform: 'translate3d(0, 26px, 0) scale(0.96)', opacity: 0 }
+            ];
+        box._velvetBoxAnim = box.animate(frames, {
+            duration: 560,
+            easing: chatGlide,
+            fill: 'forwards'
+        });
+        box._velvetBoxAnim.onfinish = finishClose;
+    }
+
+    const timer = setTimeout(finishClose, 590);
+    modalCloseTimers.set(modalEl, timer);
+    if (wasOpen) popOverlayHistoryIfManual(false);
+};
+
+window.submitSupportMessage = async function (event) {
+    if (event) event.preventDefault();
+    if (!currentUser || !firebaseReady) return;
+
+    const inputEl = document.getElementById('support-message-input');
+    const errEl = document.getElementById('support-error');
+    const submitBtn = document.getElementById('support-submit-btn');
+    const rawMsg = (inputEl?.value || '').trim();
+
+    if (errEl) errEl.classList.add('hidden');
+
+    if (!rawMsg) {
+        if (errEl) {
+            errEl.textContent = t('supportEmptyError');
+            errEl.classList.remove('hidden');
+        }
+        return;
+    }
+
+    const supportKey = normalizeUsername(SUPPORT_TARGET_USERNAME).toLowerCase();
+    if (!supportKey || !USERNAME_REGEX.test(supportKey)) {
+        if (errEl) {
+            errEl.textContent = t('supportNotFoundError');
+            errEl.classList.remove('hidden');
+        }
+        return;
+    }
+
+    if (supportKey === currentUser.key) {
+        if (errEl) {
+            errEl.textContent = t('supportSelfError');
+            errEl.classList.remove('hidden');
+        }
+        return;
+    }
+
+    if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = t('supportSendingBtn');
+    }
+
+    try {
+        const supportUser = supportTargetUserCache || await lookupUserByKey(supportKey);
+        if (!supportUser || !supportUser.uid) {
+            if (errEl) {
+                errEl.textContent = t('supportNotFoundError');
+                errEl.classList.remove('hidden');
+            }
+            return;
+        }
+        supportTargetUserCache = supportUser;
+
+        if (supportUser.uid === currentUser.uid) {
+            if (errEl) {
+                errEl.textContent = t('supportSelfError');
+                errEl.classList.remove('hidden');
+            }
+            return;
+        }
+
+        const topicLabels = {
+            general: t('supportTopicGeneral'),
+            bug: t('supportTopicBug'),
+            idea: t('supportTopicIdea'),
+            account: t('supportTopicAccount')
+        };
+        const topicText = topicLabels[activeSupportTopic] || t('supportTopicGeneral');
+        const headerPrefix = isEnglish()
+            ? `📩 Support (${topicText})`
+            : `📩 پیام پشتیبانی (${topicText})`;
+        const finalText = `${headerPrefix}
+
+${rawMsg}`.slice(0, MAX_MESSAGE_LENGTH);
+
+        const roomId = getPrivateRoomId(currentUser.uid, supportUser.uid);
+        const timeStr = getCurrentTime();
+        const payload = {
+            text: finalText,
+            senderUid: currentUser.uid,
+            senderKey: currentUser.key,
+            senderName: currentUser.username,
+            time: timeStr,
+            timestamp: fb.serverTimestamp()
+        };
+
+        await fb.push(fb.ref(db, `messages/${roomId}`), payload);
+
+        // فقط در لیست ادمین ثبت شود تا @Admin پیام را ببیند و جواب بدهد؛ ولی وارد لیست چت کاربر نشود
+        const cleanPreview = `${headerPrefix}: ${rawMsg}`.slice(0, 120);
+        await fb.update(fb.ref(db, `contacts/${supportUser.uid}/${currentUser.key}`), {
+            uid: currentUser.uid,
+            username: currentUser.username,
+            key: currentUser.key,
+            updatedAt: fb.serverTimestamp(),
+            lastMessage: cleanPreview,
+            lastMessageTime: timeStr.slice(0, 20),
+            lastSenderUid: currentUser.uid,
+            unreadCount: fb.increment(1)
+        }).catch(() => {});
+
+        sendPushToUids([supportUser.uid], getUserDisplayLabel(currentUser), cleanPreview, roomId);
+
+        if (typeof playChatSound === 'function') playChatSound('send');
+        if (typeof triggerHaptic === 'function') triggerHaptic(14);
+        if (inputEl) inputEl.value = '';
+        if (!unsubscribeSupportInbox) syncSupportInboxListener();
+
+        // بدون رفتن به صفحه چت، مستقیماً به تب اختصاصی «پاسخ‌های پشتیبانی» منتقل شود
+        switchSupportModalTab('inbox', true);
+        showChatNotice(t('supportSentInBoxNotice'), true, 3200);
+    } catch (err) {
+        console.error('Support send error:', err);
+        if (errEl) {
+            errEl.textContent = isPermissionDeniedError(err)
+                ? 'ارسال پیام مجاز نیست. Rules دیتابیس فایربیس را بررسی کنید.'
+                : 'خطا در ارسال پیام به پشتیبانی! اتصال اینترنت را بررسی کنید.';
+            errEl.classList.remove('hidden');
+        }
+    } finally {
+        if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = t('supportSendBtn');
+        }
+    }
+};
+
 window.openSavedFromSettings = function () {
     closeSettingsModal(true);
     overlayHistoryDepth = 0;
@@ -11207,6 +11996,13 @@ function applyLanguage(lang) {
         if (typeof myProfileViewModalEl !== 'undefined' && myProfileViewModalEl && !myProfileViewModalEl.classList.contains('hidden')) {
             renderMyProfileModal();
         }
+    }
+
+    if (typeof syncLiquidGlassGroupsIn === 'function') {
+        requestAnimationFrame(() => {
+            syncLiquidGlassGroupsIn(document, false);
+            setTimeout(() => syncLiquidGlassGroupsIn(document, false), 80);
+        });
     }
 }
 
@@ -13249,6 +14045,30 @@ function syncStoriesStripHeight(instant = false) {
     }
 }
 
+function getStoriesBelowSiblings() {
+    if (!storiesStripEl || !storiesStripEl.parentElement) return [];
+    const list = [];
+    let el = storiesStripEl.nextElementSibling;
+    while (el) {
+        if (!el.classList.contains('hidden')) {
+            list.push(el);
+        }
+        el = el.nextElementSibling;
+    }
+    return list;
+}
+
+function cancelStoriesBelowAnims(siblings) {
+    (siblings || getStoriesBelowSiblings()).forEach((el) => {
+        if (el._storiesFlipAnim) {
+            try { el._storiesFlipAnim.cancel(); } catch (_) {}
+            el._storiesFlipAnim = null;
+        }
+        el.classList.remove('stories-flip-moving', 'stories-flip-prep');
+        el.style.transform = '';
+    });
+}
+
 function setStoriesCollapsed(collapsed, instant = false) {
     if (!storiesStripEl) return;
     const next = Boolean(collapsed);
@@ -13270,62 +14090,52 @@ function setStoriesCollapsed(collapsed, instant = false) {
 
     storiesCollapsed = next;
     if (!next) {
-        storiesIgnoreScrollUntil = Date.now() + 520;
+        storiesIgnoreScrollUntil = Date.now() + 700;
     }
 
-    const target = chatListEl;
+    cancelStoriesBelowAnims();
 
-    if (instant || !target) {
-        storiesStripEl.classList.remove('is-collapsing');
-        storiesStripEl.classList.toggle('is-collapsed', next);
-        syncStoriesStripHeight(true);
-        if (target) {
-            target.classList.remove('stories-flip-moving', 'stories-flip-prep');
-            target.style.transition = '';
-            target.style.transform = '';
-        }
-        return;
-    }
-
-    const beforeTop = target.getBoundingClientRect().top;
     const { compactH, expandedH } = measureStoriesHeights();
     const targetH = next ? compactH : expandedH;
 
-    markAppAnimating(340);
-    storiesStripEl.classList.toggle('is-collapsing', next);
-    storiesStripEl.style.height = `${targetH}px`;
-
-    const afterTop = target.getBoundingClientRect().top;
-    const dy = beforeTop - afterTop;
-
-    if (Math.abs(dy) > 0.5) {
-        target.classList.add('stories-flip-moving', 'stories-flip-prep');
-        target.style.transform = `translate3d(0, ${dy.toFixed(1)}px, 0)`;
-        void target.offsetHeight;
+    if (instant) {
+        storiesStripEl.classList.add('no-height-transition');
+        storiesStripEl.classList.remove('is-collapsing', 'is-stories-animating');
+        storiesStripEl.classList.toggle('is-collapsed', next);
+        storiesStripEl.style.height = `${targetH}px`;
+        void storiesStripEl.offsetHeight;
+        storiesStripEl.classList.remove('no-height-transition');
+        return;
     }
+
+    // قفل کردن ارتفاع دقیق فعلی پیش از شروع ترنزیشن تا در اولین کلیک یا توقف وسط حرکت هیچ پرشی رخ ندهد
+    const currentH = Math.round(storiesStripEl.getBoundingClientRect().height);
+    if (!storiesStripEl.style.height) {
+        storiesStripEl.classList.add('no-height-transition');
+        storiesStripEl.style.height = `${currentH > 0 ? currentH : (next ? expandedH : compactH)}px`;
+        void storiesStripEl.offsetHeight;
+        storiesStripEl.classList.remove('no-height-transition');
+    }
+
+    markAppAnimating(680);
+    storiesStripEl.classList.add('is-stories-animating');
+    storiesStripEl.classList.toggle('is-collapsing', next);
 
     storiesAnimRaf = requestAnimationFrame(() => {
         storiesAnimRaf = null;
         if (!storiesStripEl) return;
         storiesStripEl.classList.toggle('is-collapsed', next);
-        if (target && Math.abs(dy) > 0.5) {
-            target.classList.remove('stories-flip-prep');
-            target.style.transform = 'translate3d(0, 0, 0)';
-        }
+        storiesStripEl.style.height = `${targetH}px`;
     });
 
     storiesAnimTimer = setTimeout(() => {
         storiesAnimTimer = null;
-        storiesStripEl.classList.remove('is-collapsing');
-        if (target) {
-            target.classList.remove('stories-flip-moving', 'stories-flip-prep');
-            target.style.transform = '';
-        }
+        storiesStripEl.classList.remove('is-collapsing', 'is-stories-animating');
         if (storiesRerenderPending) {
             storiesRerenderPending = false;
             renderStoriesStrip();
         }
-    }, 330);
+    }, next ? 580 : 660);
 }
 
 function initTelegramStoriesScrollCollapse() {
@@ -13503,7 +14313,9 @@ function renderStoriesStrip() {
     compactBar.className = 'tg-stories-compact-bar';
     compactBar.addEventListener('click', () => {
         setStoriesCollapsed(!storiesCollapsed);
-        if (!storiesCollapsed && chatListEl) chatListEl.scrollTo({ top: 0, behavior: 'smooth' });
+        if (!storiesCollapsed && chatListEl && chatListEl.scrollTop > 4) {
+            chatListEl.scrollTo({ top: 0, behavior: 'smooth' });
+        }
     });
 
     const stack = document.createElement('div');
@@ -14237,10 +15049,23 @@ window.switchStoryCreateTab = function (tab) {
         closeStoryCameraMode();
     }
     storyDraftTab = safeTab;
-    document.getElementById('story-text-panel')?.classList.toggle('hidden', safeTab !== 'text');
-    document.getElementById('story-media-panel')?.classList.toggle('hidden', safeTab !== 'media');
+    const textPanel = document.getElementById('story-text-panel');
+    const mediaPanel = document.getElementById('story-media-panel');
+    textPanel?.classList.toggle('hidden', safeTab !== 'text');
+    mediaPanel?.classList.toggle('hidden', safeTab !== 'media');
     document.getElementById('tab-story-text')?.classList.toggle('active', safeTab === 'text');
     document.getElementById('tab-story-media')?.classList.toggle('active', safeTab === 'media');
+    const activePanel = safeTab === 'text' ? textPanel : mediaPanel;
+    if (activePanel && typeof activePanel.animate === 'function') {
+        const dir = (isEnglish() ? 1 : -1) * (safeTab === 'text' ? -1 : 1);
+        activePanel.animate(
+            [
+                { opacity: 0, transform: `translate3d(${dir * 18}px, 0, 0)` },
+                { opacity: 1, transform: 'translate3d(0, 0, 0)' }
+            ],
+            { duration: 400, easing: 'cubic-bezier(0.26, 0.86, 0.32, 1)', fill: 'none' }
+        );
+    }
     document.getElementById('story-create-error')?.classList.add('hidden');
 };
 
@@ -14543,7 +15368,7 @@ function openStoryViewer(authorUid, authorUser) {
     const wasHidden = storyViewerOverlayEl.classList.contains('hidden');
     storyViewerOverlayEl.classList.remove('is-closing');
     document.body.classList.add('story-viewer-open');
-    markAppAnimating(380);
+    markAppAnimating(560);
     ensureTelegramStoryViewerExtras();
     renderActiveStorySlide();
     storyViewerOverlayEl.classList.remove('hidden');
@@ -14574,7 +15399,7 @@ window.closeStoryViewer = function (instant = false) {
         storyViewerAuthor = null;
         flushSeenStoriesIfDirty();
     } else {
-        markAppAnimating(300);
+        markAppAnimating(500);
         storyViewerOverlayEl.classList.add('is-closing');
         storyViewerCloseTimer = setTimeout(() => {
             storyViewerCloseTimer = null;
@@ -14584,7 +15409,7 @@ window.closeStoryViewer = function (instant = false) {
             storyViewerQueue = [];
             storyViewerAuthor = null;
             flushSeenStoriesIfDirty();
-        }, 240);
+        }, 460);
     }
 
     if (wasOpen) popOverlayHistoryIfManual(instant);
@@ -15244,7 +16069,7 @@ window.closeStoryViewersSheet = function (instant = false) {
         storyViewersSheetEl.classList.add('hidden');
         storyViewersSheetEl.classList.remove('is-closing');
         resumeStoryPlayback();
-    }, 320);
+    }, 460);
     popOverlayHistoryIfManual(false);
 };
 
@@ -18959,64 +19784,104 @@ function renderHdMapGrid(container, lat, lng, zoom = 16, layer = 'm', visualScal
     const fracY = y - centerTileY;
     const tileSize = 256;
 
-    const offsetX = Math.round(-(1 + fracX) * tileSize);
-    const offsetY = Math.round(-(1 + fracY) * tileSize);
-    const scaleStr = Math.abs(visualScale - 1) > 0.001 ? ` scale(${visualScale.toFixed(4)})` : '';
-    const originX = (1 + fracX) * tileSize;
-    const originY = (1 + fracY) * tileSize;
+    const isInteractivePicker = container.id === 'location-hd-map';
+    const rx = isInteractivePicker ? 2 : 1;
+    const ry = 1;
+    const planeW = (rx * 2 + 1) * tileSize;
+    const planeH = (ry * 2 + 1) * tileSize;
 
-    const gridKey = `${z}_${layer}_${centerTileX}_${centerTileY}`;
-    let existingPlane = container.querySelector('.tg-hd-map-plane');
+    const originX = (rx + fracX) * tileSize;
+    const originY = (ry + fracY) * tileSize;
+    const offsetX = Math.round(-originX);
+    const offsetY = Math.round(-originY);
+    const scaleStr = Math.abs(visualScale - 1) > 0.001 ? ` scale(${visualScale.toFixed(4)})` : '';
+
+    const gridKey = `${z}_${layer}_${centerTileX}_${centerTileY}_${rx}_${ry}`;
+    const existingPlane = container.querySelector('.tg-hd-map-plane');
     if (existingPlane && existingPlane.dataset.gridKey === gridKey) {
+        existingPlane.dataset.offsetX = String(offsetX);
+        existingPlane.dataset.offsetY = String(offsetY);
         existingPlane.style.transformOrigin = `${originX}px ${originY}px`;
         existingPlane.style.transform = `translate3d(${offsetX}px, ${offsetY}px, 0)${scaleStr}`;
+        syncHdMapBackdropAlignment(container, lat, lng, z, 0, 0, visualScale);
         return;
     }
 
-    container.querySelectorAll('.tg-hd-map-backdrop').forEach((b) => b.remove());
+    // اگر لایه قبلی کاملاً لود شده بود، آن را به عنوان پس‌زمینه پیوسته نگه دار؛
+    // اگر هنوز کامل لود نشده بود، حذفش کن و پس‌زمینه سالم قبلی را حفظ کن تا نقشه تیکه‌تیکه نشود
     if (existingPlane) {
-        const oldZ = Number(existingPlane.dataset.zoom || z);
-        const zoomRatio = Math.pow(2, z - oldZ) * visualScale;
-        existingPlane.classList.remove('tg-hd-map-plane');
-        existingPlane.classList.add('tg-hd-map-backdrop');
-        const oldOx = Number(existingPlane.dataset.offsetX || offsetX);
-        const oldOy = Number(existingPlane.dataset.offsetY || offsetY);
-        existingPlane.style.transform = `translate3d(${oldOx}px, ${oldOy}px, 0) scale(${Math.max(0.25, Math.min(4, zoomRatio)).toFixed(4)})`;
+        if (existingPlane.dataset.ready === '1') {
+            container.querySelectorAll('.tg-hd-map-backdrop').forEach((b) => b.remove());
+            existingPlane.classList.remove('tg-hd-map-plane', 'is-buffering', 'is-ready');
+            existingPlane.classList.add('tg-hd-map-backdrop');
+            existingPlane.style.opacity = '1';
+        } else {
+            existingPlane.remove();
+        }
+    }
+
+    const activeBackdrop = container.querySelector('.tg-hd-map-backdrop');
+    if (activeBackdrop) {
+        syncHdMapBackdropAlignment(container, lat, lng, z, 0, 0, visualScale);
     }
 
     const plane = document.createElement('div');
-    plane.className = 'tg-hd-map-plane';
+    plane.className = activeBackdrop ? 'tg-hd-map-plane is-buffering' : 'tg-hd-map-plane is-ready';
     plane.dataset.gridKey = gridKey;
     plane.dataset.zoom = String(z);
+    plane.dataset.centerTileX = String(centerTileX);
+    plane.dataset.centerTileY = String(centerTileY);
+    plane.dataset.rx = String(rx);
+    plane.dataset.ry = String(ry);
     plane.dataset.offsetX = String(offsetX);
     plane.dataset.offsetY = String(offsetY);
+    plane.dataset.ready = activeBackdrop ? '0' : '1';
+    plane.style.width = `${planeW}px`;
+    plane.style.height = `${planeH}px`;
     plane.style.transformOrigin = `${originX}px ${originY}px`;
     plane.style.transform = `translate3d(${offsetX}px, ${offsetY}px, 0)${scaleStr}`;
 
     const langParam = isEnglish() ? 'en' : 'fa';
     const subdomains = ['mt0', 'mt1', 'mt2', 'mt3'];
-    let pendingTiles = 0;
+    let corePending = 0;
+    let revealed = !activeBackdrop;
 
-    const cleanupBackdropIfDone = () => {
-        pendingTiles -= 1;
-        if (pendingTiles <= 0) {
-            container.querySelectorAll('.tg-hd-map-backdrop').forEach((b) => b.remove());
+    const revealPlaneAtomically = () => {
+        if (revealed || !plane.isConnected) return;
+        revealed = true;
+        plane.dataset.ready = '1';
+        plane.classList.remove('is-buffering');
+        plane.classList.add('is-ready');
+        setTimeout(() => {
+            if (plane.isConnected && plane.classList.contains('tg-hd-map-plane')) {
+                container.querySelectorAll('.tg-hd-map-backdrop').forEach((b) => b.remove());
+            }
+        }, 190);
+    };
+
+    const onTileDone = (isCore) => {
+        if (!isCore) return;
+        corePending -= 1;
+        if (corePending <= 0) {
+            revealPlaneAtomically();
         }
     };
 
-    for (let dy = -1; dy <= 1; dy += 1) {
-        for (let dx = -1; dx <= 1; dx += 1) {
+    for (let dy = -ry; dy <= ry; dy += 1) {
+        for (let dx = -rx; dx <= rx; dx += 1) {
             const tx = ((centerTileX + dx) % n + n) % n;
             const ty = centerTileY + dy;
             if (ty < 0 || ty >= n) continue;
 
-            pendingTiles += 1;
+            const isCore = Math.abs(dx) <= 1 && Math.abs(dy) <= 1;
+            if (isCore) corePending += 1;
+
             const img = document.createElement('img');
-            img.className = 'tg-hd-map-tile is-loaded';
+            img.className = 'tg-hd-map-tile';
             img.width = tileSize;
             img.height = tileSize;
-            img.style.left = `${(dx + 1) * tileSize}px`;
-            img.style.top = `${(dy + 1) * tileSize}px`;
+            img.style.left = `${(dx + rx) * tileSize}px`;
+            img.style.top = `${(dy + ry) * tileSize}px`;
             img.alt = '';
             img.decoding = 'async';
             img.referrerPolicy = 'no-referrer';
@@ -19030,7 +19895,7 @@ function renderHdMapGrid(container, lat, lng, zoom = 16, layer = 'm', visualScal
             img.dataset.fallbackStage = '0';
             img.onload = function () {
                 this.classList.add('is-loaded');
-                cleanupBackdropIfDone();
+                onTileDone(isCore);
             };
             img.onerror = function () {
                 if (this.dataset.fallbackStage === '0') {
@@ -19041,7 +19906,7 @@ function renderHdMapGrid(container, lat, lng, zoom = 16, layer = 'm', visualScal
                     this.src = osmUrl;
                 } else {
                     this.style.opacity = '0';
-                    cleanupBackdropIfDone();
+                    onTileDone(isCore);
                 }
             };
             img.src = googleUrl;
@@ -19050,9 +19915,37 @@ function renderHdMapGrid(container, lat, lng, zoom = 16, layer = 'm', visualScal
     }
 
     container.appendChild(plane);
-    setTimeout(() => {
-        container.querySelectorAll('.tg-hd-map-backdrop').forEach((b) => b.remove());
-    }, 900);
+    if (corePending <= 0) {
+        revealPlaneAtomically();
+    } else {
+        setTimeout(() => {
+            revealPlaneAtomically();
+        }, 3200);
+    }
+}
+
+function syncHdMapBackdropAlignment(container, lat, lng, targetZoom, dx = 0, dy = 0, visualScale = 1) {
+    if (!container) return;
+    const backdrop = container.querySelector('.tg-hd-map-backdrop');
+    if (!backdrop) return;
+    const oldZ = Number(backdrop.dataset.zoom || targetZoom);
+    const oldCenterX = Number(backdrop.dataset.centerTileX || 0);
+    const oldCenterY = Number(backdrop.dataset.centerTileY || 0);
+    const oldRx = Number(backdrop.dataset.rx || 1);
+    const oldRy = Number(backdrop.dataset.ry || 1);
+    const tileSize = 256;
+
+    const bTile = latLngToWorldTile(lat, lng, oldZ);
+    const bOriginX = (oldRx + (bTile.x - oldCenterX)) * tileSize;
+    const bOriginY = (oldRy + (bTile.y - oldCenterY)) * tileSize;
+    const zoomFactor = Math.pow(2, targetZoom - oldZ);
+    const bScale = Math.max(0.15, Math.min(8, zoomFactor * visualScale));
+
+    backdrop.dataset.baseOffsetX = String(-bOriginX);
+    backdrop.dataset.baseOffsetY = String(-bOriginY);
+    backdrop.dataset.zoomFactor = String(zoomFactor);
+    backdrop.style.transformOrigin = `${bOriginX}px ${bOriginY}px`;
+    backdrop.style.transform = `translate3d(${Math.round(-bOriginX + dx)}px, ${Math.round(-bOriginY + dy)}px, 0) scale(${bScale.toFixed(4)})`;
 }
 
 // ==================== دوربین زنده تلگرامی (کاشی داخل شیت + دوربین تمام‌صفحه عکس/فیلم) ====================
@@ -19865,7 +20758,22 @@ window.switchAttachTab = function (tab, deferHeavy = false) {
 
     valid.forEach((key) => {
         const panel = document.getElementById(`attach-panel-${key}`);
-        if (panel) panel.classList.toggle('hidden', key !== nextTab);
+        if (!panel) return;
+        const isTarget = key === nextTab;
+        panel.classList.toggle('hidden', !isTarget);
+        if (isTarget && tabChanged && typeof panel.animate === 'function') {
+            if (panel._tabAnim) {
+                try { panel._tabAnim.cancel(); } catch (_) {}
+            }
+            const dir = (isEnglish() ? 1 : -1) * slideDir;
+            panel._tabAnim = panel.animate(
+                [
+                    { opacity: 0, transform: `translate3d(${dir * 22}px, 0, 0)` },
+                    { opacity: 1, transform: 'translate3d(0, 0, 0)' }
+                ],
+                { duration: 420, easing: 'cubic-bezier(0.26, 0.86, 0.32, 1)', fill: 'none' }
+            );
+        }
     });
 
     document.querySelectorAll('.tg-attach-tab[data-attach-tab]').forEach((btn) => {
@@ -21216,6 +22124,7 @@ function applyMapPlaneVisualScale(scale) {
     const ox = Number(plane.dataset.offsetX || 0);
     const oy = Number(plane.dataset.offsetY || 0);
     plane.style.transform = `translate3d(${ox}px, ${oy}px, 0) scale(${scale.toFixed(4)})`;
+    syncHdMapBackdropAlignment(mapEl, pendingGpsCoords.lat, pendingGpsCoords.lng, activeLocationMapZoom, 0, 0, scale);
 }
 
 function stopMapHoldZoom(commitTapStep = false) {
@@ -21333,29 +22242,9 @@ function ensureLocationMapInteractiveUI() {
     const mapEl = document.getElementById('location-hd-map');
     if (!stageEl || !mapEl) return;
 
-    let zoomBox = stageEl.querySelector('.tg-map-zoom-controls');
-    if (!zoomBox) {
-        zoomBox = document.createElement('div');
-        zoomBox.className = 'tg-map-zoom-controls hidden';
-        zoomBox.id = 'location-map-zoom-controls';
-
-        const zoomInBtn = document.createElement('button');
-        zoomInBtn.type = 'button';
-        zoomInBtn.className = 'tg-map-zoom-btn';
-        zoomInBtn.textContent = '+';
-        zoomInBtn.setAttribute('aria-label', isEnglish() ? 'Zoom in (hold for smooth zoom)' : 'بزرگ‌نمایی (نگه دارید برای زوم نرم)');
-        wireHoldZoomButton(zoomInBtn, 1);
-
-        const zoomOutBtn = document.createElement('button');
-        zoomOutBtn.type = 'button';
-        zoomOutBtn.className = 'tg-map-zoom-btn';
-        zoomOutBtn.textContent = '−';
-        zoomOutBtn.setAttribute('aria-label', isEnglish() ? 'Zoom out (hold for smooth zoom)' : 'کوچک‌نمایی (نگه دارید برای زوم نرم)');
-        wireHoldZoomButton(zoomOutBtn, -1);
-
-        zoomBox.append(zoomInBtn, zoomOutBtn);
-        stageEl.appendChild(zoomBox);
-    }
+    // حذف کامل دکمه‌های + و − (بزرگ‌نمایی و کوچک‌نمایی با دست/دوانگشت انجام می‌شود)
+    const oldZoomBox = stageEl.querySelector('.tg-map-zoom-controls');
+    if (oldZoomBox) oldZoomBox.remove();
 
     let hintEl = stageEl.querySelector('.tg-map-drag-hint');
     if (!hintEl) {
@@ -21364,12 +22253,16 @@ function ensureLocationMapInteractiveUI() {
         hintEl.id = 'location-map-drag-hint';
         stageEl.appendChild(hintEl);
     }
-    hintEl.textContent = isEnglish() ? 'Drag map • Hold +/− to zoom' : 'نقشه را بکشید • + و − را نگه دارید';
+    hintEl.textContent = isEnglish()
+        ? 'Drag map • Pinch with two fingers to zoom'
+        : 'نقشه را بکشید • با دو انگشت بزرگ و کوچک کنید';
 
     if (locationMapPanWired) return;
     locationMapPanWired = true;
 
-    let dragging = false;
+    const activePointers = new Map();
+    let panActive = false;
+    let pinchActive = false;
     let startX = 0;
     let startY = 0;
     let baseOffsetX = 0;
@@ -21378,69 +22271,330 @@ function ensureLocationMapInteractiveUI() {
     let startTileY = 0;
     let lastDx = 0;
     let lastDy = 0;
+    let pinchStartDist = 0;
+    let pinchStartScale = 1;
+    let pinchStartMidX = 0;
+    let pinchStartMidY = 0;
+    let lastTapTime = 0;
+    let zoomSnapAnim = null;
+    let wheelDebounceTimer = null;
 
-    mapEl.addEventListener('pointerdown', (e) => {
+    function cancelZoomSnapAnim() {
+        if (zoomSnapAnim) {
+            try { zoomSnapAnim.cancel(); } catch (_) {}
+            zoomSnapAnim = null;
+        }
+    }
+
+    function captureBaseTileState() {
         if (!pendingGpsCoords) return;
-        if (e.pointerType === 'mouse' && e.button !== 0) return;
-        stopMapHoldZoom(false);
         const plane = mapEl.querySelector('.tg-hd-map-plane');
-        if (!plane) return;
-
-        dragging = true;
-        startX = e.clientX;
-        startY = e.clientY;
-        lastDx = 0;
-        lastDy = 0;
-
+        const rx = Number(plane?.dataset?.rx || 2);
+        const ry = Number(plane?.dataset?.ry || 1);
         const tileInfo = latLngToWorldTile(pendingGpsCoords.lat, pendingGpsCoords.lng, activeLocationMapZoom);
         startTileX = tileInfo.x;
         startTileY = tileInfo.y;
         const fracX = tileInfo.x - Math.floor(tileInfo.x);
         const fracY = tileInfo.y - Math.floor(tileInfo.y);
-        baseOffsetX = Math.round(-(1 + fracX) * 256);
-        baseOffsetY = Math.round(-(1 + fracY) * 256);
+        baseOffsetX = Math.round(-(rx + fracX) * 256);
+        baseOffsetY = Math.round(-(ry + fracY) * 256);
+        syncHdMapBackdropAlignment(mapEl, pendingGpsCoords.lat, pendingGpsCoords.lng, activeLocationMapZoom, 0, 0, locationMapVisualScale);
+    }
 
-        mapEl.classList.add('is-panning');
-        document.getElementById('location-hd-pin')?.classList.add('is-dragging-map');
-        try { mapEl.setPointerCapture(e.pointerId); } catch (_) {}
-        e.stopPropagation();
-    });
-
-    mapEl.addEventListener('pointermove', (e) => {
-        if (!dragging || !pendingGpsCoords) return;
+    function applyPlaneTransform(dx, dy, scale) {
         const plane = mapEl.querySelector('.tg-hd-map-plane');
         if (!plane) return;
+        const s = Math.max(0.45, Math.min(2.4, scale));
+        const scalePart = Math.abs(s - 1) > 0.001 ? ` scale(${s.toFixed(4)})` : '';
+        plane.style.transform = `translate3d(${Math.round(baseOffsetX + dx)}px, ${Math.round(baseOffsetY + dy)}px, 0)${scalePart}`;
 
-        lastDx = e.clientX - startX;
-        lastDy = e.clientY - startY;
-        plane.style.transform = `translate3d(${Math.round(baseOffsetX + lastDx)}px, ${Math.round(baseOffsetY + lastDy)}px, 0)`;
+        const backdrop = mapEl.querySelector('.tg-hd-map-backdrop');
+        if (backdrop) {
+            const bOx = Number(backdrop.dataset.baseOffsetX || 0);
+            const bOy = Number(backdrop.dataset.baseOffsetY || 0);
+            const zf = Number(backdrop.dataset.zoomFactor || 1);
+            const bScale = Math.max(0.15, Math.min(8, zf * s));
+            backdrop.style.transform = `translate3d(${Math.round(bOx + dx)}px, ${Math.round(bOy + dy)}px, 0) scale(${bScale.toFixed(4)})`;
+        }
+    }
 
-        const nextCoords = worldTileToLatLng(startTileX - lastDx / 256, startTileY - lastDy / 256, activeLocationMapZoom);
-        updateLocationCoordsBadge(nextCoords.lat, nextCoords.lng, 0, true);
-        e.stopPropagation();
-    });
-
-    const finishMapPan = (e) => {
-        if (!dragging) return;
-        dragging = false;
-        mapEl.classList.remove('is-panning');
-        document.getElementById('location-hd-pin')?.classList.remove('is-dragging-map');
-        try { mapEl.releasePointerCapture(e.pointerId); } catch (_) {}
-
-        if (pendingGpsCoords && (Math.abs(lastDx) > 2 || Math.abs(lastDy) > 2)) {
-            const nextCoords = worldTileToLatLng(startTileX - lastDx / 256, startTileY - lastDy / 256, activeLocationMapZoom);
+    function commitCurrentPanCoords() {
+        if (!pendingGpsCoords) return;
+        if (Math.abs(lastDx) > 1.5 || Math.abs(lastDy) > 1.5) {
+            const scaleDiv = 256 * Math.max(0.5, locationMapVisualScale);
+            const nextCoords = worldTileToLatLng(
+                startTileX - lastDx / scaleDiv,
+                startTileY - lastDy / scaleDiv,
+                activeLocationMapZoom
+            );
             pendingGpsCoords = { lat: nextCoords.lat, lng: nextCoords.lng, acc: 0, manual: true };
             updateLocationCoordsBadge(nextCoords.lat, nextCoords.lng, 0, true);
             const sendBtn = document.getElementById('send-location-btn');
             if (sendBtn) sendBtn.disabled = false;
             const errEl = document.getElementById('location-error');
             if (errEl) errEl.classList.add('hidden');
+            lastDx = 0;
+            lastDy = 0;
+        }
+    }
+
+    function smoothZoomToInteger(targetZoom, fromScale = locationMapVisualScale) {
+        const clamped = Math.max(4, Math.min(18, Math.round(targetZoom)));
+        const plane = mapEl.querySelector('.tg-hd-map-plane');
+        const zoomDiff = clamped - activeLocationMapZoom;
+        const targetVisualScale = Math.pow(2, zoomDiff);
+
+        if (plane && typeof plane.animate === 'function' && Math.abs(targetVisualScale - fromScale) > 0.015) {
+            cancelZoomSnapAnim();
+            captureBaseTileState();
+            const fromStr = `translate3d(${baseOffsetX}px, ${baseOffsetY}px, 0) scale(${fromScale.toFixed(4)})`;
+            const toStr = `translate3d(${baseOffsetX}px, ${baseOffsetY}px, 0) scale(${targetVisualScale.toFixed(4)})`;
+            zoomSnapAnim = plane.animate(
+                [{ transform: fromStr }, { transform: toStr }],
+                { duration: 360, easing: 'cubic-bezier(0.26, 0.86, 0.32, 1)', fill: 'forwards' }
+            );
+            const backdrop = mapEl.querySelector('.tg-hd-map-backdrop');
+            let bdAnim = null;
+            if (backdrop && typeof backdrop.animate === 'function') {
+                const bOx = Number(backdrop.dataset.baseOffsetX || 0);
+                const bOy = Number(backdrop.dataset.baseOffsetY || 0);
+                const zf = Number(backdrop.dataset.zoomFactor || 1);
+                bdAnim = backdrop.animate(
+                    [
+                        { transform: `translate3d(${Math.round(bOx)}px, ${Math.round(bOy)}px, 0) scale(${(zf * fromScale).toFixed(4)})` },
+                        { transform: `translate3d(${Math.round(bOx)}px, ${Math.round(bOy)}px, 0) scale(${(zf * targetVisualScale).toFixed(4)})` }
+                    ],
+                    { duration: 360, easing: 'cubic-bezier(0.26, 0.86, 0.32, 1)', fill: 'forwards' }
+                );
+            }
+            zoomSnapAnim.onfinish = () => {
+                zoomSnapAnim = null;
+                if (bdAnim) { try { bdAnim.cancel(); } catch (_) {} }
+                activeLocationMapZoom = clamped;
+                locationMapVisualScale = 1;
+                renderPickerHdMap();
+            };
+        } else {
+            activeLocationMapZoom = clamped;
+            locationMapVisualScale = 1;
+            renderPickerHdMap();
+        }
+    }
+
+    function getTwoPointerMetrics() {
+        const pts = Array.from(activePointers.values());
+        if (pts.length < 2) return null;
+        const a = pts[0];
+        const b = pts[1];
+        const dist = Math.hypot(b.x - a.x, b.y - a.y);
+        const midX = (a.x + b.x) / 2;
+        const midY = (a.y + b.y) / 2;
+        return { dist: Math.max(12, dist), midX, midY };
+    }
+
+    mapEl.addEventListener('pointerdown', (e) => {
+        if (!pendingGpsCoords) return;
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        cancelZoomSnapAnim();
+        stopMapHoldZoom(false);
+
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        try { mapEl.setPointerCapture(e.pointerId); } catch (_) {}
+
+        if (activePointers.size === 1) {
+            panActive = true;
+            pinchActive = false;
+            startX = e.clientX;
+            startY = e.clientY;
+            lastDx = 0;
+            lastDy = 0;
+            captureBaseTileState();
+            mapEl.classList.add('is-panning');
+            document.getElementById('location-hd-pin')?.classList.add('is-dragging-map');
+        } else if (activePointers.size >= 2) {
+            // تبدیل نرم از درگ تک‌انگشتی به زوم دو‌انگشتی (Pinch)
+            commitCurrentPanCoords();
+            panActive = false;
+            pinchActive = true;
+            const m = getTwoPointerMetrics();
+            if (m) {
+                pinchStartDist = m.dist;
+                pinchStartScale = locationMapVisualScale;
+                pinchStartMidX = m.midX;
+                pinchStartMidY = m.midY;
+            }
+            captureBaseTileState();
+            lastDx = 0;
+            lastDy = 0;
+            mapEl.classList.add('is-panning');
+            document.getElementById('location-hd-pin')?.classList.remove('is-dragging-map');
+        }
+        e.stopPropagation();
+    });
+
+    mapEl.addEventListener('pointermove', (e) => {
+        if (!activePointers.has(e.pointerId) || !pendingGpsCoords) return;
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+        if (pinchActive && activePointers.size >= 2) {
+            const m = getTwoPointerMetrics();
+            if (!m) return;
+            const ratio = m.dist / Math.max(12, pinchStartDist);
+            let nextScale = pinchStartScale * ratio;
+
+            // اگر به حدود ۲x یا ۰.۵x رسید، سطح زوم کاشی‌ها را به‌صورت زنده تغییر بده تا تصویر همیشه شفاف بماند
+            if (nextScale >= 1.95 && activeLocationMapZoom < 18) {
+                commitCurrentPanCoords();
+                activeLocationMapZoom += 1;
+                nextScale /= 2;
+                pinchStartDist = m.dist;
+                pinchStartScale = nextScale;
+                pinchStartMidX = m.midX;
+                pinchStartMidY = m.midY;
+                locationMapVisualScale = nextScale;
+                renderPickerHdMap();
+                captureBaseTileState();
+                return;
+            }
+            if (nextScale <= 0.52 && activeLocationMapZoom > 4) {
+                commitCurrentPanCoords();
+                activeLocationMapZoom -= 1;
+                nextScale *= 2;
+                pinchStartDist = m.dist;
+                pinchStartScale = nextScale;
+                pinchStartMidX = m.midX;
+                pinchStartMidY = m.midY;
+                locationMapVisualScale = nextScale;
+                renderPickerHdMap();
+                captureBaseTileState();
+                return;
+            }
+
+            if (activeLocationMapZoom >= 18) nextScale = Math.min(1.45, nextScale);
+            if (activeLocationMapZoom <= 4) nextScale = Math.max(0.72, nextScale);
+
+            locationMapVisualScale = nextScale;
+            lastDx = m.midX - pinchStartMidX;
+            lastDy = m.midY - pinchStartMidY;
+            applyPlaneTransform(lastDx, lastDy, locationMapVisualScale);
+
+            const scaleDiv = 256 * Math.max(0.5, locationMapVisualScale);
+            const nextCoords = worldTileToLatLng(
+                startTileX - lastDx / scaleDiv,
+                startTileY - lastDy / scaleDiv,
+                activeLocationMapZoom
+            );
+            updateLocationCoordsBadge(nextCoords.lat, nextCoords.lng, 0, true);
+            e.stopPropagation();
+            return;
+        }
+
+        if (panActive && activePointers.size === 1) {
+            lastDx = e.clientX - startX;
+            lastDy = e.clientY - startY;
+            applyPlaneTransform(lastDx, lastDy, locationMapVisualScale);
+
+            const scaleDiv = 256 * Math.max(0.5, locationMapVisualScale);
+            const nextCoords = worldTileToLatLng(
+                startTileX - lastDx / scaleDiv,
+                startTileY - lastDy / scaleDiv,
+                activeLocationMapZoom
+            );
+            updateLocationCoordsBadge(nextCoords.lat, nextCoords.lng, 0, true);
+            e.stopPropagation();
+        }
+    });
+
+    const handlePointerEnd = (e) => {
+        if (!activePointers.has(e.pointerId)) return;
+        const wasSingleTap = panActive && !pinchActive && Math.abs(lastDx) < 5 && Math.abs(lastDy) < 5;
+        activePointers.delete(e.pointerId);
+        try { mapEl.releasePointerCapture(e.pointerId); } catch (_) {}
+
+        if (pinchActive && activePointers.size === 1) {
+            // برگشت نرم از دو انگشت به یک انگشت
+            commitCurrentPanCoords();
+            pinchActive = false;
+            panActive = true;
+            const remaining = Array.from(activePointers.values())[0];
+            startX = remaining.x;
+            startY = remaining.y;
+            lastDx = 0;
+            lastDy = 0;
+            captureBaseTileState();
+            return;
+        }
+
+        if (activePointers.size === 0) {
+            const wasPinch = pinchActive;
+            panActive = false;
+            pinchActive = false;
+            mapEl.classList.remove('is-panning');
+            document.getElementById('location-hd-pin')?.classList.remove('is-dragging-map');
+
+            commitCurrentPanCoords();
+
+            if (wasPinch) {
+                let targetZoom = activeLocationMapZoom;
+                if (locationMapVisualScale > 1.32 && activeLocationMapZoom < 18) targetZoom += 1;
+                else if (locationMapVisualScale < 0.74 && activeLocationMapZoom > 4) targetZoom -= 1;
+                smoothZoomToInteger(targetZoom, locationMapVisualScale);
+                return;
+            }
+
+            if (wasSingleTap) {
+                const now = Date.now();
+                if (now - lastTapTime < 280 && activeLocationMapZoom < 18) {
+                    lastTapTime = 0;
+                    smoothZoomToInteger(activeLocationMapZoom + 1, 1);
+                    return;
+                }
+                lastTapTime = now;
+            }
+
             renderPickerHdMap();
         }
     };
 
-    mapEl.addEventListener('pointerup', finishMapPan);
-    mapEl.addEventListener('pointercancel', finishMapPan);
+    mapEl.addEventListener('pointerup', handlePointerEnd);
+    mapEl.addEventListener('pointercancel', handlePointerEnd);
+
+    // زوم نرم با اسکرول ماوس یا تاچ‌پد روی دسکتاپ
+    mapEl.addEventListener('wheel', (e) => {
+        if (!pendingGpsCoords) return;
+        e.preventDefault();
+        e.stopPropagation();
+        cancelZoomSnapAnim();
+
+        const factor = e.deltaY < 0 ? 1.14 : 1 / 1.14;
+        let nextScale = locationMapVisualScale * factor;
+        if (nextScale >= 1.9 && activeLocationMapZoom < 18) {
+            activeLocationMapZoom += 1;
+            nextScale /= 2;
+            locationMapVisualScale = nextScale;
+            renderPickerHdMap();
+        } else if (nextScale <= 0.54 && activeLocationMapZoom > 4) {
+            activeLocationMapZoom -= 1;
+            nextScale *= 2;
+            locationMapVisualScale = nextScale;
+            renderPickerHdMap();
+        } else {
+            if (activeLocationMapZoom >= 18) nextScale = Math.min(1.35, nextScale);
+            if (activeLocationMapZoom <= 4) nextScale = Math.max(0.75, nextScale);
+            locationMapVisualScale = nextScale;
+            captureBaseTileState();
+            applyPlaneTransform(0, 0, locationMapVisualScale);
+        }
+
+        if (wheelDebounceTimer) clearTimeout(wheelDebounceTimer);
+        wheelDebounceTimer = setTimeout(() => {
+            wheelDebounceTimer = null;
+            let targetZ = activeLocationMapZoom;
+            if (locationMapVisualScale > 1.28 && activeLocationMapZoom < 18) targetZ += 1;
+            else if (locationMapVisualScale < 0.78 && activeLocationMapZoom > 4) targetZ -= 1;
+            smoothZoomToInteger(targetZ, locationMapVisualScale);
+        }, 160);
+    }, { passive: false });
 }
 
 window.openLocationModal = function () {
@@ -22301,7 +23455,7 @@ function _updateLiquidGlassLensInner(groupEl, animate = true) {
     const height = activeItem.offsetHeight;
     if (width <= 0 || height <= 0) return;
 
-    const isWrapped = groupEl.classList.contains('tg-wallpaper-pills');
+    const isWrapped = groupEl.classList.contains('tg-wallpaper-pills') || groupEl.classList.contains('support-topic-chips');
 
     if (!animate) {
         lens.classList.add('no-anim');
@@ -22331,7 +23485,7 @@ function _updateLiquidGlassLensInner(groupEl, animate = true) {
         lens._glideTimer = setTimeout(() => {
             lens._glideTimer = null;
             lens.classList.remove('is-gliding');
-        }, 360);
+        }, 560);
     }
 }
 
@@ -22340,7 +23494,7 @@ function wireLiquidGlassGroup(groupEl) {
     groupEl.dataset.liquidWired = '1';
     groupEl.classList.add('tg-liquid-group');
 
-    const isWrapped = groupEl.classList.contains('tg-wallpaper-pills');
+    const isWrapped = groupEl.classList.contains('tg-wallpaper-pills') || groupEl.classList.contains('support-topic-chips');
 
     // همگام‌سازی خودکار لنز فقط هنگام تغییر کلاس دکمه‌ها (بدون حلقه بی‌نهایت روی خود لنز)
     const observer = new MutationObserver((mutations) => {
@@ -22427,6 +23581,22 @@ function wireLiquidGlassGroup(groupEl) {
         groupEl.addEventListener('pointercancel', finishScrub);
     }
 
+    if (typeof ResizeObserver === 'function' && !groupEl._liquidResizeObs) {
+        let rafPending = false;
+        const ro = new ResizeObserver(() => {
+            if (rafPending || !groupEl.offsetParent) return;
+            rafPending = true;
+            requestAnimationFrame(() => {
+                rafPending = false;
+                if (groupEl.offsetParent && window.getComputedStyle(groupEl).visibility !== 'hidden') {
+                    updateLiquidGlassLensForGroup(groupEl, false);
+                }
+            });
+        });
+        ro.observe(groupEl);
+        groupEl._liquidResizeObs = ro;
+    }
+
     updateLiquidGlassLensForGroup(groupEl, false);
 }
 
@@ -22441,7 +23611,8 @@ const UNIVERSAL_LIQUID_SELECTORS = [
     '#image-ttl-pills',
     '.modal-tabs',
     '.picker-tabs',
-    '.shared-media-tabs'
+    '.shared-media-tabs',
+    '#support-topic-chips'
 ].join(', ');
 
 function syncLiquidGlassGroupsIn(root = document, animate = false) {
