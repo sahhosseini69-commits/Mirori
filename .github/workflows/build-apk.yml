@@ -31,7 +31,7 @@ jobs:
         run: |
           npm install
           mkdir -p www
-          cp index.html manifest.json script.js style.css sw.js icon*.png www/
+          cp index.html manifest.json script.js style.css sw.js updater.js icon*.png www/
           echo '{"version":"v1.0.${{ github.run_number }}","build":${{ github.run_number }}}' > www/version.json
           npx cap sync android
 
