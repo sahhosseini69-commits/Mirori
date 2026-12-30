@@ -460,7 +460,14 @@ const I18N = {
         liveLocationEnded: 'موقعیت زنده پایان یافت',
         stopLiveLocationBtn: 'توقف اشتراک زنده',
         sendLiveLocationBtn: 'ارسال موقعیت زنده',
-        liveLocationStoppedNotice: 'اشتراک موقعیت زنده متوقف شد.'
+        liveLocationStoppedNotice: 'اشتراک موقعیت زنده متوقف شد.',
+        chatSwipeTitle: 'کشیدن روی گفتگوها (سوایپ)',
+        swipeOptArchive: 'بایگانی',
+        swipeOptMute: 'بی‌صدا',
+        swipeOptOff: 'غیرفعال (پوشه‌ها)',
+        swipeSubArchive: 'با کشیدن هر گفتگو به سمت راست، بایگانی می‌شود',
+        swipeSubMute: 'با کشیدن هر گفتگو به سمت راست، بی‌صدا (میوت) می‌شود',
+        swipeSubOff: 'غیرفعال • با کشیدن به چپ و راست بین پوشه‌ها جابه‌جا شوید'
     },
     en: {
         pageTitle: 'Mirori | Online Messenger',
@@ -891,7 +898,14 @@ const I18N = {
         liveLocationEnded: 'Live Location Ended',
         stopLiveLocationBtn: 'Stop Live Location',
         sendLiveLocationBtn: 'Share Live Location',
-        liveLocationStoppedNotice: 'Live location sharing stopped.'
+        liveLocationStoppedNotice: 'Live location sharing stopped.',
+        chatSwipeTitle: 'Chat List Swipe Gesture',
+        swipeOptArchive: 'Archive',
+        swipeOptMute: 'Mute',
+        swipeOptOff: 'Off (Folders)',
+        swipeSubArchive: 'Swipe a chat left to archive or unarchive',
+        swipeSubMute: 'Swipe a chat left to mute or unmute',
+        swipeSubOff: 'Disabled • Swipe left/right to switch chat folders'
     }
 };
 
@@ -1405,6 +1419,7 @@ function ensureArchivedViewPanel() {
 
     if (typeof attachPeekGestureToList === 'function') attachPeekGestureToList(listEl);
     if (typeof attachTouchGlowToList === 'function') attachTouchGlowToList(listEl);
+    if (typeof attachChatListSwipeGestures === 'function') attachChatListSwipeGestures(listEl, true);
     attachArchivedPanelSwipeBack(panel, sidebarEl);
 
     return panel;
@@ -1673,12 +1688,13 @@ function closeArchiveFolderMenu(instant = false) {
         archiveFolderMenuEl.classList.remove('is-closing');
         archiveFolderMenuEl.classList.add('hidden');
     } else {
+        markAppAnimating(340);
         archiveFolderMenuEl.classList.add('is-closing');
         archiveFolderMenuCloseTimer = setTimeout(() => {
             archiveFolderMenuCloseTimer = null;
             archiveFolderMenuEl.classList.add('hidden');
             archiveFolderMenuEl.classList.remove('is-closing');
-        }, 200);
+        }, 300);
     }
 
     if (wasOpen) popOverlayHistoryIfManual(instant);
@@ -2528,6 +2544,19 @@ function syncSheetOpenBodyClass() {
     document.body.classList.toggle('nova-sheet-open', anyOpen);
 }
 
+function cancelVelvetModalAnims(el) {
+    if (!el) return;
+    if (el._velvetOvAnim) {
+        try { el._velvetOvAnim.cancel(); } catch (_) {}
+        el._velvetOvAnim = null;
+    }
+    const box = el.querySelector('.modal-box');
+    if (box && box._velvetBoxAnim) {
+        try { box._velvetBoxAnim.cancel(); } catch (_) {}
+        box._velvetBoxAnim = null;
+    }
+}
+
 function openAnimatedModal(el) {
     if (!el) return;
     const prevTimer = modalCloseTimers.get(el);
@@ -2535,19 +2564,48 @@ function openAnimatedModal(el) {
         clearTimeout(prevTimer);
         modalCloseTimers.delete(el);
     }
-    el.classList.remove('is-closing', 'sheet-overlay-dragging', 'sheet-overlay-settling');
+    cancelVelvetModalAnims(el);
+    el.classList.remove('is-closing', 'is-entering', 'sheet-overlay-dragging', 'sheet-overlay-settling');
     el.style.opacity = '';
     const box = el.querySelector('.modal-box');
     if (box) {
         box.classList.remove('sheet-dragging', 'sheet-settling');
         box.style.transform = '';
     }
-    const isFastIosSheet = el.id === 'settings-modal' || el.id === 'tg-attach-sheet';
-    const isSilkySheet = el.id === 'story-create-modal' || el.id === 'my-profile-view-modal';
-    const openMs = isFastIosSheet ? 320 : (isSilkySheet ? 400 : 300);
+    const isVelvetSheet = el.id === 'settings-modal' || el.id === 'tg-attach-sheet';
+    const isMobile = window.innerWidth <= 768;
+    const openMs = isVelvetSheet ? (isMobile ? 540 : 480) : 450;
     markAppAnimating(openMs);
+
     el.classList.remove('hidden');
     syncSheetOpenBodyClass();
+
+    if (isVelvetSheet && typeof el.animate === 'function') {
+        const isDay = document.body.classList.contains('app-theme-tg-day');
+        const scrimColor = isDay ? 'rgba(15, 23, 42, 0.34)' : 'rgba(0, 0, 0, 0.58)';
+        const easeIn = 'cubic-bezier(0.22, 0.9, 0.3, 1)';
+        el._velvetOvAnim = el.animate(
+            [{ backgroundColor: 'rgba(0, 0, 0, 0)' }, { backgroundColor: scrimColor }],
+            { duration: isMobile ? 420 : 380, easing: 'ease-out', fill: 'none' }
+        );
+        if (box && typeof box.animate === 'function') {
+            const boxFrames = isMobile
+                ? [
+                    { transform: 'translate3d(0, 100%, 0)', opacity: 1 },
+                    { transform: 'translate3d(0, 0, 0)', opacity: 1 }
+                ]
+                : [
+                    { transform: 'translate3d(0, 30px, 0) scale(0.94)', opacity: 0 },
+                    { transform: 'translate3d(0, 0, 0) scale(1)', opacity: 1 }
+                ];
+            box._velvetBoxAnim = box.animate(boxFrames, {
+                duration: isMobile ? 480 : 420,
+                easing: easeIn,
+                fill: 'none'
+            });
+        }
+    }
+
     if (typeof syncLiquidGlassGroupsIn === 'function') {
         requestAnimationFrame(() => syncLiquidGlassGroupsIn(el, false));
     }
@@ -2564,25 +2622,77 @@ function closeAnimatedModal(el, instant = false, onDone = null) {
         clearTimeout(prevTimer);
         modalCloseTimers.delete(el);
     }
+    el.classList.remove('is-entering');
     if (instant) {
+        cancelVelvetModalAnims(el);
         el.classList.remove('is-closing');
         el.classList.add('hidden');
         syncSheetOpenBodyClass();
         if (onDone) onDone();
         return;
     }
-    const isFastIosSheet = el.id === 'settings-modal' || el.id === 'tg-attach-sheet';
-    const isSilkySheet = el.id === 'story-create-modal' || el.id === 'my-profile-view-modal';
-    const closeMs = isFastIosSheet ? 240 : (isSilkySheet ? 380 : 260);
-    markAppAnimating(closeMs + 30);
+
+    const isVelvetSheet = el.id === 'settings-modal' || el.id === 'tg-attach-sheet';
+    const isMobile = window.innerWidth <= 768;
+    const closeMs = isVelvetSheet ? (isMobile ? 440 : 380) : 360;
+    markAppAnimating(closeMs + 40);
     el.classList.add('is-closing');
-    const timer = setTimeout(() => {
+
+    if (isVelvetSheet && typeof el.animate === 'function') {
+        const box = el.querySelector('.modal-box');
+        const curBg = getComputedStyle(el).backgroundColor || 'rgba(0, 0, 0, 0.58)';
+        const curBoxTransform = box ? getComputedStyle(box).transform : 'none';
+        const startBoxTransform = curBoxTransform && curBoxTransform !== 'none' ? curBoxTransform : 'translate3d(0, 0, 0)';
+        cancelVelvetModalAnims(el);
+
+        // محو شدن پس‌زمینه بدون کم‌رنگ کردن خود شیت (رفع کامل غیب شدن ناگهانی)
+        const easeOut = 'cubic-bezier(0.32, 0.08, 0.24, 1)';
+        el._velvetOvAnim = el.animate(
+            [{ backgroundColor: curBg }, { backgroundColor: 'rgba(0, 0, 0, 0)' }],
+            { duration: Math.max(180, closeMs - 50), easing: 'ease-out', fill: 'forwards' }
+        );
+        if (box && typeof box.animate === 'function') {
+            const boxFrames = isMobile
+                ? [
+                    { transform: startBoxTransform, opacity: 1 },
+                    { transform: 'translate3d(0, 100%, 0)', opacity: 1 }
+                ]
+                : [
+                    { transform: startBoxTransform, opacity: 1 },
+                    { transform: 'translate3d(0, 16px, 0) scale(0.97)', opacity: 0.72, offset: 0.45 },
+                    { transform: 'translate3d(0, 32px, 0) scale(0.94)', opacity: 0 }
+                ];
+            box._velvetBoxAnim = box.animate(boxFrames, {
+                duration: closeMs,
+                easing: easeOut,
+                fill: 'forwards'
+            });
+        }
+    }
+
+    let closeDone = false;
+    const finalizeClose = () => {
+        if (closeDone) return;
+        closeDone = true;
+        const tId = modalCloseTimers.get(el);
+        if (tId) {
+            clearTimeout(tId);
+            modalCloseTimers.delete(el);
+        }
+        cancelVelvetModalAnims(el);
+        el.style.backgroundColor = '';
+        el.style.opacity = '';
         el.classList.add('hidden');
         el.classList.remove('is-closing');
-        modalCloseTimers.delete(el);
         syncSheetOpenBodyClass();
         if (onDone) onDone();
-    }, closeMs);
+    };
+
+    if (isVelvetSheet && el.querySelector('.modal-box')?._velvetBoxAnim) {
+        el.querySelector('.modal-box')._velvetBoxAnim.onfinish = finalizeClose;
+    }
+
+    const timer = setTimeout(finalizeClose, closeMs + 20);
     modalCloseTimers.set(el, timer);
 }
 
@@ -4223,14 +4333,14 @@ window.openEditGroupModal = function () {
 
     const wasHidden = editGroupModalEl.classList.contains('hidden');
     updateEditGroupPreviewUI();
-    editGroupModalEl.classList.remove('hidden');
+    openAnimatedModal(editGroupModalEl);
     if (wasHidden) pushOverlayHistory('edit-group');
 };
 
 window.closeEditGroupModal = function (instant = false) {
     if (!editGroupModalEl) return;
-    const wasOpen = !editGroupModalEl.classList.contains('hidden');
-    editGroupModalEl.classList.add('hidden');
+    const wasOpen = !editGroupModalEl.classList.contains('hidden') && !editGroupModalEl.classList.contains('is-closing');
+    closeAnimatedModal(editGroupModalEl, instant);
     if (wasOpen) popOverlayHistoryIfManual(instant);
 };
 
@@ -4419,14 +4529,14 @@ window.openGroupInfoModal = function () {
 
     renderSharedMedia('group', 'photos');
     const wasHidden = groupInfoModalEl.classList.contains('hidden');
-    groupInfoModalEl.classList.remove('hidden');
+    openAnimatedModal(groupInfoModalEl);
     if (wasHidden) pushOverlayHistory('group-info');
 };
 
 window.closeGroupInfoModal = function (instant = false) {
     if (!groupInfoModalEl) return;
-    const wasOpen = !groupInfoModalEl.classList.contains('hidden');
-    groupInfoModalEl.classList.add('hidden');
+    const wasOpen = !groupInfoModalEl.classList.contains('hidden') && !groupInfoModalEl.classList.contains('is-closing');
+    closeAnimatedModal(groupInfoModalEl, instant);
     if (wasOpen) popOverlayHistoryIfManual(instant);
 };
 
@@ -4608,14 +4718,14 @@ window.openTargetProfileModal = function () {
     renderSharedMedia('contact', 'photos');
     const wasHidden = viewProfileModalEl.classList.contains('hidden');
     updateBlockUI();
-    viewProfileModalEl.classList.remove('hidden');
+    openAnimatedModal(viewProfileModalEl);
     if (wasHidden) pushOverlayHistory('view-profile');
 };
 
 window.closeViewProfileModal = function (instant = false) {
     if (!viewProfileModalEl) return;
-    const wasOpen = !viewProfileModalEl.classList.contains('hidden');
-    viewProfileModalEl.classList.add('hidden');
+    const wasOpen = !viewProfileModalEl.classList.contains('hidden') && !viewProfileModalEl.classList.contains('is-closing');
+    closeAnimatedModal(viewProfileModalEl, instant);
     if (wasOpen) popOverlayHistoryIfManual(instant);
 };
 
@@ -4806,22 +4916,47 @@ function isValidGifUrl(value) {
     return typeof value === 'string' && /^https:\/\/[^\s<>\]"']+$/i.test(value.trim());
 }
 
+let lightboxCloseTimer = null;
+
 function openImageLightbox(src) {
     if (!lightboxEl || !lightboxImgEl || (!isValidImageDataUrl(src) && !isValidGifUrl(src))) return;
+    if (lightboxCloseTimer) {
+        clearTimeout(lightboxCloseTimer);
+        lightboxCloseTimer = null;
+    }
     const wasHidden = lightboxEl.classList.contains('hidden');
+    lightboxEl.classList.remove('is-closing');
     resetLightboxZoom();
     ensureLightboxDownloadButton();
     lightboxImgEl.src = src;
+    markAppAnimating(380);
     lightboxEl.classList.remove('hidden');
     if (wasHidden) pushOverlayHistory('lightbox');
 }
 
 window.closeImageLightbox = function (instant = false) {
     if (!lightboxEl || !lightboxImgEl) return;
-    const wasOpen = !lightboxEl.classList.contains('hidden');
-    lightboxEl.classList.add('hidden');
-    lightboxImgEl.src = '';
-    resetLightboxZoom();
+    const wasOpen = !lightboxEl.classList.contains('hidden') && !lightboxEl.classList.contains('is-closing');
+    if (lightboxCloseTimer) {
+        clearTimeout(lightboxCloseTimer);
+        lightboxCloseTimer = null;
+    }
+    if (instant || !wasOpen) {
+        lightboxEl.classList.remove('is-closing');
+        lightboxEl.classList.add('hidden');
+        lightboxImgEl.src = '';
+        resetLightboxZoom();
+    } else {
+        markAppAnimating(360);
+        lightboxEl.classList.add('is-closing');
+        lightboxCloseTimer = setTimeout(() => {
+            lightboxCloseTimer = null;
+            lightboxEl.classList.add('hidden');
+            lightboxEl.classList.remove('is-closing');
+            lightboxImgEl.src = '';
+            resetLightboxZoom();
+        }, 320);
+    }
     if (wasOpen) popOverlayHistoryIfManual(instant);
 };
 
@@ -5442,7 +5577,7 @@ function openDeleteModal(msgId) {
     pendingDeleteMsgId = msgId;
     if (deleteModalEl) {
         const wasHidden = deleteModalEl.classList.contains('hidden');
-        deleteModalEl.classList.remove('hidden');
+        openAnimatedModal(deleteModalEl);
         if (wasHidden) pushOverlayHistory('delete');
     }
 }
@@ -5450,8 +5585,8 @@ function openDeleteModal(msgId) {
 window.closeDeleteModal = function (instant = false) {
     pendingDeleteMsgId = null;
     if (!deleteModalEl) return;
-    const wasOpen = !deleteModalEl.classList.contains('hidden');
-    deleteModalEl.classList.add('hidden');
+    const wasOpen = !deleteModalEl.classList.contains('hidden') && !deleteModalEl.classList.contains('is-closing');
+    closeAnimatedModal(deleteModalEl, instant);
     if (wasOpen) popOverlayHistoryIfManual(instant);
 };
 
@@ -6709,7 +6844,7 @@ window.logout = async function () {
     }
 };
 
-const MOBILE_SLIDE_MS = 320;
+const MOBILE_SLIDE_MS = 570;
 let mobileTransitionUntil = 0;
 let animatingBodyTimer = null;
 
@@ -8238,7 +8373,7 @@ async function selectRoom(roomId, targetUser, openMobileView = true) {
         chatMain.classList.remove('room-entering');
         void chatMain.offsetWidth;
         chatMain.classList.add('room-entering');
-        setTimeout(() => chatMain.classList.remove('room-entering'), 280);
+        setTimeout(() => chatMain.classList.remove('room-entering'), 500);
     }
 
     const requestToken = ++activeRoomToken;
@@ -8985,13 +9120,13 @@ window.closeSendOptionsMenu = function (instant = false) {
         sendOptionsOverlayEl.classList.remove('is-closing');
         sendOptionsOverlayEl.classList.add('hidden');
     } else {
-        markAppAnimating(280);
+        markAppAnimating(340);
         sendOptionsOverlayEl.classList.add('is-closing');
         sendOptionsCloseTimer = setTimeout(() => {
             sendOptionsCloseTimer = null;
             sendOptionsOverlayEl.classList.add('hidden');
             sendOptionsOverlayEl.classList.remove('is-closing');
-        }, 220);
+        }, 300);
     }
 
     if (wasOpen) popOverlayHistoryIfManual(instant);
@@ -9393,18 +9528,19 @@ function openImagePreviewModal(dataUrl) {
     setImagePreviewSpoiler(false);
     setImagePreviewTtl(0);
     const wasHidden = imagePreviewModalEl.classList.contains('hidden');
-    imagePreviewModalEl.classList.remove('hidden');
+    openAnimatedModal(imagePreviewModalEl);
     if (wasHidden) pushOverlayHistory('image-preview');
-    setTimeout(() => imageCaptionInputEl?.focus(), 60);
+    if (window.innerWidth > 768) setTimeout(() => imageCaptionInputEl?.focus(), 80);
 }
 
 window.closeImagePreviewModal = function (instant = false) {
     pendingPreviewImageDataUrl = null;
     if (!imagePreviewModalEl) return;
-    const wasOpen = !imagePreviewModalEl.classList.contains('hidden');
-    imagePreviewModalEl.classList.add('hidden');
-    if (imagePreviewImgEl) imagePreviewImgEl.src = '';
-    if (imageCaptionInputEl) imageCaptionInputEl.value = '';
+    const wasOpen = !imagePreviewModalEl.classList.contains('hidden') && !imagePreviewModalEl.classList.contains('is-closing');
+    closeAnimatedModal(imagePreviewModalEl, instant, () => {
+        if (imagePreviewImgEl) imagePreviewImgEl.src = '';
+        if (imageCaptionInputEl) imageCaptionInputEl.value = '';
+    });
     if (wasOpen) popOverlayHistoryIfManual(instant);
 };
 
@@ -10389,21 +10525,46 @@ function initMobileSheetDragToDismiss() {
         let velocityY = 0;
         let settleTimer = null;
 
+        let settleOvAnim = null;
+        let settleBoxAnim = null;
+
+        function cancelSettleAnims() {
+            if (settleOvAnim) {
+                try { settleOvAnim.cancel(); } catch (_) {}
+                settleOvAnim = null;
+            }
+            if (settleBoxAnim) {
+                try { settleBoxAnim.cancel(); } catch (_) {}
+                settleBoxAnim = null;
+            }
+        }
+
         function clearSheetDragStyles() {
             if (settleTimer) {
                 clearTimeout(settleTimer);
                 settleTimer = null;
             }
+            cancelSettleAnims();
             box.classList.remove('sheet-dragging', 'sheet-settling');
             overlay.classList.remove('sheet-overlay-dragging', 'sheet-overlay-settling');
             box.style.transform = '';
             overlay.style.opacity = '';
+            overlay.style.backgroundColor = '';
         }
 
         function finishInstantClose() {
             const hadHistory = !isHandlingPopstate && overlayHistoryDepth > 0;
-            clearSheetDragStyles();
+            overlay.style.setProperty('display', 'none', 'important');
+            overlay.style.setProperty('opacity', '0', 'important');
+            overlay.style.setProperty('pointer-events', 'none', 'important');
+            overlay.classList.add('hidden');
             close(true);
+            clearSheetDragStyles();
+            requestAnimationFrame(() => {
+                overlay.style.removeProperty('display');
+                overlay.style.removeProperty('opacity');
+                overlay.style.removeProperty('pointer-events');
+            });
             if (hadHistory) {
                 ignoreNextPopstateCount += 1;
                 try {
@@ -10419,8 +10580,13 @@ function initMobileSheetDragToDismiss() {
             if (overlay.classList.contains('hidden') || overlay.classList.contains('is-closing')) return;
             if (e.target.closest('input, textarea, select, button.tg-switch, .location-map-stage, #location-hd-map')) return;
 
-            const scrollable = e.target.closest('.tg-settings-scroll, .forward-list, .group-members-list, .shared-media-body, .tg-attach-sheet-body');
-            if (scrollable && scrollable.scrollTop > 2) return;
+            const isHeaderGrab = Boolean(e.target.closest('.tg-attach-sheet-header, .tg-settings-topbar'));
+            if (!isHeaderGrab) {
+                const scrollable = e.target.closest('.tg-settings-scroll, .forward-list, .group-members-list, .shared-media-body, .tg-attach-list, .tg-gallery-grid, .tg-attach-sheet-body');
+                if (scrollable && scrollable.scrollTop > 2) return;
+                const attachBody = e.target.closest('.tg-attach-sheet-body');
+                if (attachBody && attachBody.scrollTop > 2) return;
+            }
             if (box.scrollTop > 2) return;
 
             if (settleTimer) {
@@ -10473,10 +10639,15 @@ function initMobileSheetDragToDismiss() {
 
             currentDy = Math.max(0, dy);
             const sheetH = Math.max(240, box.offsetHeight || window.innerHeight * 0.7);
-            const fade = Math.max(0.12, 1 - (currentDy / sheetH) * 0.85);
+            const progress = Math.min(1, currentDy / sheetH);
+            const isDay = document.body.classList.contains('app-theme-tg-day');
+            const baseAlpha = isDay ? 0.34 : 0.58;
+            const curAlpha = Math.max(0, baseAlpha * (1 - progress * 0.92));
 
             box.style.transform = `translate3d(0, ${currentDy}px, 0)`;
-            overlay.style.opacity = fade.toFixed(3);
+            overlay.style.backgroundColor = isDay
+                ? `rgba(15, 23, 42, ${curAlpha.toFixed(3)})`
+                : `rgba(0, 0, 0, ${curAlpha.toFixed(3)})`;
         }, { passive: false });
 
         function endSheetDrag() {
@@ -10489,42 +10660,90 @@ function initMobileSheetDragToDismiss() {
             dragging = false;
 
             const sheetH = Math.max(240, box.offsetHeight || window.innerHeight * 0.7);
-            const shouldClose = currentDy > Math.min(90, sheetH * 0.2) || (velocityY > 0.32 && currentDy > 22);
+            // با یک کشش کوتاه و ملایم هم خودش نرم بسته شود
+            const shouldClose = currentDy > Math.min(46, sheetH * 0.11) || (velocityY > 0.18 && currentDy > 14);
+            const isDay = document.body.classList.contains('app-theme-tg-day');
+            const fullBg = isDay ? 'rgba(15, 23, 42, 0.34)' : 'rgba(0, 0, 0, 0.58)';
+            const startBg = overlay.style.backgroundColor || fullBg;
+
+            cancelSettleAnims();
+            overlay.classList.remove('sheet-overlay-dragging', 'sheet-overlay-settling');
+            box.classList.remove('sheet-dragging', 'sheet-settling');
 
             if (shouldClose) {
-                if (currentDy >= sheetH * 0.8) {
+                const remainRatio = Math.max(0.15, Math.min(1, 1 - (currentDy / sheetH)));
+                if (currentDy >= sheetH * 0.88) {
                     finishInstantClose();
                     document.body.classList.remove('nova-animating');
                     return;
                 }
-                overlay.classList.remove('sheet-overlay-dragging');
-                overlay.classList.add('sheet-overlay-settling');
-                box.classList.remove('sheet-dragging');
-                box.classList.add('sheet-settling');
-                box.style.transform = `translate3d(0, ${Math.ceil(sheetH + 24)}px, 0)`;
-                overlay.style.opacity = '0';
-
-                const isFastIosSheet = overlay === settingsModalEl || overlay.id === 'tg-attach-sheet';
-                const isSilkySheet = overlay.id === 'story-create-modal' || overlay.id === 'my-profile-view-modal';
-                const settleMs = isFastIosSheet ? 240 : (isSilkySheet ? 420 : 280);
-                settleTimer = setTimeout(() => {
+                const settleMs = Math.round(240 + remainRatio * 140);
+                const targetY = Math.ceil(sheetH + 24);
+                let finished = false;
+                const done = () => {
+                    if (finished) return;
+                    finished = true;
                     finishInstantClose();
                     document.body.classList.remove('nova-animating');
-                }, settleMs);
-            } else {
-                overlay.classList.remove('sheet-overlay-dragging');
-                overlay.classList.add('sheet-overlay-settling');
-                box.classList.remove('sheet-dragging');
-                box.classList.add('sheet-settling');
-                box.style.transform = 'translate3d(0, 0, 0)';
-                overlay.style.opacity = '1';
+                };
 
-                settleTimer = setTimeout(() => {
+                if (typeof box.animate === 'function') {
+                    const easeOut = 'cubic-bezier(0.25, 0.85, 0.32, 1)';
+                    settleOvAnim = overlay.animate(
+                        [{ backgroundColor: startBg }, { backgroundColor: 'rgba(0, 0, 0, 0)' }],
+                        { duration: Math.max(160, settleMs - 40), easing: 'ease-out', fill: 'forwards' }
+                    );
+                    settleBoxAnim = box.animate(
+                        [
+                            { transform: `translate3d(0, ${currentDy}px, 0)` },
+                            { transform: `translate3d(0, ${targetY}px, 0)` }
+                        ],
+                        { duration: settleMs, easing: easeOut, fill: 'forwards' }
+                    );
+                    settleOvAnim.onfinish = () => {
+                        overlay.style.backgroundColor = 'transparent';
+                    };
+                    settleBoxAnim.onfinish = done;
+                    settleTimer = setTimeout(done, settleMs + 20);
+                } else {
+                    overlay.classList.add('sheet-overlay-settling');
+                    box.classList.add('sheet-settling');
+                    box.style.transform = `translate3d(0, ${targetY}px, 0)`;
+                    overlay.style.backgroundColor = 'rgba(0, 0, 0, 0)';
+                    settleTimer = setTimeout(done, settleMs);
+                }
+            } else {
+                const snapMs = 280;
+                let finished = false;
+                const done = () => {
+                    if (finished) return;
+                    finished = true;
                     clearSheetDragStyles();
                     document.body.classList.remove('nova-animating');
-                }, 325);
+                };
+
+                if (typeof box.animate === 'function') {
+                    settleOvAnim = overlay.animate(
+                        [{ backgroundColor: startBg }, { backgroundColor: fullBg }],
+                        { duration: snapMs, easing: 'ease-out', fill: 'none' }
+                    );
+                    settleBoxAnim = box.animate(
+                        [
+                            { transform: `translate3d(0, ${currentDy}px, 0)` },
+                            { transform: 'translate3d(0, 0, 0)' }
+                        ],
+                        { duration: snapMs, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'none' }
+                    );
+                    settleBoxAnim.onfinish = done;
+                    settleTimer = setTimeout(done, snapMs + 30);
+                } else {
+                    overlay.classList.add('sheet-overlay-settling');
+                    box.classList.add('sheet-settling');
+                    box.style.transform = 'translate3d(0, 0, 0)';
+                    overlay.style.backgroundColor = fullBg;
+                    settleTimer = setTimeout(done, snapMs);
+                }
             }
-            currentDy = 0;
         }
 
         box.addEventListener('touchend', endSheetDrag, { passive: true });
@@ -10886,6 +11105,7 @@ function renderSettingsModalData(lightMode = false) {
     updateSettingsPasscodeStatus();
     updateSoundHapticSwitchesUI();
     if (typeof updateSettingsFoldersSummary === 'function') updateSettingsFoldersSummary();
+    if (typeof syncChatSwipeSettingsUI === 'function') syncChatSwipeSettingsUI();
 
     if (!lightMode) {
         applySavedAppearanceSettings();
@@ -10972,6 +11192,7 @@ function applyLanguage(lang) {
         sectionLabelEl.textContent = t('chatsSection');
     }
 
+    if (typeof syncChatSwipeSettingsUI === 'function') syncChatSwipeSettingsUI();
     if (currentUser) {
         setMyConnectionIndicator(lastConnectionOnline);
         if (typeof renderStoriesStrip === 'function') renderStoriesStrip();
@@ -15016,13 +15237,27 @@ window.openStoryViewersSheet = function () {
     if (wasHidden) pushOverlayHistory('story-viewers');
 };
 
+let storyViewersCloseTimer = null;
+
 window.closeStoryViewersSheet = function (instant = false) {
     if (!storyViewersSheetEl || storyViewersSheetEl.classList.contains('hidden')) return;
-    storyViewersSheetEl.classList.add('hidden');
-    if (!instant) {
-        popOverlayHistoryIfManual(false);
-        resumeStoryPlayback();
+    if (storyViewersCloseTimer) {
+        clearTimeout(storyViewersCloseTimer);
+        storyViewersCloseTimer = null;
     }
+    if (instant) {
+        storyViewersSheetEl.classList.remove('is-closing');
+        storyViewersSheetEl.classList.add('hidden');
+        return;
+    }
+    storyViewersSheetEl.classList.add('is-closing');
+    storyViewersCloseTimer = setTimeout(() => {
+        storyViewersCloseTimer = null;
+        storyViewersSheetEl.classList.add('hidden');
+        storyViewersSheetEl.classList.remove('is-closing');
+        resumeStoryPlayback();
+    }, 320);
+    popOverlayHistoryIfManual(false);
 };
 
 function initStoryHoldToPause() {
@@ -16336,12 +16571,12 @@ window.closeChatPeek = function (instant = false) {
         chatPeekOverlayEl.classList.remove('no-transition');
         cleanupPeekDom();
     } else {
-        markAppAnimating(240);
+        markAppAnimating(380);
         chatPeekOverlayEl.classList.remove('is-open');
         chatPeekCloseTimer = setTimeout(() => {
             chatPeekCloseTimer = null;
             cleanupPeekDom();
-        }, 230);
+        }, 340);
     }
 
     if (wasOpen) popOverlayHistoryIfManual(instant);
@@ -19052,12 +19287,12 @@ window.closeFullscreenAttachCamera = function (instant = false, keepStreamForShe
     if (instant || !wasOpen) {
         finalizeClose();
     } else {
-        markAppAnimating(240);
+        markAppAnimating(360);
         fs.classList.add('is-closing');
         fsCamCloseTimer = setTimeout(() => {
             fsCamCloseTimer = null;
             finalizeClose();
-        }, 220);
+        }, 320);
     }
     if (wasOpen) popOverlayHistoryIfManual(instant);
 };
@@ -19656,6 +19891,24 @@ window.switchAttachTab = function (tab, deferHeavy = false) {
         updateLiquidGlassLensForGroup(tabsBarEl, !deferHeavy);
     }
 
+    if (nextTab === 'location') {
+        const locPanel = document.getElementById('attach-panel-location');
+        if (!pendingGpsCoords) {
+            try {
+                const cached = JSON.parse(sessionStorage.getItem('miroriLastGpsCoords') || 'null');
+                if (cached && typeof cached.lat === 'number' && typeof cached.lng === 'number') {
+                    pendingGpsCoords = cached;
+                }
+            } catch (_) {}
+        }
+        if (pendingGpsCoords) {
+            renderPickerHdMap();
+        }
+        if (locPanel && typeof syncLiquidGlassGroupsIn === 'function') {
+            syncLiquidGlassGroupsIn(locPanel, false);
+        }
+    }
+
     if (tabChanged) {
         const activePanel = document.getElementById(`attach-panel-${nextTab}`);
         if (activePanel && typeof animateDirectionalPanelSwitch === 'function') {
@@ -19699,8 +19952,6 @@ window.switchAttachTab = function (tab, deferHeavy = false) {
     } else if (nextTab === 'location') {
         if (!pendingGpsCoords) {
             runDeferred(() => requestCurrentGpsLocation());
-        } else {
-            runDeferred(() => renderPickerHdMap());
         }
     } else if (nextTab === 'music') {
         if (hasNative) {
@@ -21223,7 +21474,12 @@ function renderPickerHdMap() {
         mapEl.classList.remove('hidden');
     }
     if (pinEl) pinEl.classList.remove('hidden');
-    if (ctrlsEl) ctrlsEl.classList.remove('hidden');
+    if (ctrlsEl) {
+        ctrlsEl.classList.remove('hidden');
+        if (typeof updateLiquidGlassLensForGroup === 'function' && ctrlsEl.offsetParent) {
+            updateLiquidGlassLensForGroup(ctrlsEl, false);
+        }
+    }
     if (zoomEl) zoomEl.classList.remove('hidden');
     if (hintEl) hintEl.classList.remove('hidden');
     if (placeholderEl) placeholderEl.classList.add('hidden');
@@ -21301,6 +21557,9 @@ window.requestCurrentGpsLocation = function () {
             pendingGpsCoords = { lat, lng, acc, manual: false };
 
             updateLocationCoordsBadge(lat, lng, acc, false);
+            try {
+                if (pendingGpsCoords) sessionStorage.setItem('miroriLastGpsCoords', JSON.stringify(pendingGpsCoords));
+            } catch (_) {}
             if (statusEl) statusEl.textContent = t('locationReady');
             renderPickerHdMap();
             if (sendBtn) sendBtn.disabled = false;
@@ -21509,22 +21768,27 @@ function positionFolderGlassPill(bar, targetTab, animate = true) {
 function animateChatListFolderSwitch(direction) {
     if (!chatListEl || typeof chatListEl.animate !== 'function') return;
     // در فارسی (RTL) پوشه بعدی سمت چپ است، در انگلیسی (LTR) سمت راست
-    const shiftX = (isEnglish() ? 1 : -1) * direction * 26;
+    const shiftX = (isEnglish() ? 1 : -1) * direction * 30;
     if (chatListEl._folderAnim) {
         try { chatListEl._folderAnim.cancel(); } catch (_) {}
     }
+    chatListEl.style.willChange = 'transform, opacity';
     chatListEl._folderAnim = chatListEl.animate(
         [
-            { opacity: 0.28, transform: `translate3d(${shiftX}px, 0, 0)` },
+            { opacity: 0.65, transform: `translate3d(${shiftX}px, 0, 0)` },
             { opacity: 1, transform: 'translate3d(0, 0, 0)' }
         ],
         {
-            duration: 280,
+            duration: 360,
             easing: 'cubic-bezier(0.22, 1, 0.36, 1)'
         }
     );
-    chatListEl._folderAnim.onfinish = () => { chatListEl._folderAnim = null; };
-    chatListEl._folderAnim.oncancel = () => { chatListEl._folderAnim = null; };
+    const done = () => {
+        chatListEl._folderAnim = null;
+        chatListEl.style.willChange = '';
+    };
+    chatListEl._folderAnim.onfinish = done;
+    chatListEl._folderAnim.oncancel = done;
 }
 
 function selectChatFolderWithAnimation(newFolderId) {
@@ -21988,22 +22252,27 @@ function deleteChatFolder(folderId) {
 // ==================== موتور عمومی لنز شیشه مایع iOS 26 (سنجاقک، تنظیمات و کل برنامه) ====================
 function animateDirectionalPanelSwitch(panelEl, direction = 1) {
     if (!panelEl || typeof panelEl.animate !== 'function') return;
-    const shiftX = (isEnglish() ? 1 : -1) * direction * 24;
+    const shiftX = (isEnglish() ? 1 : -1) * direction * 28;
     if (panelEl._iosPanelAnim) {
         try { panelEl._iosPanelAnim.cancel(); } catch (_) {}
     }
+    panelEl.style.willChange = 'transform, opacity';
     panelEl._iosPanelAnim = panelEl.animate(
         [
-            { opacity: 0.28, transform: `translate3d(${shiftX}px, 0, 0)` },
+            { opacity: 0.68, transform: `translate3d(${shiftX}px, 0, 0)` },
             { opacity: 1, transform: 'translate3d(0, 0, 0)' }
         ],
         {
-            duration: 270,
+            duration: 360,
             easing: 'cubic-bezier(0.22, 1, 0.36, 1)'
         }
     );
-    panelEl._iosPanelAnim.onfinish = () => { panelEl._iosPanelAnim = null; };
-    panelEl._iosPanelAnim.oncancel = () => { panelEl._iosPanelAnim = null; };
+    const done = () => {
+        panelEl._iosPanelAnim = null;
+        panelEl.style.willChange = '';
+    };
+    panelEl._iosPanelAnim.onfinish = done;
+    panelEl._iosPanelAnim.oncancel = done;
 }
 
 function getLiquidGroupItems(groupEl) {
@@ -22014,7 +22283,16 @@ function getLiquidGroupItems(groupEl) {
 }
 
 function updateLiquidGlassLensForGroup(groupEl, animate = true) {
-    if (!groupEl) return;
+    if (!groupEl || groupEl._updatingLens) return;
+    groupEl._updatingLens = true;
+    try {
+        _updateLiquidGlassLensInner(groupEl, animate);
+    } finally {
+        groupEl._updatingLens = false;
+    }
+}
+
+function _updateLiquidGlassLensInner(groupEl, animate = true) {
     const items = getLiquidGroupItems(groupEl);
     if (items.length === 0) return;
 
@@ -22076,9 +22354,15 @@ function wireLiquidGlassGroup(groupEl) {
 
     const isWrapped = groupEl.classList.contains('tg-wallpaper-pills');
 
-    // همگام‌سازی خودکار لنز هنگام تغییر کلاس active روی هر دکمه (تنظیمات، سنجاقک، نقشه و...)
-    const observer = new MutationObserver(() => {
+    // همگام‌سازی خودکار لنز فقط هنگام تغییر کلاس دکمه‌ها (بدون حلقه بی‌نهایت روی خود لنز)
+    const observer = new MutationObserver((mutations) => {
+        if (groupEl._updatingLens) return;
+        const hasRealButtonChange = mutations.some(
+            (m) => m.target && m.target.tagName === 'BUTTON' && !m.target.classList.contains('tg-liquid-lens')
+        );
+        if (!hasRealButtonChange) return;
         if (!groupEl.offsetParent) return;
+        if (window.getComputedStyle(groupEl).visibility === 'hidden') return;
         updateLiquidGlassLensForGroup(groupEl, true);
     });
     observer.observe(groupEl, { attributes: true, subtree: true, attributeFilter: ['class'] });
@@ -22162,6 +22446,7 @@ const UNIVERSAL_LIQUID_SELECTORS = [
     '.tg-attach-tabs-bar',
     '#settings-font-sizes',
     '#settings-languages',
+    '#settings-chat-swipe-pills',
     '#settings-wallpapers',
     '#tg-live-loc-bar',
     '#location-map-controls',
@@ -22175,7 +22460,7 @@ function syncLiquidGlassGroupsIn(root = document, animate = false) {
     if (!root || !root.querySelectorAll) return;
     root.querySelectorAll(UNIVERSAL_LIQUID_SELECTORS).forEach((el) => {
         wireLiquidGlassGroup(el);
-        if (el.offsetParent) {
+        if (el.offsetParent && window.getComputedStyle(el).visibility !== 'hidden') {
             updateLiquidGlassLensForGroup(el, animate);
         }
     });
@@ -22217,8 +22502,344 @@ function initUniversalLiquidGlassUI() {
     });
 }
 
+const safeInitUniversalLiquidGlassUI = () => {
+    try {
+        initUniversalLiquidGlassUI();
+    } catch (err) {
+        console.error('LiquidGlass UI init error:', err);
+    }
+};
+
 if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initUniversalLiquidGlassUI);
+    document.addEventListener('DOMContentLoaded', safeInitUniversalLiquidGlassUI);
 } else {
-    initUniversalLiquidGlassUI();
+    safeInitUniversalLiquidGlassUI();
 }
+
+
+// ==================== تنظیمات و موتور سوایپ روی گفتگوها و جابه‌جایی بین پوشه‌ها ====================
+var CHAT_SWIPE_STORAGE_KEY = 'novaChatSwipeAction';
+var VALID_CHAT_SWIPE_ACTIONS = ['archive', 'mute', 'off'];
+var chatSwipeAction = 'archive';
+
+try {
+    const savedSwipe = localStorage.getItem(CHAT_SWIPE_STORAGE_KEY);
+    if (VALID_CHAT_SWIPE_ACTIONS.includes(savedSwipe)) {
+        chatSwipeAction = savedSwipe;
+    }
+} catch (_) {}
+
+function getChatSwipeAction() {
+    const valid = Array.isArray(VALID_CHAT_SWIPE_ACTIONS) ? VALID_CHAT_SWIPE_ACTIONS : ['archive', 'mute', 'off'];
+    if (typeof chatSwipeAction !== 'string' || !valid.includes(chatSwipeAction)) {
+        try {
+            const saved = localStorage.getItem('novaChatSwipeAction');
+            if (valid.includes(saved)) chatSwipeAction = saved;
+        } catch (_) {}
+    }
+    return valid.includes(chatSwipeAction) ? chatSwipeAction : 'archive';
+}
+
+function syncChatSwipeSettingsUI() {
+    const action = getChatSwipeAction();
+    const pillsWrap = document.getElementById('settings-chat-swipe-pills');
+    if (pillsWrap) {
+        pillsWrap.querySelectorAll('[data-swipe]').forEach((btn) => {
+            btn.classList.toggle('active', btn.dataset.swipe === action);
+        });
+        if (typeof updateLiquidGlassLensForGroup === 'function' && pillsWrap.offsetParent) {
+            updateLiquidGlassLensForGroup(pillsWrap, true);
+        }
+    }
+    const subEl = document.getElementById('settings-chat-swipe-sub');
+    if (subEl) {
+        const subKey = action === 'mute' ? 'swipeSubMute' : (action === 'off' ? 'swipeSubOff' : 'swipeSubArchive');
+        subEl.textContent = t(subKey);
+    }
+}
+
+window.setChatSwipeAction = function (action) {
+    if (!VALID_CHAT_SWIPE_ACTIONS.includes(action)) return;
+    chatSwipeAction = action;
+    try {
+        localStorage.setItem(CHAT_SWIPE_STORAGE_KEY, action);
+    } catch (_) {}
+    if (typeof triggerHaptic === 'function') triggerHaptic(10);
+    syncChatSwipeSettingsUI();
+};
+
+function createChatSwipeActionIconSvg(type) {
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(svgNS, 'svg');
+    svg.setAttribute('width', '20');
+    svg.setAttribute('height', '20');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '2.1');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    svg.setAttribute('aria-hidden', 'true');
+
+    if (type === 'archive' || type === 'unarchive') {
+        svg.innerHTML = '<polyline points="21 8 21 21 3 21 3 8"></polyline><rect x="1" y="3" width="22" height="5" rx="1"></rect><line x1="10" y1="12" x2="14" y2="12"></line>';
+    } else if (type === 'mute') {
+        svg.innerHTML = '<path d="M13.73 21a2 2 0 0 1-3.46 0"></path><path d="M18.63 13A17.89 17.89 0 0 1 18 8"></path><path d="M6.26 6.26A5.86 5.86 0 0 0 6 8c0 7-3 9-3 9h14"></path><path d="M18 8a6 6 0 0 0-9.33-5"></path><line x1="1" y1="1" x2="23" y2="23"></line>';
+    } else {
+        svg.innerHTML = '<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path>';
+    }
+    return svg;
+}
+
+function attachChatListSwipeGestures(listEl, isArchivedList = false) {
+    if (!listEl || listEl.dataset.chatSwipeWired === '1') return;
+    listEl.dataset.chatSwipeWired = '1';
+
+    let mode = 'idle'; // 'idle' | 'item' | 'folder'
+    let startX = 0;
+    let startY = 0;
+    let startTime = 0;
+    let activeItem = null;
+    let activeRoomId = '';
+    let activeAction = '';
+    let revealEl = null;
+    let fgEls = [];
+    let currentDx = 0;
+    let thresholdCrossed = false;
+    let pointerId = null;
+
+    const ITEM_THRESHOLD = 74;
+    const ITEM_MAX_DRAG = 112;
+
+    const cleanupItemSwipe = (animateBack = true) => {
+        if (!activeItem) return;
+        const item = activeItem;
+        const els = fgEls;
+        const rev = revealEl;
+
+        item.classList.remove('is-swipe-dragging');
+        if (animateBack) {
+            item.classList.add('is-swipe-settling');
+            els.forEach((el) => { el.style.transform = 'translate3d(0, 0, 0)'; });
+            if (rev) rev.style.opacity = '0';
+            setTimeout(() => {
+                item.classList.remove('is-swipe-settling');
+                els.forEach((el) => { el.style.transform = ''; });
+                if (rev && rev.isConnected) rev.remove();
+            }, 300);
+        } else {
+            els.forEach((el) => { el.style.transform = ''; });
+            if (rev && rev.isConnected) rev.remove();
+        }
+    };
+
+    const cleanupFolderSwipe = (switched = false) => {
+        listEl.classList.remove('is-folder-swiping');
+        if (!switched) {
+            listEl.classList.add('is-folder-settling');
+            listEl.style.transform = 'translate3d(0, 0, 0)';
+            setTimeout(() => {
+                listEl.classList.remove('is-folder-settling');
+                listEl.style.transform = '';
+            }, 300);
+        } else {
+            listEl.style.transform = '';
+        }
+    };
+
+    const resetState = () => {
+        mode = 'idle';
+        activeItem = null;
+        activeRoomId = '';
+        activeAction = '';
+        revealEl = null;
+        fgEls = [];
+        currentDx = 0;
+        thresholdCrossed = false;
+        pointerId = null;
+    };
+
+    listEl.addEventListener('touchstart', (e) => {
+        if (!currentUser || e.touches.length !== 1) return;
+        if (chatScreen && chatScreen.classList.contains('mobile-chat-open')) return;
+        if (chatPeekOverlayEl && chatPeekOverlayEl.classList.contains('is-open')) return;
+
+        const touch = e.touches[0];
+        startX = touch.clientX;
+        startY = touch.clientY;
+        startTime = Date.now();
+        currentDx = 0;
+        thresholdCrossed = false;
+        mode = 'idle';
+        pointerId = touch.identifier;
+
+        const item = e.target.closest('.chat-item[data-room-id]');
+        activeItem = item || null;
+        activeRoomId = item?.dataset?.roomId || '';
+    }, { passive: true });
+
+    listEl.addEventListener('touchmove', (e) => {
+        if (pointerId === null || e.touches.length !== 1) return;
+        const touch = e.touches[0];
+        const dx = touch.clientX - startX;
+        const dy = touch.clientY - startY;
+
+        if (mode === 'idle') {
+            if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+            if (Math.abs(dy) >= Math.abs(dx) * 0.9) {
+                pointerId = null;
+                return;
+            }
+
+            const action = getChatSwipeAction();
+            const ltr = isEnglish();
+            // در فارسی (RTL): کشیدن به راست (dx > 0) اکشن مخاطب را باز می‌کند
+            // در انگلیسی (LTR): کشیدن به چپ (dx < 0) اکشن مخاطب را باز می‌کند
+            const isItemActionDir = ltr ? dx < 0 : dx > 0;
+
+            if (action !== 'off' && activeItem && activeRoomId && isItemActionDir) {
+                if (action === 'archive' && isSavedRoom(activeRoomId)) {
+                    pointerId = null;
+                    return;
+                }
+                mode = 'item';
+                activeAction = action;
+                activeItem.classList.add('is-swipe-dragging');
+                fgEls = Array.from(activeItem.children).filter((c) => !c.classList.contains('chat-swipe-reveal'));
+
+                const isAlready = action === 'archive' ? isChatArchived(activeRoomId) : isChatMuted(activeRoomId);
+                const iconType = action === 'archive'
+                    ? (isAlready ? 'unarchive' : 'archive')
+                    : (isAlready ? 'unmute' : 'mute');
+                const labelText = action === 'archive'
+                    ? (isAlready ? t('unarchiveChat') : t('archiveChat'))
+                    : (isAlready ? t('unmuteChat') : t('muteChat'));
+
+                const rev = document.createElement('div');
+                rev.className = `chat-swipe-reveal is-${iconType} ${ltr ? 'edge-right' : 'edge-left'}`;
+                const inner = document.createElement('div');
+                inner.className = 'chat-swipe-reveal-inner';
+                const txt = document.createElement('span');
+                txt.textContent = labelText;
+                inner.append(createChatSwipeActionIconSvg(iconType), txt);
+                rev.appendChild(inner);
+                activeItem.insertBefore(rev, activeItem.firstChild);
+                revealEl = rev;
+            } else if (action === 'off' && !isArchivedList && !archivedViewOpen && chatFoldersList.length > 0 && !(searchChatInput?.value || '').trim()) {
+                mode = 'folder';
+                listEl.classList.add('is-folder-swiping');
+            } else {
+                pointerId = null;
+                return;
+            }
+        }
+
+        if (mode === 'item') {
+            if (e.cancelable) e.preventDefault();
+            const ltr = isEnglish();
+            const raw = ltr ? Math.min(0, dx) : Math.max(0, dx);
+            const absRaw = Math.abs(raw);
+            const damped = absRaw <= ITEM_THRESHOLD
+                ? absRaw
+                : ITEM_THRESHOLD + (absRaw - ITEM_THRESHOLD) * 0.35;
+            const clamped = Math.min(ITEM_MAX_DRAG, damped);
+            currentDx = ltr ? -clamped : clamped;
+
+            fgEls.forEach((el) => {
+                el.style.transform = `translate3d(${currentDx.toFixed(1)}px, 0, 0)`;
+            });
+
+            if (revealEl) {
+                const progress = Math.min(1, clamped / ITEM_THRESHOLD);
+                revealEl.style.opacity = String(Math.max(0.2, progress));
+                const inner = revealEl.firstElementChild;
+                if (inner) {
+                    const sc = 0.72 + progress * 0.34;
+                    inner.style.transform = `scale(${sc.toFixed(3)})`;
+                }
+                const ready = clamped >= ITEM_THRESHOLD;
+                revealEl.classList.toggle('is-ready', ready);
+                if (ready && !thresholdCrossed) {
+                    thresholdCrossed = true;
+                    if (typeof triggerHaptic === 'function') triggerHaptic(14);
+                } else if (!ready && thresholdCrossed) {
+                    thresholdCrossed = false;
+                }
+            }
+        } else if (mode === 'folder') {
+            if (e.cancelable) e.preventDefault();
+            const ids = getFolderOrderedIds();
+            const curIdx = Math.max(0, ids.indexOf(activeChatFolderId));
+            const ltr = isEnglish();
+            const deltaIdx = (ltr ? (dx < 0 ? 1 : -1) : (dx > 0 ? 1 : -1));
+            const atEdge = (curIdx + deltaIdx < 0) || (curIdx + deltaIdx >= ids.length);
+            const factor = atEdge ? 0.22 : 0.45;
+            currentDx = Math.max(-90, Math.min(90, dx * factor));
+            listEl.style.transform = `translate3d(${currentDx.toFixed(1)}px, 0, 0)`;
+        }
+    }, { passive: false });
+
+    const finishGesture = () => {
+        if (pointerId === null) return;
+        const activeMode = mode;
+        const dxFinal = currentDx;
+        const elapsed = Math.max(1, Date.now() - startTime);
+        const roomId = activeRoomId;
+        const act = activeAction;
+
+        if (activeMode === 'item') {
+            suppressChatItemClickUntil = Date.now() + 360;
+            const triggered = Math.abs(dxFinal) >= ITEM_THRESHOLD;
+            cleanupItemSwipe(true);
+            resetState();
+
+            if (triggered && roomId) {
+                setTimeout(() => {
+                    if (act === 'archive') {
+                        toggleArchiveChat(roomId);
+                    } else if (act === 'mute') {
+                        toggleMuteChat(roomId);
+                    }
+                }, 140);
+            }
+            return;
+        }
+
+        if (activeMode === 'folder') {
+            suppressChatItemClickUntil = Date.now() + 300;
+            const ids = getFolderOrderedIds();
+            const curIdx = Math.max(0, ids.indexOf(activeChatFolderId));
+            const ltr = isEnglish();
+            const velocity = Math.abs(dxFinal) / elapsed;
+            const shouldSwitch = Math.abs(dxFinal) >= 24 || (Math.abs(dxFinal) >= 14 && velocity > 0.25);
+
+            let switched = false;
+            if (shouldSwitch && ids.length > 1) {
+                // در فارسی (RTL): کشیدن به راست => پوشه بعدی (سمت چپ)، کشیدن به چپ => پوشه قبلی (سمت راست)
+                // در انگلیسی (LTR): کشیدن به چپ => پوشه بعدی (سمت راست)، کشیدن به راست => پوشه قبلی (سمت چپ)
+                const step = ltr ? (dxFinal < 0 ? 1 : -1) : (dxFinal > 0 ? 1 : -1);
+                const nextIdx = curIdx + step;
+                if (nextIdx >= 0 && nextIdx < ids.length) {
+                    switched = true;
+                    cleanupFolderSwipe(true);
+                    resetState();
+                    selectChatFolderWithAnimation(ids[nextIdx]);
+                    return;
+                }
+            }
+            cleanupFolderSwipe(switched);
+            resetState();
+            return;
+        }
+
+        resetState();
+    };
+
+    listEl.addEventListener('touchend', finishGesture, { passive: true });
+    listEl.addEventListener('touchcancel', finishGesture, { passive: true });
+}
+
+if (chatListEl) {
+    attachChatListSwipeGestures(chatListEl, false);
+}
+syncChatSwipeSettingsUI();
