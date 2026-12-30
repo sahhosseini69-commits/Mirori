@@ -2477,7 +2477,7 @@ function openAnimatedModal(el) {
         box.classList.remove('sheet-dragging', 'sheet-settling');
         box.style.transform = '';
     }
-    const isSilkySheet = el.id === 'settings-modal' || el.id === 'story-create-modal' || el.id === 'my-profile-view-modal';
+    const isSilkySheet = el.id === 'settings-modal' || el.id === 'story-create-modal' || el.id === 'my-profile-view-modal' || el.id === 'tg-attach-sheet';
     const openMs = isSilkySheet ? 490 : 380;
     markAppAnimating(openMs);
     el.classList.remove('hidden');
@@ -2499,7 +2499,7 @@ function closeAnimatedModal(el, instant = false, onDone = null) {
         if (onDone) onDone();
         return;
     }
-    const isSilkySheet = el.id === 'settings-modal' || el.id === 'story-create-modal' || el.id === 'my-profile-view-modal';
+    const isSilkySheet = el.id === 'settings-modal' || el.id === 'story-create-modal' || el.id === 'my-profile-view-modal' || el.id === 'tg-attach-sheet';
     const closeMs = isSilkySheet ? 580 : 320;
     markAppAnimating(closeMs + 40);
     el.classList.add('is-closing');
@@ -10292,9 +10292,9 @@ function initMobileSheetDragToDismiss() {
         box.addEventListener('touchstart', (e) => {
             if (window.innerWidth > 768 || e.touches.length !== 1) return;
             if (overlay.classList.contains('hidden') || overlay.classList.contains('is-closing')) return;
-            if (e.target.closest('input, textarea, select, button.tg-switch')) return;
+            if (e.target.closest('input, textarea, select, button.tg-switch, .location-map-stage, #location-hd-map')) return;
 
-            const scrollable = e.target.closest('.tg-settings-scroll, .forward-list, .group-members-list, .shared-media-body');
+            const scrollable = e.target.closest('.tg-settings-scroll, .forward-list, .group-members-list, .shared-media-body, .tg-attach-sheet-body');
             if (scrollable && scrollable.scrollTop > 2) return;
             if (box.scrollTop > 2) return;
 
@@ -10379,7 +10379,7 @@ function initMobileSheetDragToDismiss() {
                 box.style.transform = `translate3d(0, ${Math.ceil(sheetH + 24)}px, 0)`;
                 overlay.style.opacity = '0';
 
-                const isSilkySheet = overlay === settingsModalEl || overlay.id === 'story-create-modal' || overlay.id === 'my-profile-view-modal';
+                const isSilkySheet = overlay === settingsModalEl || overlay.id === 'story-create-modal' || overlay.id === 'my-profile-view-modal' || overlay.id === 'tg-attach-sheet';
                 const settleMs = isSilkySheet ? 540 : 315;
                 settleTimer = setTimeout(() => {
                     finishInstantClose();
@@ -20479,24 +20479,179 @@ function createTelegramContactCard(msgId, contact) {
     return card;
 }
 
-// -------------------- تب ۳: GPS و نقشه HD داخل شیت --------------------
+// -------------------- تب ۳: GPS و نقشه HD تعاملی داخل شیت --------------------
+let activeLocationMapZoom = 16;
+let locationMapPanWired = false;
+
+function worldTileToLatLng(x, y, zoom) {
+    const n = Math.pow(2, zoom);
+    const lng = (x / n) * 360 - 180;
+    const latRad = Math.atan(Math.sinh(Math.PI * (1 - (2 * y) / n)));
+    const lat = (latRad * 180) / Math.PI;
+    return {
+        lat: Math.max(-85, Math.min(85, lat)),
+        lng: ((lng + 540) % 360) - 180
+    };
+}
+
+function updateLocationCoordsBadge(lat, lng, acc = 0, isManual = false) {
+    const coordsEl = document.getElementById('location-coords-text');
+    if (!coordsEl) return;
+    if (isManual) {
+        coordsEl.textContent = `${lat.toFixed(5)}, ${lng.toFixed(5)} (${isEnglish() ? 'Pinned' : 'دستی'})`;
+    } else if (acc > 0) {
+        coordsEl.textContent = `${lat.toFixed(5)}, ${lng.toFixed(5)} (±${acc}m)`;
+    } else {
+        coordsEl.textContent = `${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+    }
+}
+
+function ensureLocationMapInteractiveUI() {
+    const stageEl = document.getElementById('location-map-stage');
+    const mapEl = document.getElementById('location-hd-map');
+    if (!stageEl || !mapEl) return;
+
+    let zoomBox = stageEl.querySelector('.tg-map-zoom-controls');
+    if (!zoomBox) {
+        zoomBox = document.createElement('div');
+        zoomBox.className = 'tg-map-zoom-controls hidden';
+        zoomBox.id = 'location-map-zoom-controls';
+
+        const zoomInBtn = document.createElement('button');
+        zoomInBtn.type = 'button';
+        zoomInBtn.className = 'tg-map-zoom-btn';
+        zoomInBtn.textContent = '+';
+        zoomInBtn.setAttribute('aria-label', isEnglish() ? 'Zoom in' : 'بزرگ‌نمایی');
+        zoomInBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (!pendingGpsCoords) return;
+            activeLocationMapZoom = Math.min(18, activeLocationMapZoom + 1);
+            renderPickerHdMap();
+        });
+
+        const zoomOutBtn = document.createElement('button');
+        zoomOutBtn.type = 'button';
+        zoomOutBtn.className = 'tg-map-zoom-btn';
+        zoomOutBtn.textContent = '−';
+        zoomOutBtn.setAttribute('aria-label', isEnglish() ? 'Zoom out' : 'کوچک‌نمایی');
+        zoomOutBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (!pendingGpsCoords) return;
+            activeLocationMapZoom = Math.max(11, activeLocationMapZoom - 1);
+            renderPickerHdMap();
+        });
+
+        zoomBox.append(zoomInBtn, zoomOutBtn);
+        stageEl.appendChild(zoomBox);
+    }
+
+    let hintEl = stageEl.querySelector('.tg-map-drag-hint');
+    if (!hintEl) {
+        hintEl = document.createElement('div');
+        hintEl.className = 'tg-map-drag-hint hidden';
+        hintEl.id = 'location-map-drag-hint';
+        stageEl.appendChild(hintEl);
+    }
+    hintEl.textContent = isEnglish() ? 'Drag map to set exact spot' : 'نقشه را بکشید تا مکان دقیق تنظیم شود';
+
+    if (locationMapPanWired) return;
+    locationMapPanWired = true;
+
+    let dragging = false;
+    let startX = 0;
+    let startY = 0;
+    let baseOffsetX = 0;
+    let baseOffsetY = 0;
+    let startTileX = 0;
+    let startTileY = 0;
+    let lastDx = 0;
+    let lastDy = 0;
+
+    mapEl.addEventListener('pointerdown', (e) => {
+        if (!pendingGpsCoords) return;
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        const plane = mapEl.querySelector('.tg-hd-map-plane');
+        if (!plane) return;
+
+        dragging = true;
+        startX = e.clientX;
+        startY = e.clientY;
+        lastDx = 0;
+        lastDy = 0;
+
+        const tileInfo = latLngToWorldTile(pendingGpsCoords.lat, pendingGpsCoords.lng, activeLocationMapZoom);
+        startTileX = tileInfo.x;
+        startTileY = tileInfo.y;
+        const fracX = tileInfo.x - Math.floor(tileInfo.x);
+        const fracY = tileInfo.y - Math.floor(tileInfo.y);
+        baseOffsetX = Math.round(-(1 + fracX) * 256);
+        baseOffsetY = Math.round(-(1 + fracY) * 256);
+
+        mapEl.classList.add('is-panning');
+        document.getElementById('location-hd-pin')?.classList.add('is-dragging-map');
+        try { mapEl.setPointerCapture(e.pointerId); } catch (_) {}
+        e.stopPropagation();
+    });
+
+    mapEl.addEventListener('pointermove', (e) => {
+        if (!dragging || !pendingGpsCoords) return;
+        const plane = mapEl.querySelector('.tg-hd-map-plane');
+        if (!plane) return;
+
+        lastDx = e.clientX - startX;
+        lastDy = e.clientY - startY;
+        plane.style.transform = `translate3d(${Math.round(baseOffsetX + lastDx)}px, ${Math.round(baseOffsetY + lastDy)}px, 0)`;
+
+        const nextCoords = worldTileToLatLng(startTileX - lastDx / 256, startTileY - lastDy / 256, activeLocationMapZoom);
+        updateLocationCoordsBadge(nextCoords.lat, nextCoords.lng, 0, true);
+        e.stopPropagation();
+    });
+
+    const finishMapPan = (e) => {
+        if (!dragging) return;
+        dragging = false;
+        mapEl.classList.remove('is-panning');
+        document.getElementById('location-hd-pin')?.classList.remove('is-dragging-map');
+        try { mapEl.releasePointerCapture(e.pointerId); } catch (_) {}
+
+        if (pendingGpsCoords && (Math.abs(lastDx) > 2 || Math.abs(lastDy) > 2)) {
+            const nextCoords = worldTileToLatLng(startTileX - lastDx / 256, startTileY - lastDy / 256, activeLocationMapZoom);
+            pendingGpsCoords = { lat: nextCoords.lat, lng: nextCoords.lng, acc: 0, manual: true };
+            updateLocationCoordsBadge(nextCoords.lat, nextCoords.lng, 0, true);
+            const sendBtn = document.getElementById('send-location-btn');
+            if (sendBtn) sendBtn.disabled = false;
+            const errEl = document.getElementById('location-error');
+            if (errEl) errEl.classList.add('hidden');
+            renderPickerHdMap();
+        }
+    };
+
+    mapEl.addEventListener('pointerup', finishMapPan);
+    mapEl.addEventListener('pointercancel', finishMapPan);
+}
+
 window.openLocationModal = function () {
     openAttachSheet('location');
 };
 
 function renderPickerHdMap() {
     if (!pendingGpsCoords) return;
+    ensureLocationMapInteractiveUI();
     const mapEl = document.getElementById('location-hd-map');
     const pinEl = document.getElementById('location-hd-pin');
     const ctrlsEl = document.getElementById('location-map-controls');
+    const zoomEl = document.getElementById('location-map-zoom-controls');
+    const hintEl = document.getElementById('location-map-drag-hint');
     const placeholderEl = document.getElementById('location-map-placeholder');
 
     if (mapEl) {
-        renderHdMapGrid(mapEl, pendingGpsCoords.lat, pendingGpsCoords.lng, 16, activeLocationMapLayer);
+        renderHdMapGrid(mapEl, pendingGpsCoords.lat, pendingGpsCoords.lng, activeLocationMapZoom, activeLocationMapLayer);
         mapEl.classList.remove('hidden');
     }
     if (pinEl) pinEl.classList.remove('hidden');
     if (ctrlsEl) ctrlsEl.classList.remove('hidden');
+    if (zoomEl) zoomEl.classList.remove('hidden');
+    if (hintEl) hintEl.classList.remove('hidden');
     if (placeholderEl) placeholderEl.classList.add('hidden');
 }
 
@@ -20507,34 +20662,56 @@ window.setLocationMapLayer = function (layer) {
     if (pendingGpsCoords) renderPickerHdMap();
 };
 
+function enableManualFallbackMap(errMsg) {
+    const errEl = document.getElementById('location-error');
+    const sendBtn = document.getElementById('send-location-btn');
+    const retryBtn = document.getElementById('location-retry-btn');
+
+    if (!pendingGpsCoords) {
+        activeLocationMapZoom = 12;
+        pendingGpsCoords = { lat: 35.6892, lng: 51.3890, acc: 0, manual: true };
+    }
+    updateLocationCoordsBadge(pendingGpsCoords.lat, pendingGpsCoords.lng, pendingGpsCoords.acc || 0, true);
+    renderPickerHdMap();
+    if (sendBtn) sendBtn.disabled = false;
+    if (retryBtn) retryBtn.disabled = false;
+    if (errEl && errMsg) {
+        errEl.textContent = errMsg;
+        errEl.classList.remove('hidden');
+    }
+}
+
 window.requestCurrentGpsLocation = function () {
     const statusEl = document.getElementById('location-status-text');
     const errEl = document.getElementById('location-error');
     const sendBtn = document.getElementById('send-location-btn');
     const retryBtn = document.getElementById('location-retry-btn');
-    const coordsEl = document.getElementById('location-coords-text');
     const mapEl = document.getElementById('location-hd-map');
     const pinEl = document.getElementById('location-hd-pin');
     const ctrlsEl = document.getElementById('location-map-controls');
+    const zoomEl = document.getElementById('location-map-zoom-controls');
+    const hintEl = document.getElementById('location-map-drag-hint');
     const placeholderEl = document.getElementById('location-map-placeholder');
 
     if (errEl) errEl.classList.add('hidden');
     if (statusEl) statusEl.textContent = t('locationFetching');
-    if (sendBtn) sendBtn.disabled = true;
+    if (sendBtn && !pendingGpsCoords) sendBtn.disabled = true;
     if (retryBtn) retryBtn.disabled = true;
     if (!pendingGpsCoords) {
         if (mapEl) mapEl.classList.add('hidden');
         if (pinEl) pinEl.classList.add('hidden');
         if (ctrlsEl) ctrlsEl.classList.add('hidden');
+        if (zoomEl) zoomEl.classList.add('hidden');
+        if (hintEl) hintEl.classList.add('hidden');
         if (placeholderEl) placeholderEl.classList.remove('hidden');
     }
 
     if (!('geolocation' in navigator)) {
-        if (errEl) {
-            errEl.textContent = t('locationErrorUnavailable');
-            errEl.classList.remove('hidden');
-        }
-        if (retryBtn) retryBtn.disabled = false;
+        enableManualFallbackMap(
+            isEnglish()
+                ? 'GPS unavailable — drag the map to pick your location manually.'
+                : 'GPS در دسترس نیست؛ می‌توانید نقشه را بکشید و موقعیت را دستی انتخاب کنید.'
+        );
         return;
     }
 
@@ -20543,13 +20720,10 @@ window.requestCurrentGpsLocation = function () {
             const lat = pos.coords.latitude;
             const lng = pos.coords.longitude;
             const acc = Math.round(pos.coords.accuracy || 0);
-            pendingGpsCoords = { lat, lng, acc };
+            activeLocationMapZoom = 16;
+            pendingGpsCoords = { lat, lng, acc, manual: false };
 
-            if (coordsEl) {
-                coordsEl.textContent = acc > 0
-                    ? `${lat.toFixed(5)}, ${lng.toFixed(5)} (±${acc}m)`
-                    : `${lat.toFixed(5)}, ${lng.toFixed(5)}`;
-            }
+            updateLocationCoordsBadge(lat, lng, acc, false);
             if (statusEl) statusEl.textContent = t('locationReady');
             renderPickerHdMap();
             if (sendBtn) sendBtn.disabled = false;
@@ -20557,16 +20731,12 @@ window.requestCurrentGpsLocation = function () {
         },
         (err) => {
             console.error('GPS error:', err);
-            if (errEl) {
-                errEl.textContent = err && err.code === 1
-                    ? t('locationErrorDenied')
-                    : t('locationErrorUnavailable');
-                errEl.classList.remove('hidden');
-            }
-            if (statusEl) statusEl.textContent = t('locationErrorUnavailable');
-            if (retryBtn) retryBtn.disabled = false;
+            const fallbackMsg = err && err.code === 1
+                ? (isEnglish() ? 'GPS permission denied — drag the map to pick manually.' : 'مجوز GPS رد شد؛ می‌توانید مکان را دستی روی نقشه تنظیم کنید.')
+                : (isEnglish() ? 'GPS signal weak — drag the map to pick manually.' : 'سیگنال GPS دریافت نشد؛ می‌توانید مکان را دستی روی نقشه تنظیم کنید.');
+            enableManualFallbackMap(fallbackMsg);
         },
-        { enableHighAccuracy: true, timeout: 14000, maximumAge: 10000 }
+        { enableHighAccuracy: true, timeout: 12000, maximumAge: 10000 }
     );
 };
 
@@ -20621,3 +20791,25 @@ window.confirmSendLocation = async function (event) {
 };
 
 // mirori-v128
+
+
+// ==================== مدیریت دکمه بک گوشی اندروید (Capacitor MainActivity) ====================
+window.handleMiroriBack = function () {
+    try {
+        if (!currentUser) return 'exit';
+        if (passcodeLockScreenEl && !passcodeLockScreenEl.classList.contains('hidden')) return 'exit';
+        if (typeof closeTopOverlayIfOpen === 'function' && closeTopOverlayIfOpen()) {
+            return 'handled';
+        }
+        if (chatScreen && chatScreen.classList.contains('mobile-chat-open')) {
+            closeMobileChatView();
+            if (location.hash === '#chat') {
+                try {
+                    history.replaceState({ novaView: 'list' }, '', location.pathname + location.search);
+                } catch (_) {}
+            }
+            return 'handled';
+        }
+    } catch (_) {}
+    return 'exit';
+};

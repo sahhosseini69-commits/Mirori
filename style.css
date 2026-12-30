@@ -18772,3 +18772,168 @@ body.app-theme-tg-day .tg-music-miniplayer {
     overflow: hidden;
     text-overflow: ellipsis;
 }
+
+
+/* =========================================================
+   همسان‌سازی انیمیشن ابریشمی iOS برای شیت سنجاقک (#tg-attach-sheet)
+   + نقشه تعاملی انتخاب دستی موقعیت مکانی (v129)
+   ========================================================= */
+#tg-attach-sheet {
+    animation: tgOverlayIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+
+#tg-attach-sheet .tg-attach-sheet-box {
+    will-change: transform, opacity;
+    animation: novaSettingsDesktopGentleIn 0.44s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+
+#tg-attach-sheet.is-closing {
+    pointer-events: none !important;
+    animation: novaSettingsOverlayGentleOut 0.56s cubic-bezier(0.37, 0, 0.22, 1) forwards !important;
+}
+
+#tg-attach-sheet.is-closing .tg-attach-sheet-box {
+    will-change: transform, opacity;
+    animation: novaSettingsDesktopSilkyOut 0.54s cubic-bezier(0.37, 0, 0.22, 1) forwards !important;
+}
+
+#tg-attach-sheet.sheet-overlay-dragging {
+    animation: none !important;
+    transition: none !important;
+}
+
+#tg-attach-sheet.sheet-overlay-settling {
+    animation: none !important;
+    transition: opacity 0.54s cubic-bezier(0.32, 0.72, 0, 1) !important;
+}
+
+#tg-attach-sheet .tg-attach-sheet-box.sheet-dragging {
+    animation: none !important;
+    transition: none !important;
+    will-change: transform !important;
+}
+
+#tg-attach-sheet .tg-attach-sheet-box.sheet-settling {
+    animation: none !important;
+    transition: transform 0.54s cubic-bezier(0.32, 0.72, 0, 1) !important;
+    will-change: transform !important;
+}
+
+@media (max-width: 768px) {
+    #tg-attach-sheet {
+        animation: tgOverlayIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+    }
+
+    #tg-attach-sheet .tg-attach-sheet-box {
+        animation: novaIosSettingsSheetGentleUp 0.48s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+    }
+
+    #tg-attach-sheet.is-closing {
+        animation: novaSettingsOverlayGentleOut 0.56s cubic-bezier(0.37, 0, 0.22, 1) forwards !important;
+    }
+
+    #tg-attach-sheet.is-closing .tg-attach-sheet-box {
+        animation: novaIosSettingsSheetSilkyDown 0.58s cubic-bezier(0.37, 0, 0.22, 1) forwards !important;
+    }
+
+    #tg-attach-sheet.sheet-overlay-settling {
+        transition: opacity 0.54s cubic-bezier(0.32, 0.72, 0, 1) !important;
+    }
+
+    #tg-attach-sheet .tg-attach-sheet-box.sheet-settling {
+        transition: transform 0.54s cubic-bezier(0.32, 0.72, 0, 1) !important;
+    }
+}
+
+/* نقشه تعاملی برای تعیین دستی موقعیت مکانی */
+.location-map-stage.hd-map-stage {
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+#location-hd-map {
+    cursor: grab;
+    touch-action: none;
+}
+
+#location-hd-map.is-panning {
+    cursor: grabbing;
+}
+
+.tg-hd-map-pin .tg-pin-head {
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease;
+}
+
+.tg-hd-map-pin.is-dragging-map .tg-pin-head {
+    transform: rotate(-45deg) translate(9px, -9px) scale(1.1);
+    box-shadow: 0 14px 20px rgba(0, 0, 0, 0.55);
+}
+
+.tg-hd-map-pin.is-dragging-map .tg-pin-pulse {
+    opacity: 0.25;
+}
+
+.tg-map-zoom-controls {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    z-index: 6;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.tg-map-zoom-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(11, 17, 32, 0.84);
+    color: #f8fafc;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    transition: transform 0.14s ease, background-color 0.16s ease;
+}
+
+.tg-map-zoom-btn:active {
+    transform: scale(0.92);
+    background: rgba(16, 185, 129, 0.35);
+}
+
+body.app-theme-tg-day .tg-map-zoom-btn {
+    background: rgba(255, 255, 255, 0.94);
+    border-color: rgba(15, 23, 42, 0.14);
+    color: #0f172a;
+}
+
+.tg-map-drag-hint {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    z-index: 6;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: rgba(11, 17, 32, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #e2e8f0;
+    font-size: 10.5px;
+    font-weight: 500;
+    pointer-events: none;
+    max-width: calc(100% - 62px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+body.app-theme-tg-day .tg-map-drag-hint {
+    background: rgba(255, 255, 255, 0.9);
+    border-color: rgba(15, 23, 42, 0.12);
+    color: #334155;
+}
