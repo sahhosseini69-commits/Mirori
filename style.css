@@ -18937,3 +18937,571 @@ body.app-theme-tg-day .tg-map-drag-hint {
     border-color: rgba(15, 23, 42, 0.12);
     color: #334155;
 }
+
+
+/* =========================================================
+   پک بهینه‌سازی عملکرد، دسته‌بندی چت‌ها (تلگرام)، رفع باگ پروفایل استوری
+   و زوم پیوسته نقشه GPS (v130)
+   ========================================================= */
+
+/* ۱. حذف کامل لگ باز و بسته شدن تنظیمات (#settings-modal) */
+.tg-settings-modal {
+    contain: layout style paint;
+}
+
+.tg-settings-topbar,
+.tg-settings-hero {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+.tg-settings-topbar {
+    background: linear-gradient(180deg, rgba(24, 34, 54, 0.96) 0%, rgba(16, 23, 38, 0.96) 100%) !important;
+}
+
+.tg-settings-hero {
+    background: linear-gradient(155deg, rgba(30, 44, 70, 0.92) 0%, rgba(18, 28, 48, 0.92) 100%) !important;
+}
+
+body.app-theme-tg-day .tg-settings-topbar {
+    background: #ffffff !important;
+}
+
+body.app-theme-tg-day .tg-settings-hero {
+    background: linear-gradient(155deg, #ffffff 0%, #eff6ff 100%) !important;
+}
+
+/* خاموش کردن ۱۶ انیمیشن پس‌زمینه کارت‌های تم در تنظیمات برای ۶۰/۱۲۰ فریم بی‌نقص */
+.tg-theme-preview,
+.tg-live-dot {
+    animation: none !important;
+}
+
+#settings-modal {
+    animation: tgOverlayIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+
+#settings-modal .modal-box {
+    will-change: transform, opacity;
+    animation: novaSettingsDesktopGentleIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+
+#settings-modal.is-closing {
+    pointer-events: none !important;
+    animation: novaSettingsOverlayGentleOut 0.24s cubic-bezier(0.32, 0.72, 0, 1) forwards !important;
+}
+
+#settings-modal.is-closing .modal-box {
+    will-change: transform, opacity;
+    animation: novaSettingsDesktopSilkyOut 0.24s cubic-bezier(0.32, 0.72, 0, 1) forwards !important;
+}
+
+@media (max-width: 768px) {
+    #settings-modal {
+        animation: tgOverlayIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+    }
+
+    #settings-modal .modal-box {
+        animation: novaIosSheetUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+    }
+
+    #settings-modal.is-closing {
+        animation: novaSettingsOverlayGentleOut 0.24s cubic-bezier(0.32, 0.72, 0, 1) forwards !important;
+    }
+
+    #settings-modal.is-closing .modal-box {
+        animation: novaIosSheetDown 0.24s cubic-bezier(0.32, 0.72, 0, 1) forwards !important;
+    }
+
+    #settings-modal.sheet-overlay-settling {
+        transition: opacity 0.24s cubic-bezier(0.32, 0.72, 0, 1) !important;
+    }
+
+    #settings-modal .modal-box.sheet-settling {
+        transition: transform 0.24s cubic-bezier(0.32, 0.72, 0, 1) !important;
+    }
+
+    /* ۲. حذف لگ باز و بسته شدن چت‌ها روی موبایل (حرکت خالص GPU بدون scale سایدبار) */
+    .app-layout .sidebar {
+        transform: translate3d(0, 0, 0) !important;
+        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+
+    .app-layout .sidebar::after {
+        transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+
+    .app-layout.mobile-chat-open .sidebar {
+        transform: translate3d(18%, 0, 0) !important;
+    }
+
+    html[dir="ltr"] .app-layout.mobile-chat-open .sidebar {
+        transform: translate3d(-18%, 0, 0) !important;
+    }
+
+    .app-layout .chat-main {
+        transition:
+            transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+            visibility 0s linear 0.28s !important;
+    }
+
+    .app-layout.mobile-chat-open .chat-main {
+        transition:
+            transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+            visibility 0s linear 0s !important;
+    }
+}
+
+/* ۳. رفع کامل باگ پروفایل هنگام باز شدن بخش استوری (حذف scale تودرتو و تداخل لایه چت) */
+.stories-strip {
+    transition: height 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease !important;
+}
+
+.stories-strip .tg-stories-drawer,
+.stories-strip:not(.is-collapsed) .tg-stories-drawer {
+    opacity: 1 !important;
+    transform: translate3d(0, 0, 0) !important;
+    transition:
+        opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1) 0.04s,
+        transform 0.3s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.stories-strip.is-collapsed .tg-stories-drawer {
+    opacity: 0 !important;
+    transform: translate3d(0, -10px, 0) !important;
+    transition:
+        opacity 0.18s ease,
+        transform 0.24s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.stories-strip .story-bubble-item {
+    opacity: 1 !important;
+    transform: translate3d(0, 0, 0) !important;
+    transition: opacity 0.24s ease !important;
+}
+
+.stories-strip.is-collapsed .story-bubble-item {
+    opacity: 0 !important;
+    transform: translate3d(0, 0, 0) !important;
+    transition: opacity 0.14s ease !important;
+}
+
+.story-ring.tg-ring {
+    width: 56px !important;
+    height: 56px !important;
+    min-width: 56px !important;
+    min-height: 56px !important;
+    border-radius: 50% !important;
+    isolation: isolate;
+}
+
+.story-ring.tg-ring .avatar {
+    width: 100% !important;
+    height: 100% !important;
+    border-radius: 50% !important;
+    overflow: hidden !important;
+    isolation: isolate;
+    transform: translateZ(0);
+    -webkit-mask-image: -webkit-radial-gradient(white, black);
+}
+
+.story-ring.tg-ring .avatar img {
+    border-radius: 50% !important;
+}
+
+/* ۴. بهینه‌سازی نقشه GPS (زوم پیوسته روان بدون لگ و فلش سفید/سیاه) */
+.tg-hd-map-canvas {
+    contain: strict;
+    will-change: transform;
+}
+
+.tg-hd-map-backdrop,
+.tg-hd-map-plane {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 768px;
+    height: 768px;
+    pointer-events: none;
+    will-change: transform;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.tg-hd-map-backdrop {
+    z-index: 1;
+}
+
+.tg-hd-map-plane {
+    z-index: 2;
+}
+
+.tg-hd-map-tile {
+    opacity: 0;
+    transition: opacity 0.16s ease-out;
+    will-change: opacity;
+}
+
+.tg-hd-map-tile.is-loaded {
+    opacity: 1;
+}
+
+.tg-map-zoom-btn {
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+}
+
+.tg-map-zoom-btn.is-zooming {
+    transform: scale(0.92);
+    background: rgba(16, 185, 129, 0.42);
+    border-color: rgba(52, 211, 153, 0.6);
+    color: #ffffff;
+}
+
+/* ۵. نوار دسته‌بندی گفتگوها (پوشه‌های چت سبک تلگرام) */
+.tg-folders-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px 6px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    flex-shrink: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.tg-folders-bar::-webkit-scrollbar {
+    display: none;
+}
+
+body.app-theme-tg-day .tg-folders-bar {
+    border-bottom-color: rgba(15, 23, 42, 0.08);
+}
+
+.tg-folder-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.04);
+    color: #94a3b8;
+    font-size: 12.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.14s ease;
+}
+
+.tg-folder-tab:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #e2e8f0;
+}
+
+.tg-folder-tab:active {
+    transform: scale(0.95);
+}
+
+.tg-folder-tab.active {
+    background: rgba(56, 189, 248, 0.2);
+    border-color: rgba(56, 189, 248, 0.48);
+    color: #ffffff;
+}
+
+.tg-folder-tab-badge {
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.28);
+    color: #bae6fd;
+    font-size: 10.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tg-folder-tab.active .tg-folder-tab-badge {
+    background: #0ea5e9;
+    color: #ffffff;
+}
+
+body.app-theme-tg-day .tg-folder-tab {
+    background: rgba(15, 23, 42, 0.05);
+    border-color: rgba(15, 23, 42, 0.08);
+    color: #475569;
+}
+
+body.app-theme-tg-day .tg-folder-tab.active {
+    background: rgba(14, 165, 233, 0.16);
+    border-color: rgba(14, 165, 233, 0.4);
+    color: #0284c7;
+}
+
+body.app-theme-tg-day .tg-folder-tab-badge {
+    background: rgba(14, 165, 233, 0.16);
+    color: #0284c7;
+}
+
+body.app-theme-tg-day .tg-folder-tab.active .tg-folder-tab-badge {
+    background: #0284c7;
+    color: #ffffff;
+}
+
+/* پنجره مدیریت پوشه‌های گفتگو (#folders-modal) */
+.folders-modal-box {
+    max-width: 410px;
+}
+
+.folders-modal-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.folders-modal-topbar h3 {
+    margin: 0;
+}
+
+.folders-items-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 280px;
+    overflow-y: auto;
+    text-align: right;
+}
+
+html[dir="ltr"] .folders-items-list {
+    text-align: left;
+}
+
+.folder-manage-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+body.app-theme-tg-day .folder-manage-row {
+    background: #f8fafc;
+    border-color: rgba(15, 23, 42, 0.08);
+}
+
+.folder-manage-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    background: rgba(56, 189, 248, 0.14);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.folder-manage-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.folder-manage-name {
+    font-size: 13.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.folder-manage-meta {
+    font-size: 11.5px;
+    color: #94a3b8;
+}
+
+.folder-manage-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+}
+
+.folder-icon-picker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    justify-content: center;
+}
+
+.folder-icon-opt {
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    border: 1.5px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.04);
+    font-size: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.14s ease, border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.folder-icon-opt.selected {
+    border-color: #38bdf8;
+    background: rgba(56, 189, 248, 0.22);
+    transform: scale(1.08);
+}
+
+.folder-type-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.folder-type-chip {
+    padding: 6px 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.04);
+    color: #cbd5e1;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.folder-type-chip.active {
+    background: rgba(56, 189, 248, 0.24);
+    border-color: rgba(56, 189, 248, 0.55);
+    color: #ffffff;
+}
+
+body.app-theme-tg-day .folder-type-chip {
+    background: #f1f5f9;
+    border-color: rgba(15, 23, 42, 0.1);
+    color: #475569;
+}
+
+body.app-theme-tg-day .folder-type-chip.active {
+    background: rgba(14, 165, 233, 0.16);
+    border-color: rgba(14, 165, 233, 0.45);
+    color: #0284c7;
+}
+
+.folder-chat-checklist {
+    max-height: 175px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 6px;
+    border-radius: 13px;
+    background: rgba(2, 4, 10, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+body.app-theme-tg-day .folder-chat-checklist {
+    background: #f1f5f9;
+    border-color: rgba(15, 23, 42, 0.08);
+}
+
+.folder-chat-check-row {
+    width: 100%;
+    padding: 7px 9px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    background: rgba(255, 255, 255, 0.03);
+    color: #f1f5f9;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    cursor: pointer;
+    text-align: right;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+html[dir="ltr"] .folder-chat-check-row {
+    text-align: left;
+}
+
+.folder-chat-check-row.checked {
+    background: rgba(56, 189, 248, 0.16);
+    border-color: rgba(56, 189, 248, 0.4);
+}
+
+.folder-chat-check-row .avatar {
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
+    font-size: 12px !important;
+}
+
+.folder-chat-check-name {
+    flex: 1;
+    min-width: 0;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.folder-chat-check-box {
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    border: 1.5px solid rgba(148, 163, 184, 0.5);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: #ffffff;
+    flex-shrink: 0;
+}
+
+.folder-chat-check-row.checked .folder-chat-check-box {
+    background: #0ea5e9;
+    border-color: #0ea5e9;
+}
+
+body.app-theme-tg-day .folder-chat-check-row {
+    background: #ffffff;
+    color: #0f172a;
+}
+
+@media (max-width: 768px) {
+    #folders-modal {
+        align-items: flex-end !important;
+        padding: 0 !important;
+    }
+
+    #folders-modal .modal-box {
+        position: relative;
+        width: 100% !important;
+        max-width: 100% !important;
+        border-radius: 26px 26px 0 0 !important;
+        border-bottom: none !important;
+        padding-top: 22px;
+        padding-bottom: max(20px, env(safe-area-inset-bottom)) !important;
+        max-height: 90dvh !important;
+        animation: novaIosSheetUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+    }
+
+    #folders-modal.is-closing .modal-box {
+        animation: novaIosSheetDown 0.24s cubic-bezier(0.32, 0.72, 0, 1) forwards !important;
+    }
+}

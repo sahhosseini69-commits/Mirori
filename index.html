@@ -342,6 +342,8 @@
             <div class="stories-strip" id="stories-strip" aria-label="استوری‌ها"></div>
 
             <div class="section-label" data-i18n="chatsSection">گفتگوها، گروه‌ها و مخاطبین</div>
+            <!-- نوار دسته‌بندی گفتگوها (پوشه‌های چت سبک تلگرام) -->
+            <div class="tg-folders-bar hidden" id="tg-folders-bar" role="tablist" aria-label="دسته‌بندی گفتگوها"></div>
             <div class="chat-list" id="chat-list"></div>
         </aside>
 
@@ -844,6 +846,17 @@
                         </span>
                         <svg class="tg-settings-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
                     </button>
+
+                    <button type="button" class="tg-settings-row" onclick="openFoldersFromSettings()">
+                        <span class="tg-settings-icon c-purple">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                        </span>
+                        <span class="tg-settings-row-text">
+                            <span class="tg-settings-row-title" data-i18n="chatFoldersTitle">دسته‌بندی گفتگوها (پوشه‌ها)</span>
+                            <span class="tg-settings-row-sub" id="settings-folders-count" data-i18n="chatFoldersSub">مرتب‌سازی چت‌ها و گروه‌ها مثل تلگرام</span>
+                        </span>
+                        <svg class="tg-settings-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                    </button>
                 </div>
 
                 <!-- گروه ۲: تنظیمات گفتگو و ظاهر -->
@@ -1145,6 +1158,62 @@
                 <div class="modal-actions">
                     <button type="button" class="secondary-btn" onclick="closeNewChatModal()" data-i18n="cancel">انصراف</button>
                     <button type="submit" class="primary-btn" data-i18n="startChat">شروع چت</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- پنجره مدیریت دسته‌بندی گفتگوها (پوشه‌های چت سبک تلگرام) -->
+    <div class="modal-overlay sub-modal-overlay hidden" id="folders-modal" onclick="if (event.target === this) closeFoldersModal();">
+        <div class="glass-card modal-box profile-modal-box folders-modal-box" role="dialog" aria-modal="true" aria-labelledby="folders-modal-title">
+            <div class="folders-modal-topbar">
+                <h3 id="folders-modal-title" data-i18n="chatFoldersTitle">دسته‌بندی گفتگوها</h3>
+                <button type="button" class="icon-btn tg-settings-close-btn" onclick="closeFoldersModal()" title="بستن" aria-label="بستن">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+
+            <!-- نمای ۱: لیست پوشه‌ها -->
+            <div id="folders-list-view">
+                <p class="subtitle" style="margin-bottom: 14px;" data-i18n="chatFoldersIntro">برای دسته‌بندی گفتگوها و گروه‌ها پوشه بسازید تا در بالای لیست چت نمایش داده شوند.</p>
+                <div class="folders-items-list" id="folders-items-list"></div>
+                <div class="modal-actions" style="margin-top: 14px;">
+                    <button type="button" class="secondary-btn" onclick="closeFoldersModal()" data-i18n="close">بستن</button>
+                    <button type="button" class="primary-btn" onclick="openFolderEditor(null)" data-i18n="createFolderBtn">+ پوشه جدید</button>
+                </div>
+            </div>
+
+            <!-- نمای ۲: ساخت یا ویرایش پوشه -->
+            <form id="folder-editor-view" class="hidden" onsubmit="saveFolderForm(event)">
+                <div class="profile-field">
+                    <label class="field-label" for="folder-name-input" data-i18n="folderNameLabel">نام پوشه</label>
+                    <input type="text" id="folder-name-input" maxlength="24" placeholder="مثلاً: دوستان، کار، گروه‌ها..." data-i18n-placeholder="folderNamePlaceholder" autocomplete="off" required>
+                </div>
+
+                <div class="profile-field">
+                    <span class="field-label" data-i18n="folderIconLabel">آیکون پوشه</span>
+                    <div class="folder-icon-picker" id="folder-icon-picker"></div>
+                </div>
+
+                <div class="profile-field">
+                    <span class="field-label" data-i18n="folderQuickTypesLabel">افزودن خودکار بر اساس نوع</span>
+                    <div class="folder-type-chips" id="folder-type-chips">
+                        <button type="button" class="folder-type-chip" data-ftype="private" onclick="toggleFolderTypeFilter('private')" data-i18n="folderTypePrivate">چت‌های خصوصی</button>
+                        <button type="button" class="folder-type-chip" data-ftype="groups" onclick="toggleFolderTypeFilter('groups')" data-i18n="folderTypeGroups">گروه‌ها</button>
+                        <button type="button" class="folder-type-chip" data-ftype="unread" onclick="toggleFolderTypeFilter('unread')" data-i18n="folderTypeUnread">خوانده‌نشده</button>
+                    </div>
+                </div>
+
+                <div class="profile-field">
+                    <span class="field-label" data-i18n="folderPickChatsLabel">انتخاب گفتگوهای دلخواه</span>
+                    <div class="folder-chat-checklist" id="folder-chat-checklist"></div>
+                </div>
+
+                <div id="folder-editor-error" class="auth-error hidden" role="alert" style="margin-bottom: 8px;"></div>
+
+                <div class="modal-actions">
+                    <button type="button" class="secondary-btn" onclick="showFoldersListView()" data-i18n="cancel">انصراف</button>
+                    <button type="submit" class="primary-btn" id="save-folder-btn" data-i18n="saveChanges">ذخیره تغییرات</button>
                 </div>
             </form>
         </div>
