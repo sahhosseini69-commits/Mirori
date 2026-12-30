@@ -2679,11 +2679,9 @@ function closeAnimatedModal(el, instant = false, onDone = null) {
             clearTimeout(tId);
             modalCloseTimers.delete(el);
         }
-        cancelVelvetModalAnims(el);
-        el.style.backgroundColor = '';
-        el.style.opacity = '';
         el.classList.add('hidden');
         el.classList.remove('is-closing');
+        cancelVelvetModalAnims(el);
         syncSheetOpenBodyClass();
         if (onDone) onDone();
     };
@@ -10554,17 +10552,10 @@ function initMobileSheetDragToDismiss() {
 
         function finishInstantClose() {
             const hadHistory = !isHandlingPopstate && overlayHistoryDepth > 0;
-            overlay.style.setProperty('display', 'none', 'important');
-            overlay.style.setProperty('opacity', '0', 'important');
-            overlay.style.setProperty('pointer-events', 'none', 'important');
+            // اول مخفی کن تا هیچ فریم ماتی بعد از بسته شدن نمایش داده نشود
             overlay.classList.add('hidden');
             close(true);
             clearSheetDragStyles();
-            requestAnimationFrame(() => {
-                overlay.style.removeProperty('display');
-                overlay.style.removeProperty('opacity');
-                overlay.style.removeProperty('pointer-events');
-            });
             if (hadHistory) {
                 ignoreNextPopstateCount += 1;
                 try {
@@ -10700,11 +10691,8 @@ function initMobileSheetDragToDismiss() {
                         ],
                         { duration: settleMs, easing: easeOut, fill: 'forwards' }
                     );
-                    settleOvAnim.onfinish = () => {
-                        overlay.style.backgroundColor = 'transparent';
-                    };
                     settleBoxAnim.onfinish = done;
-                    settleTimer = setTimeout(done, settleMs + 20);
+                    settleTimer = setTimeout(done, settleMs + 30);
                 } else {
                     overlay.classList.add('sheet-overlay-settling');
                     box.classList.add('sheet-settling');
