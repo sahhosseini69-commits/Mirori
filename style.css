@@ -19103,6 +19103,7 @@ body.app-theme-tg-day .tg-settings-hero {
     isolation: isolate;
     transform: translateZ(0);
     -webkit-mask-image: -webkit-radial-gradient(white, black);
+    mask-image: radial-gradient(white, black);
 }
 
 .story-ring.tg-ring .avatar img {
