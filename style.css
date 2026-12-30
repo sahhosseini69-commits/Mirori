@@ -19820,3 +19820,589 @@ body.app-theme-tg-day .tg-live-stop-btn {
     background: rgba(239, 68, 68, 0.1);
     color: #dc2626;
 }
+
+
+/* =========================================================
+   پک iOS 26 Liquid Glass برای دسته‌بندی گفتگوها + رفع کامل لگ تنظیمات (v132)
+   ========================================================= */
+
+/* ۱. نوار دسته‌بندی گفتگوها با استایل شیشه مایع iOS (Liquid Glass Sliding Pill) */
+.tg-folders-bar {
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 2px !important;
+    margin: 4px 12px 6px !important;
+    padding: 4px !important;
+    border-radius: 999px !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scrollbar-width: none !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.065) 0%, rgba(255, 255, 255, 0.03) 100%) !important;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
+        0 6px 18px -10px rgba(0, 0, 0, 0.55) !important;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x;
+}
+
+body.app-theme-tg-day .tg-folders-bar {
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.055) 0%, rgba(15, 23, 42, 0.035) 100%) !important;
+    border-color: rgba(15, 23, 42, 0.09) !important;
+    box-shadow:
+        inset 0 1px 2px rgba(15, 23, 42, 0.06),
+        0 4px 14px -8px rgba(15, 23, 42, 0.12) !important;
+}
+
+/* کپسول شیشه مایع متحرک (iOS Liquid Glass Lens) که زیر تب فعال می‌لغزد */
+.tg-folder-glass-pill {
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: 0;
+    z-index: 1;
+    border-radius: 999px;
+    pointer-events: none;
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.24) 0%,
+        rgba(56, 189, 248, 0.2) 52%,
+        rgba(99, 102, 241, 0.18) 100%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow:
+        0 4px 14px -4px rgba(14, 165, 233, 0.45),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.48),
+        inset 0 -1.5px 3px rgba(56, 189, 248, 0.26);
+    transform: translate3d(0, 0, 0);
+    will-change: transform, width;
+    transition:
+        transform 0.42s cubic-bezier(0.26, 1.16, 0.34, 1),
+        width 0.36s cubic-bezier(0.26, 1.1, 0.34, 1),
+        box-shadow 0.26s ease,
+        background 0.26s ease;
+}
+
+.tg-folder-glass-pill::after {
+    content: "";
+    position: absolute;
+    inset: 1px 6px auto 6px;
+    height: 44%;
+    border-radius: 999px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0) 100%);
+    pointer-events: none;
+    transition: opacity 0.24s ease, transform 0.24s ease;
+}
+
+/* افکت درخشش و شکست نور شیشه مایع در حین لغزش یا کشیدن با انگشت */
+.tg-folder-glass-pill.is-gliding,
+.tg-folder-glass-pill.is-scrubbing {
+    box-shadow:
+        0 6px 22px -3px rgba(56, 189, 248, 0.62),
+        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.68),
+        inset 0 -1.5px 4px rgba(125, 211, 252, 0.42);
+    border-color: rgba(255, 255, 255, 0.46);
+}
+
+.tg-folder-glass-pill.is-scrubbing {
+    transition: none !important;
+}
+
+.tg-folder-glass-pill.no-anim {
+    transition: none !important;
+}
+
+/* هماهنگی رنگ شیشه مایع با تمام تم‌های برنامه */
+body.app-theme-tg-emerald .tg-folder-glass-pill {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(16, 185, 129, 0.24) 55%, rgba(20, 184, 166, 0.2) 100%);
+    box-shadow: 0 4px 14px -4px rgba(16, 185, 129, 0.45), inset 0 1.5px 1px rgba(255, 255, 255, 0.46), inset 0 -1.5px 3px rgba(52, 211, 153, 0.28);
+}
+body.app-theme-tg-amethyst .tg-folder-glass-pill {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(139, 92, 246, 0.26) 55%, rgba(192, 132, 252, 0.2) 100%);
+    box-shadow: 0 4px 14px -4px rgba(139, 92, 246, 0.48), inset 0 1.5px 1px rgba(255, 255, 255, 0.46), inset 0 -1.5px 3px rgba(196, 181, 253, 0.28);
+}
+body.app-theme-tg-rose .tg-folder-glass-pill {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(236, 72, 153, 0.24) 55%, rgba(244, 63, 94, 0.2) 100%);
+    box-shadow: 0 4px 14px -4px rgba(236, 72, 153, 0.46), inset 0 1.5px 1px rgba(255, 255, 255, 0.46), inset 0 -1.5px 3px rgba(244, 114, 182, 0.28);
+}
+body.app-theme-tg-amber .tg-folder-glass-pill {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(245, 158, 11, 0.24) 55%, rgba(234, 88, 12, 0.2) 100%);
+    box-shadow: 0 4px 14px -4px rgba(245, 158, 11, 0.44), inset 0 1.5px 1px rgba(255, 255, 255, 0.46), inset 0 -1.5px 3px rgba(251, 191, 36, 0.28);
+}
+body.app-theme-tg-day .tg-folder-glass-pill {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(241, 245, 249, 0.94) 100%);
+    border-color: rgba(255, 255, 255, 0.95);
+    box-shadow:
+        0 3px 12px -2px rgba(15, 23, 42, 0.16),
+        0 1px 3px rgba(15, 23, 42, 0.08),
+        inset 0 1px 0 #ffffff;
+}
+
+.tg-folder-tab {
+    position: relative !important;
+    z-index: 2 !important;
+    padding: 6px 14px !important;
+    border: none !important;
+    background: transparent !important;
+    color: rgba(148, 163, 184, 0.92) !important;
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
+    transition: color 0.26s cubic-bezier(0.22, 1, 0.36, 1), transform 0.16s ease !important;
+}
+
+.tg-folder-tab:hover {
+    background: transparent !important;
+    color: #e2e8f0 !important;
+}
+
+.tg-folder-tab.active {
+    background: transparent !important;
+    border: none !important;
+    color: #ffffff !important;
+    text-shadow: 0 1px 8px rgba(56, 189, 248, 0.32);
+}
+
+body.app-theme-tg-day .tg-folder-tab {
+    background: transparent !important;
+    border: none !important;
+    color: #64748b !important;
+}
+
+body.app-theme-tg-day .tg-folder-tab.active {
+    background: transparent !important;
+    border: none !important;
+    color: #0284c7 !important;
+    text-shadow: none;
+}
+
+/* =========================================================
+   ۲. رفع کامل و قطعی لگ باز و بسته شدن تنظیمات (#settings-modal)
+      - حذف display:none (لایه‌بندی دائمی GPU بدون بازسازی DOM/Paint)
+      - حذف انیمیشن‌های CPU background-position از ۸ کارت تم داخل تنظیمات
+      - حذف backdrop-filter سنگین از هدر تنظیمات روی موبایل
+   ========================================================= */
+
+/* خاموش کردن انیمیشن‌های CPU-سنگین کارت‌های تم داخل تنظیمات */
+#settings-modal .tg-theme-preview,
+#settings-modal .tg-live-dot {
+    animation: none !important;
+    background-size: 100% 100% !important;
+}
+
+/* معماری Pre-Composited GPU برای #settings-modal (صفر لگ هنگام باز و بسته شدن) */
+#settings-modal {
+    display: flex !important;
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    animation: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: rgba(0, 0, 0, 0.62) !important;
+    will-change: opacity;
+    transition:
+        opacity 0.24s cubic-bezier(0.32, 0.72, 0, 1),
+        visibility 0s linear 0s !important;
+}
+
+body.app-theme-tg-day #settings-modal {
+    background: rgba(15, 23, 42, 0.36) !important;
+}
+
+#settings-modal.hidden {
+    display: flex !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transition:
+        opacity 0.22s cubic-bezier(0.32, 0.72, 0, 1),
+        visibility 0s linear 0.22s !important;
+}
+
+#settings-modal.is-closing {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    animation: none !important;
+    transition:
+        opacity 0.22s cubic-bezier(0.32, 0.72, 0, 1),
+        visibility 0s linear 0.22s !important;
+}
+
+#settings-modal .tg-settings-modal {
+    animation: none !important;
+    contain: layout style paint;
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+    transition:
+        transform 0.3s cubic-bezier(0.32, 0.72, 0, 1),
+        opacity 0.22s cubic-bezier(0.32, 0.72, 0, 1) !important;
+}
+
+#settings-modal.hidden .tg-settings-modal,
+#settings-modal.is-closing .tg-settings-modal {
+    animation: none !important;
+    transform: translate3d(0, 22px, 0) scale(0.96) !important;
+    opacity: 0 !important;
+}
+
+@media (max-width: 768px) {
+    #settings-modal .tg-settings-topbar,
+    #settings-modal .tg-settings-hero {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+    }
+
+    #settings-modal .tg-settings-modal {
+        transform: translate3d(0, 0, 0);
+        opacity: 1 !important;
+        transition: transform 0.32s cubic-bezier(0.32, 0.72, 0, 1) !important;
+    }
+
+    #settings-modal.hidden .tg-settings-modal,
+    #settings-modal.is-closing .tg-settings-modal {
+        transform: translate3d(0, 100%, 0) !important;
+        opacity: 1 !important;
+        transition: transform 0.25s cubic-bezier(0.32, 0.72, 0, 1) !important;
+    }
+}
+
+#settings-modal.sheet-overlay-dragging {
+    transition: none !important;
+}
+
+#settings-modal .tg-settings-modal.sheet-dragging {
+    transition: none !important;
+}
+
+#settings-modal.sheet-overlay-settling {
+    transition: opacity 0.24s cubic-bezier(0.32, 0.72, 0, 1) !important;
+}
+
+#settings-modal .tg-settings-modal.sheet-settling {
+    transition: transform 0.24s cubic-bezier(0.32, 0.72, 0, 1) !important;
+}
+
+
+/* =========================================================
+   پک بهینه‌سازی جهانی صفر-لگ + لنز شیشه مایع iOS در کل برنامه (v133)
+   - لنز شیشه مایع متحرک iOS برای تمام تب‌های سنجاقک، تنظیمات، نقشه، استوری، گروه و ایموجی
+   - حذف کامل لگ در تمام شیت‌ها و مودال‌ها (Pre-Composited GPU)
+   - انیمیشن چرخش نرم دوربین تمام‌صفحه بدون فلش سیاه
+   ========================================================= */
+
+/* ۱. لنز شیشه مایع عمومی iOS (قابل استفاده در تمام تب‌ها و کنترل‌های اپ) */
+.tg-liquid-group {
+    position: relative !important;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.tg-liquid-lens {
+    position: absolute;
+    top: var(--lens-pad-y, 3px);
+    bottom: var(--lens-pad-y, 3px);
+    left: 0;
+    z-index: 1;
+    border-radius: var(--lens-radius, 999px);
+    pointer-events: none;
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.24) 0%,
+        rgba(56, 189, 248, 0.22) 52%,
+        rgba(99, 102, 241, 0.18) 100%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow:
+        0 4px 14px -4px rgba(14, 165, 233, 0.44),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.48),
+        inset 0 -1.5px 3px rgba(56, 189, 248, 0.26);
+    transform: translate3d(0, 0, 0);
+    will-change: transform, width;
+    transition:
+        transform 0.4s cubic-bezier(0.26, 1.16, 0.34, 1),
+        width 0.34s cubic-bezier(0.26, 1.1, 0.34, 1),
+        height 0.34s cubic-bezier(0.26, 1.1, 0.34, 1),
+        box-shadow 0.24s ease,
+        border-color 0.24s ease;
+}
+
+.tg-liquid-lens::after {
+    content: "";
+    position: absolute;
+    inset: 1px 6px auto 6px;
+    height: 44%;
+    border-radius: inherit;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0) 100%);
+    pointer-events: none;
+}
+
+.tg-liquid-lens.is-gliding,
+.tg-liquid-lens.is-scrubbing {
+    box-shadow:
+        0 6px 22px -3px rgba(56, 189, 248, 0.62),
+        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.68),
+        inset 0 -1.5px 4px rgba(125, 211, 252, 0.42);
+    border-color: rgba(255, 255, 255, 0.48);
+}
+
+.tg-liquid-lens.is-scrubbing,
+.tg-liquid-lens.no-anim {
+    transition: none !important;
+}
+
+/* هماهنگی لنز شیشه مایع با همه تم‌ها */
+body.app-theme-tg-emerald .tg-liquid-lens {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(16, 185, 129, 0.24) 55%, rgba(20, 184, 166, 0.2) 100%);
+    box-shadow: 0 4px 14px -4px rgba(16, 185, 129, 0.44), inset 0 1.5px 1px rgba(255, 255, 255, 0.46), inset 0 -1.5px 3px rgba(52, 211, 153, 0.28);
+}
+body.app-theme-tg-amethyst .tg-liquid-lens {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(139, 92, 246, 0.26) 55%, rgba(192, 132, 252, 0.2) 100%);
+    box-shadow: 0 4px 14px -4px rgba(139, 92, 246, 0.46), inset 0 1.5px 1px rgba(255, 255, 255, 0.46), inset 0 -1.5px 3px rgba(196, 181, 253, 0.28);
+}
+body.app-theme-tg-rose .tg-liquid-lens {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(236, 72, 153, 0.24) 55%, rgba(244, 63, 94, 0.2) 100%);
+    box-shadow: 0 4px 14px -4px rgba(236, 72, 153, 0.46), inset 0 1.5px 1px rgba(255, 255, 255, 0.46), inset 0 -1.5px 3px rgba(244, 114, 182, 0.28);
+}
+body.app-theme-tg-amber .tg-liquid-lens {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(245, 158, 11, 0.24) 55%, rgba(234, 88, 12, 0.2) 100%);
+    box-shadow: 0 4px 14px -4px rgba(245, 158, 11, 0.44), inset 0 1.5px 1px rgba(255, 255, 255, 0.46), inset 0 -1.5px 3px rgba(251, 191, 36, 0.28);
+}
+body.app-theme-tg-day .tg-liquid-lens {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(241, 245, 249, 0.94) 100%);
+    border-color: rgba(255, 255, 255, 0.95);
+    box-shadow:
+        0 3px 12px -2px rgba(15, 23, 42, 0.16),
+        0 1px 3px rgba(15, 23, 42, 0.08),
+        inset 0 1px 0 #ffffff;
+}
+
+/* ۲. نوار تب‌های پایین سنجاقک (.tg-attach-tabs-bar) با لنز شیشه مایع iOS 26 */
+.tg-attach-tabs-bar {
+    position: relative !important;
+    padding: 8px 10px max(10px, env(safe-area-inset-bottom)) !important;
+    background: rgba(9, 14, 28, 0.96) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.09) !important;
+    touch-action: pan-y;
+    --lens-pad-y: 5px;
+    --lens-radius: 18px;
+}
+
+body.app-theme-tg-day .tg-attach-tabs-bar {
+    background: #f1f5f9 !important;
+    border-top-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+.tg-attach-tabs-bar .tg-liquid-lens {
+    top: 6px;
+    bottom: max(8px, env(safe-area-inset-bottom));
+    border-radius: 18px;
+}
+
+.tg-attach-tab {
+    position: relative !important;
+    z-index: 2 !important;
+    background: transparent !important;
+    padding: 5px 2px !important;
+    transition: color 0.24s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s cubic-bezier(0.26, 1.16, 0.34, 1) !important;
+}
+
+.tg-attach-tab.active {
+    color: #ffffff !important;
+}
+
+.tg-attach-tab.active .tg-attach-tab-dot {
+    transform: scale(1.06);
+    box-shadow: 0 4px 14px -2px rgba(0, 0, 0, 0.45);
+}
+
+body.app-theme-tg-day .tg-attach-tab.active {
+    color: #0284c7 !important;
+}
+
+/* ۳. کنترل‌های سگمنت‌شده در تنظیمات، سنجاقک، گروه، استوری و ایموجی با لنز شیشه مایع */
+.tg-font-pills.tg-liquid-group,
+.modal-tabs.tg-liquid-group,
+.picker-tabs.tg-liquid-group,
+.shared-media-tabs.tg-liquid-group,
+.tg-live-loc-bar.tg-liquid-group,
+.tg-map-controls-bar.tg-liquid-group,
+.image-ttl-pills.tg-liquid-group {
+    --lens-pad-y: 3px;
+    --lens-radius: 10px;
+}
+
+.tg-live-loc-bar.tg-liquid-group {
+    padding: 3px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    gap: 2px;
+    --lens-radius: 11px;
+}
+
+body.app-theme-tg-day .tg-live-loc-bar.tg-liquid-group {
+    background: #e2e8f0;
+    border-color: rgba(15, 23, 42, 0.08);
+}
+
+.tg-live-loc-bar.tg-liquid-group .tg-live-loc-pill,
+.tg-font-pills.tg-liquid-group .tg-font-pill,
+.modal-tabs.tg-liquid-group .modal-tab,
+.picker-tabs.tg-liquid-group .picker-tab,
+.shared-media-tabs.tg-liquid-group .shared-tab,
+.tg-map-controls-bar.tg-liquid-group .tg-map-ctrl-chip,
+.image-ttl-pills.tg-liquid-group .tg-font-pill {
+    position: relative !important;
+    z-index: 2 !important;
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+
+.tg-live-loc-bar.tg-liquid-group .tg-liquid-lens {
+    background: linear-gradient(180deg, rgba(52, 211, 153, 0.34) 0%, rgba(16, 185, 129, 0.24) 100%);
+    border-color: rgba(110, 231, 183, 0.5);
+    box-shadow: 0 4px 12px -4px rgba(16, 185, 129, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+body.app-theme-tg-day .tg-live-loc-bar.tg-liquid-group .tg-liquid-lens {
+    background: #ffffff;
+    border-color: rgba(16, 185, 129, 0.32);
+    box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.14);
+}
+
+.tg-wallpaper-pills.tg-liquid-group {
+    position: relative !important;
+    --lens-pad-y: 0px;
+    --lens-radius: 9px;
+}
+
+.tg-wallpaper-pills.tg-liquid-group .tg-font-pill {
+    position: relative !important;
+    z-index: 2 !important;
+}
+
+.tg-wallpaper-pills.tg-liquid-group .tg-font-pill.active {
+    background: transparent !important;
+    border-color: transparent !important;
+}
+
+/* ۴. معماری Pre-Composited GPU برای شیت سنجاقک (#tg-attach-sheet) — صفر لگ در باز و بسته شدن */
+#tg-attach-sheet {
+    display: flex !important;
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    animation: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: rgba(0, 0, 0, 0.58) !important;
+    will-change: opacity;
+    transition:
+        opacity 0.22s cubic-bezier(0.32, 0.72, 0, 1),
+        visibility 0s linear 0s !important;
+}
+
+body.app-theme-tg-day #tg-attach-sheet {
+    background: rgba(15, 23, 42, 0.36) !important;
+}
+
+#tg-attach-sheet.hidden {
+    display: flex !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transition:
+        opacity 0.2s cubic-bezier(0.32, 0.72, 0, 1),
+        visibility 0s linear 0.2s !important;
+}
+
+#tg-attach-sheet.is-closing {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    animation: none !important;
+    transition:
+        opacity 0.2s cubic-bezier(0.32, 0.72, 0, 1),
+        visibility 0s linear 0.2s !important;
+}
+
+#tg-attach-sheet .tg-attach-sheet-box {
+    animation: none !important;
+    contain: layout style paint;
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+    transition:
+        transform 0.3s cubic-bezier(0.32, 0.72, 0, 1),
+        opacity 0.22s cubic-bezier(0.32, 0.72, 0, 1) !important;
+}
+
+#tg-attach-sheet.hidden .tg-attach-sheet-box,
+#tg-attach-sheet.is-closing .tg-attach-sheet-box {
+    animation: none !important;
+    transform: translate3d(0, 22px, 0) scale(0.96) !important;
+    opacity: 0 !important;
+}
+
+@media (max-width: 768px) {
+    #tg-attach-sheet .tg-attach-sheet-box {
+        transform: translate3d(0, 0, 0);
+        opacity: 1 !important;
+        transition: transform 0.32s cubic-bezier(0.32, 0.72, 0, 1) !important;
+    }
+
+    #tg-attach-sheet.hidden .tg-attach-sheet-box,
+    #tg-attach-sheet.is-closing .tg-attach-sheet-box {
+        transform: translate3d(0, 100%, 0) !important;
+        opacity: 1 !important;
+        transition: transform 0.24s cubic-bezier(0.32, 0.72, 0, 1) !important;
+    }
+}
+
+#tg-attach-sheet.sheet-overlay-dragging,
+#tg-attach-sheet .tg-attach-sheet-box.sheet-dragging {
+    transition: none !important;
+}
+
+#tg-attach-sheet.sheet-overlay-settling {
+    transition: opacity 0.24s cubic-bezier(0.32, 0.72, 0, 1) !important;
+}
+
+#tg-attach-sheet .tg-attach-sheet-box.sheet-settling {
+    transition: transform 0.24s cubic-bezier(0.32, 0.72, 0, 1) !important;
+}
+
+/* ۵. بهینه‌سازی دوربین تمام‌صفحه سنجاقک + انیمیشن چرخش بدون لگ */
+#tg-fscam-video {
+    transition: opacity 0.18s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#tg-fscam-video.is-switching-cam {
+    opacity: 0.35;
+}
+
+.tg-fscam-shutter-btn {
+    touch-action: none !important;
+    user-select: none !important;
+    -webkit-user-select: none !important;
+}
+
+/* ۶. توقف انیمیشن‌های پس‌زمینه وقتی هر شیت یا مودال باز است (حداکثر نرمی در کل اپ) */
+body.nova-sheet-open .chat-main::before,
+body.nova-sheet-open .bg-orb,
+body.nova-sheet-open .tg-live-dot {
+    animation-play-state: paused !important;
+}
+
+/* ۷. بهینه‌سازی رندر لیست چت طولانی */
+@media (max-width: 768px) {
+    .chat-list:not(.stories-flip-moving) .chat-item {
+        contain: layout style;
+    }
+}

@@ -2523,6 +2523,11 @@ function popOverlayHistoryIfManual(instant = false) {
     }
 }
 
+function syncSheetOpenBodyClass() {
+    const anyOpen = Boolean(document.querySelector('.modal-overlay:not(.hidden):not(.is-closing)'));
+    document.body.classList.toggle('nova-sheet-open', anyOpen);
+}
+
 function openAnimatedModal(el) {
     if (!el) return;
     const prevTimer = modalCloseTimers.get(el);
@@ -2539,13 +2544,18 @@ function openAnimatedModal(el) {
     }
     const isFastIosSheet = el.id === 'settings-modal' || el.id === 'tg-attach-sheet';
     const isSilkySheet = el.id === 'story-create-modal' || el.id === 'my-profile-view-modal';
-    const openMs = isFastIosSheet ? 320 : (isSilkySheet ? 420 : 320);
+    const openMs = isFastIosSheet ? 320 : (isSilkySheet ? 400 : 300);
     markAppAnimating(openMs);
     el.classList.remove('hidden');
+    syncSheetOpenBodyClass();
+    if (typeof syncLiquidGlassGroupsIn === 'function') {
+        requestAnimationFrame(() => syncLiquidGlassGroupsIn(el, false));
+    }
 }
 
 function closeAnimatedModal(el, instant = false, onDone = null) {
     if (!el || el.classList.contains('hidden')) {
+        syncSheetOpenBodyClass();
         if (onDone) onDone();
         return;
     }
@@ -2557,18 +2567,20 @@ function closeAnimatedModal(el, instant = false, onDone = null) {
     if (instant) {
         el.classList.remove('is-closing');
         el.classList.add('hidden');
+        syncSheetOpenBodyClass();
         if (onDone) onDone();
         return;
     }
     const isFastIosSheet = el.id === 'settings-modal' || el.id === 'tg-attach-sheet';
     const isSilkySheet = el.id === 'story-create-modal' || el.id === 'my-profile-view-modal';
-    const closeMs = isFastIosSheet ? 240 : (isSilkySheet ? 440 : 280);
-    markAppAnimating(closeMs + 40);
+    const closeMs = isFastIosSheet ? 240 : (isSilkySheet ? 380 : 260);
+    markAppAnimating(closeMs + 30);
     el.classList.add('is-closing');
     const timer = setTimeout(() => {
         el.classList.add('hidden');
         el.classList.remove('is-closing');
         modalCloseTimers.delete(el);
+        syncSheetOpenBodyClass();
         if (onDone) onDone();
     }, closeMs);
     modalCloseTimers.set(el, timer);
@@ -7142,7 +7154,27 @@ function createContactChatListItem(user) {
     return item;
 }
 
-function renderUsersList(filterText = '') {
+let renderUsersListRafId = null;
+let renderUsersListPendingFilter = '';
+
+function renderUsersList(filterText = '', immediate = false) {
+    renderUsersListPendingFilter = filterText;
+    if (immediate) {
+        if (renderUsersListRafId) {
+            cancelAnimationFrame(renderUsersListRafId);
+            renderUsersListRafId = null;
+        }
+        renderUsersListImmediate(renderUsersListPendingFilter);
+        return;
+    }
+    if (renderUsersListRafId) return;
+    renderUsersListRafId = requestAnimationFrame(() => {
+        renderUsersListRafId = null;
+        renderUsersListImmediate(renderUsersListPendingFilter);
+    });
+}
+
+function renderUsersListImmediate(filterText = '') {
     if (!currentUser) return;
     chatListEl.textContent = '';
 
@@ -9416,11 +9448,7 @@ window.confirmSendPreviewImage = async function (event) {
             payload.replyTo = replyData;
         }
 
-        const pushedRef = await fb.push(fb.ref(db, `messages/${roomAtSend}`), payload);
-        if (isLiveShare && pushedRef?.key) {
-            startLiveLocationWatcher(roomAtSend, pushedRef.key, rawLabel, layerPart, liveUntil);
-            selectLocationShareDuration(0);
-        }
+        await fb.push(fb.ref(db, `messages/${roomAtSend}`), payload);
         const previewText = imagePreviewTtlSeconds > 0
             ? t('selfDestructPreview')
             : (imagePreviewSpoilerMode
@@ -10822,28 +10850,47 @@ window.toggleSettingsBlockedList = function () {
     listEl.classList.toggle('hidden');
 };
 
-function renderSettingsModalData() {
+function renderSettingsModalData(lightMode = false) {
     if (!currentUser) return;
     const avatarEl = document.getElementById('settings-avatar');
     const nameEl = document.getElementById('settings-displayname');
     const userEl = document.getElementById('settings-username');
     const bioEl = document.getElementById('settings-bio');
 
-    applyAvatarToElement(avatarEl, currentUser);
-    if (nameEl) nameEl.textContent = getUserDisplayLabel(currentUser);
-    if (userEl) userEl.textContent = `@${currentUser.username}`;
+    if (avatarEl) {
+        const sig = `${currentUser.avatar ? currentUser.avatar.length : 0}|${currentUser.avatarColor || ''}|${currentUser.displayName || ''}|${currentUser.username || ''}`;
+        if (avatarEl.dataset.sig !== sig) {
+            avatarEl.dataset.sig = sig;
+            applyAvatarToElement(avatarEl, currentUser);
+        }
+    }
+
+    const displayLabel = getUserDisplayLabel(currentUser);
+    if (nameEl && nameEl.textContent !== displayLabel) nameEl.textContent = displayLabel;
+    const unameLabel = `@${currentUser.username}`;
+    if (userEl && userEl.textContent !== unameLabel) userEl.textContent = unameLabel;
     if (bioEl) {
         const bioText = typeof currentUser.bio === 'string' ? currentUser.bio.trim() : '';
-        bioEl.textContent = bioText || t('noBio');
+        const nextBio = bioText || t('noBio');
+        if (bioEl.textContent !== nextBio) bioEl.textContent = nextBio;
         bioEl.style.opacity = bioText ? '1' : '0.6';
     }
 
-    applySavedAppearanceSettings();
+    const countEl = document.getElementById('settings-blocked-count');
+    if (countEl) {
+        const blockedCount = Object.keys(blockedUsersMap || {}).filter((uid) => blockedUsersMap[uid] === true).length;
+        countEl.textContent = `${formatNum(blockedCount)}${t('userCountSuffix')}`;
+    }
+
     updateSettingsPushStatus();
     updateSettingsPasscodeStatus();
-    applySavedWallpaper();
     updateSoundHapticSwitchesUI();
-    renderSettingsBlockedList();
+    if (typeof updateSettingsFoldersSummary === 'function') updateSettingsFoldersSummary();
+
+    if (!lightMode) {
+        applySavedAppearanceSettings();
+        applySavedWallpaper();
+    }
 }
 
 window.openSettingsModal = function () {
@@ -10852,12 +10899,12 @@ window.openSettingsModal = function () {
     if (blockedListEl) blockedListEl.classList.add('hidden');
     settingsModalEl.classList.remove('settings-under-submodal');
     const wasHidden = settingsModalEl.classList.contains('hidden');
-    renderSettingsModalData();
-    if (typeof updateSettingsFoldersSummary === 'function') updateSettingsFoldersSummary();
-    requestAnimationFrame(() => {
-        if (!currentUser || !settingsModalEl) return;
-        openAnimatedModal(settingsModalEl);
-    });
+
+    // به‌روزرسانی فوق‌سبک بدون دست زدن به classList کل صفحه (صفر Reflow / صفر لگ)
+    renderSettingsModalData(true);
+
+    // باز شدن فوری روی لایه Pre-Composited GPU
+    openAnimatedModal(settingsModalEl);
     if (wasHidden) pushOverlayHistory('settings');
 };
 
@@ -18787,8 +18834,11 @@ function renderHdMapGrid(container, lat, lng, zoom = 16, layer = 'm', visualScal
 
 // ==================== دوربین زنده تلگرامی (کاشی داخل شیت + دوربین تمام‌صفحه عکس/فیلم) ====================
 let attachCamStream = null;
+let attachCamStreamFacing = null;
 let attachCamFacing = 'environment';
 let attachCamHasAudio = false;
+let attachCamMicStream = null;
+let attachCamFlipping = false;
 let attachCamRecorder = null;
 let attachCamChunks = [];
 let attachCamRecTimer = null;
@@ -18800,20 +18850,35 @@ let attachCamSessionToken = 0;
 const ATTACH_CAM_MAX_VIDEO_SEC = 15;
 const ATTACH_CAM_RING_CIRC = 2 * Math.PI * 40;
 
+function stopAttachCamMicStream() {
+    if (attachCamMicStream) {
+        attachCamMicStream.getTracks().forEach((tr) => {
+            try { tr.stop(); } catch (_) {}
+        });
+        attachCamMicStream = null;
+    }
+}
+
 function stopAttachCameraStream() {
     attachCamSessionToken += 1;
+    attachCamFlipping = false;
     clearAttachCamTimers();
     if (attachCamRecorder && attachCamRecorder.state !== 'inactive') {
-        try { attachCamRecorder.stop(); } catch (_) {}
+        try {
+            attachCamRecorder.onstop = null;
+            attachCamRecorder.stop();
+        } catch (_) {}
     }
     attachCamRecorder = null;
     attachCamChunks = [];
+    stopAttachCamMicStream();
     if (attachCamStream) {
         attachCamStream.getTracks().forEach((tr) => {
             try { tr.stop(); } catch (_) {}
         });
         attachCamStream = null;
     }
+    attachCamStreamFacing = null;
     attachCamHasAudio = false;
     const tileVid = document.getElementById('tg-cam-tile-video');
     if (tileVid) tileVid.srcObject = null;
@@ -18834,49 +18899,52 @@ function clearAttachCamTimers() {
     attachCamPointerDown = false;
 }
 
-async function startAttachLiveCamera(needAudio = false) {
+async function startAttachLiveCamera(needAudio = false, forceRestart = false) {
     if (!navigator.mediaDevices?.getUserMedia) return null;
-    if (attachCamStream && (!needAudio || attachCamHasAudio)) {
+
+    // فقط زمانی استریم قبلی را نگه دار که هم فعال باشد، هم جهت دوربین (جلو/عقب) یکسان باشد
+    if (
+        !forceRestart &&
+        attachCamStream &&
+        attachCamStream.active &&
+        attachCamStreamFacing === attachCamFacing &&
+        (!needAudio || attachCamHasAudio)
+    ) {
         attachStreamToVisibleCameraViews();
         return attachCamStream;
     }
 
     const token = ++attachCamSessionToken;
+    const desiredFacing = attachCamFacing;
+
+    // در اندروید WebView باید قبل از درخواست دوربین جدید، ترک‌های قبلی حتماً آزاد شوند
     if (attachCamStream) {
         attachCamStream.getTracks().forEach((tr) => { try { tr.stop(); } catch (_) {} });
         attachCamStream = null;
+        attachCamStreamFacing = null;
+        attachCamHasAudio = false;
     }
-
-    const videoConstraint = {
-        facingMode: { ideal: attachCamFacing },
-        width: { ideal: 1280 },
-        height: { ideal: 720 }
-    };
 
     let stream = null;
-    try {
-        stream = await navigator.mediaDevices.getUserMedia({
-            video: videoConstraint,
-            audio: needAudio
-        });
-    } catch (_) {
-        try {
-            stream = await navigator.mediaDevices.getUserMedia({
-                video: true,
-                audio: needAudio
-            });
-        } catch (err2) {
-            if (needAudio) {
-                try {
-                    stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
-                } catch (_) {
-                    return null;
-                }
-            } else {
-                return null;
-            }
-        }
+    const constraintAttempts = [
+        { video: { facingMode: { exact: desiredFacing }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: needAudio },
+        { video: { facingMode: { ideal: desiredFacing }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: needAudio },
+        { video: { facingMode: desiredFacing }, audio: needAudio },
+        { video: true, audio: needAudio }
+    ];
+    if (needAudio) {
+        constraintAttempts.push({ video: { facingMode: { ideal: desiredFacing } }, audio: false });
+        constraintAttempts.push({ video: true, audio: false });
     }
+
+    for (const constraints of constraintAttempts) {
+        try {
+            stream = await navigator.mediaDevices.getUserMedia(constraints);
+            if (stream) break;
+        } catch (_) {}
+    }
+
+    if (!stream) return null;
 
     if (token !== attachCamSessionToken || (!isAttachMenuOpen() && !isFullscreenAttachCameraOpen())) {
         stream.getTracks().forEach((tr) => { try { tr.stop(); } catch (_) {} });
@@ -18884,13 +18952,14 @@ async function startAttachLiveCamera(needAudio = false) {
     }
 
     attachCamStream = stream;
+    attachCamStreamFacing = desiredFacing;
     attachCamHasAudio = stream.getAudioTracks().length > 0;
     attachStreamToVisibleCameraViews();
     return stream;
 }
 
 function attachStreamToVisibleCameraViews() {
-    if (!attachCamStream) return;
+    if (!attachCamStream || !attachCamStream.active) return;
     const isMirror = attachCamFacing === 'user';
 
     const tileVid = document.getElementById('tg-cam-tile-video');
@@ -18912,7 +18981,7 @@ function attachStreamToVisibleCameraViews() {
 
 function isFullscreenAttachCameraOpen() {
     const fs = document.getElementById('tg-fullscreen-camera');
-    return Boolean(fs && !fs.classList.contains('hidden'));
+    return Boolean(fs && !fs.classList.contains('hidden') && !fs.classList.contains('is-closing'));
 }
 
 let fsCamCloseTimer = null;
@@ -18930,18 +18999,15 @@ window.openFullscreenAttachCamera = async function () {
     resetFullscreenCameraShutterUI();
     initFullscreenShutterListeners();
 
-    // اگر استریم زنده از قبل روی کاشی کمرا روشن است، همان لحظه بدون لگ وصل کن
-    if (attachCamStream && attachCamStream.active) {
-        fs.classList.remove('hidden');
-        attachStreamToVisibleCameraViews();
-        if (wasHidden) pushOverlayHistory('fs-camera');
-        return;
-    }
-
     fs.classList.remove('hidden');
     if (wasHidden) pushOverlayHistory('fs-camera');
 
-    const stream = await startAttachLiveCamera(false);
+    if (attachCamStream && attachCamStream.active && attachCamStreamFacing === attachCamFacing) {
+        attachStreamToVisibleCameraViews();
+        return;
+    }
+
+    const stream = await startAttachLiveCamera(false, false);
     if (!stream) {
         showChatNotice(t('cameraUnavailableNotice'));
         closeFullscreenAttachCamera(true);
@@ -18961,6 +19027,7 @@ window.closeFullscreenAttachCamera = function (instant = false, keepStreamForShe
     }
     attachCamRecorder = null;
     attachCamChunks = [];
+    stopAttachCamMicStream();
     resetFullscreenCameraShutterUI();
 
     if (!fs) return;
@@ -18996,12 +19063,31 @@ window.closeFullscreenAttachCamera = function (instant = false, keepStreamForShe
 };
 
 window.flipAttachCamera = async function () {
-    if (attachCamHoldingVideo) return;
+    if (attachCamHoldingVideo || attachCamFlipping) return;
+    attachCamFlipping = true;
+    const prevFacing = attachCamFacing;
     attachCamFacing = attachCamFacing === 'environment' ? 'user' : 'environment';
+
     const flipBtn = document.getElementById('tg-fscam-flip-btn');
+    const fsVid = document.getElementById('tg-fscam-video');
     if (flipBtn) flipBtn.classList.toggle('is-flipped');
+    if (fsVid) fsVid.classList.add('is-switching-cam');
     triggerHaptic(10);
-    await startAttachLiveCamera(attachCamHasAudio);
+
+    try {
+        const stream = await startAttachLiveCamera(false, true);
+        if (!stream) {
+            // اگر دوربین دوم وجود نداشت، به دوربین قبلی برگرد
+            attachCamFacing = prevFacing;
+            await startAttachLiveCamera(false, true);
+            showChatNotice(t('videoNoteNoSecondCam'), true, 2200);
+        }
+    } finally {
+        attachCamFlipping = false;
+        if (fsVid) {
+            requestAnimationFrame(() => fsVid.classList.remove('is-switching-cam'));
+        }
+    }
 };
 
 function resetFullscreenCameraShutterUI() {
@@ -19061,19 +19147,13 @@ function captureFullscreenCameraPhoto() {
         closeFullscreenAttachCamera(true, false);
         closeAttachSheet(true);
         openImagePreviewModal(dataUrl);
-    }, 150);
+    }, 140);
 }
 
 async function startFullscreenCameraVideoRecord() {
-    if (!isFullscreenAttachCameraOpen()) return;
+    if (!isFullscreenAttachCameraOpen() || !attachCamStream || !attachCamStream.active) return;
     attachCamHoldingVideo = true;
     triggerHaptic(20);
-
-    // اطمینان از فعال بودن صدا برای ضبط فیلم
-    if (!attachCamHasAudio) {
-        await startAttachLiveCamera(true);
-    }
-    if (!attachCamStream || !attachCamHoldingVideo || !isFullscreenAttachCameraOpen()) return;
 
     const btn = document.getElementById('tg-fscam-shutter-btn');
     const timerBox = document.getElementById('tg-fscam-timer');
@@ -19086,18 +19166,42 @@ async function startFullscreenCameraVideoRecord() {
     if (hint) hint.classList.add('hidden');
     if (timerText) timerText.textContent = '00:00';
 
+    // گرفتن میکروفون به‌صورت جداگانه بدون ریستارت کردن استریم دوربین (صفر فلش سیاه!)
+    stopAttachCamMicStream();
+    let audioTracks = attachCamStream.getAudioTracks();
+    if (audioTracks.length === 0) {
+        try {
+            attachCamMicStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            audioTracks = attachCamMicStream.getAudioTracks();
+        } catch (_) {
+            audioTracks = [];
+        }
+    }
+
+    if (!attachCamHoldingVideo || !isFullscreenAttachCameraOpen() || !attachCamStream || !attachCamStream.active) {
+        stopAttachCamMicStream();
+        resetFullscreenCameraShutterUI();
+        return;
+    }
+
+    const recordStream = new MediaStream([
+        ...attachCamStream.getVideoTracks(),
+        ...audioTracks
+    ]);
+
     attachCamChunks = [];
     const mime = getSupportedVideoNoteMimeType();
     try {
         const opts = mime
-            ? { mimeType: mime, videoBitsPerSecond: 300000, audioBitsPerSecond: 48000 }
-            : { videoBitsPerSecond: 300000, audioBitsPerSecond: 48000 };
-        attachCamRecorder = new MediaRecorder(attachCamStream, opts);
+            ? { mimeType: mime, videoBitsPerSecond: 320000, audioBitsPerSecond: 48000 }
+            : { videoBitsPerSecond: 320000, audioBitsPerSecond: 48000 };
+        attachCamRecorder = new MediaRecorder(recordStream, opts);
     } catch (_) {
         try {
-            attachCamRecorder = new MediaRecorder(attachCamStream);
+            attachCamRecorder = new MediaRecorder(recordStream);
         } catch (err) {
             console.error('Camera video recorder error:', err);
+            stopAttachCamMicStream();
             attachCamHoldingVideo = false;
             resetFullscreenCameraShutterUI();
             return;
@@ -19115,6 +19219,7 @@ async function startFullscreenCameraVideoRecord() {
         const recMime = (attachCamRecorder?.mimeType || mime || 'video/webm').split(';')[0];
         attachCamRecorder = null;
         attachCamChunks = [];
+        stopAttachCamMicStream();
         clearAttachCamTimers();
         resetFullscreenCameraShutterUI();
 
@@ -19149,6 +19254,9 @@ function stopFullscreenCameraVideoRecord() {
     attachCamHoldingVideo = false;
     if (attachCamRecorder && attachCamRecorder.state !== 'inactive') {
         try { attachCamRecorder.stop(); } catch (_) {}
+    } else {
+        stopAttachCamMicStream();
+        resetFullscreenCameraShutterUI();
     }
 }
 
@@ -19162,6 +19270,7 @@ function initFullscreenShutterListeners() {
     btn.addEventListener('pointerdown', (e) => {
         e.preventDefault();
         if (e.pointerType === 'mouse' && e.button !== 0) return;
+        try { btn.setPointerCapture(e.pointerId); } catch (_) {}
         attachCamPointerDown = true;
         attachCamHoldingVideo = false;
         if (attachCamHoldTimer) clearTimeout(attachCamHoldTimer);
@@ -19169,12 +19278,13 @@ function initFullscreenShutterListeners() {
             attachCamHoldTimer = null;
             if (!attachCamPointerDown) return;
             startFullscreenCameraVideoRecord();
-        }, 250);
+        }, 260);
     });
 
     const onRelease = (e) => {
         if (!attachCamPointerDown) return;
         e.preventDefault();
+        try { btn.releasePointerCapture(e.pointerId); } catch (_) {}
         attachCamPointerDown = false;
         if (attachCamHoldTimer) {
             clearTimeout(attachCamHoldTimer);
@@ -19502,6 +19612,11 @@ window.toggleAttachMenu = function () {
 window.switchAttachTab = function (tab, deferHeavy = false) {
     const valid = ['gallery', 'file', 'location', 'music', 'contact'];
     const nextTab = valid.includes(tab) ? tab : 'gallery';
+    const prevTab = activeAttachTab;
+    const prevIdx = Math.max(0, valid.indexOf(prevTab));
+    const nextIdx = Math.max(0, valid.indexOf(nextTab));
+    const tabChanged = !deferHeavy && prevTab !== nextTab;
+    const slideDir = nextIdx >= prevIdx ? 1 : -1;
     activeAttachTab = nextTab;
 
     if (nextTab !== 'music') stopAttachMusicPreview();
@@ -19535,6 +19650,19 @@ window.switchAttachTab = function (tab, deferHeavy = false) {
         btn.classList.toggle('active', active);
         btn.setAttribute('aria-selected', String(active));
     });
+
+    const tabsBarEl = document.querySelector('.tg-attach-tabs-bar');
+    if (tabsBarEl && typeof updateLiquidGlassLensForGroup === 'function') {
+        updateLiquidGlassLensForGroup(tabsBarEl, !deferHeavy);
+    }
+
+    if (tabChanged) {
+        const activePanel = document.getElementById(`attach-panel-${nextTab}`);
+        if (activePanel && typeof animateDirectionalPanelSwitch === 'function') {
+            animateDirectionalPanelSwitch(activePanel, slideDir);
+        }
+        if (typeof triggerHaptic === 'function') triggerHaptic(8);
+    }
 
     const runDeferred = (fn) => {
         if (deferHeavy) {
@@ -19650,23 +19778,29 @@ window.handleGalleryMediaImport = async function (event) {
 function renderAttachGalleryGrid() {
     const grid = document.getElementById('tg-gallery-grid');
     if (!grid) return;
-    grid.textContent = '';
 
-    // کاشی ۱ دقیقاً مثل تلگرام: پیش‌نمایش زنده دوربین (با یک کلیک تمام‌صفحه می‌شود)
-    const camTile = document.createElement('button');
-    camTile.type = 'button';
-    camTile.className = 'tg-gallery-tile tg-camera-live-tile';
-    camTile.setAttribute('aria-label', 'Camera');
+    // حفظ کاشی دوربین زنده موجود برای جلوگیری از چشمک سیاه و ریستارت ویدیو
+    let camTile = grid.querySelector('.tg-camera-live-tile');
+    if (!camTile) {
+        camTile = document.createElement('button');
+        camTile.type = 'button';
+        camTile.className = 'tg-gallery-tile tg-camera-live-tile';
+        camTile.setAttribute('aria-label', 'Camera');
 
-    const camVid = document.createElement('video');
-    camVid.id = 'tg-cam-tile-video';
-    camVid.className = 'tg-cam-tile-video';
-    camVid.autoplay = true;
-    camVid.muted = true;
-    camVid.playsInline = true;
+        const camVid = document.createElement('video');
+        camVid.id = 'tg-cam-tile-video';
+        camVid.className = 'tg-cam-tile-video';
+        camVid.autoplay = true;
+        camVid.muted = true;
+        camVid.playsInline = true;
 
-    camTile.append(camVid);
-    camTile.addEventListener('click', () => openFullscreenAttachCamera());
+        camTile.append(camVid);
+        camTile.addEventListener('click', () => openFullscreenAttachCamera());
+    }
+
+    while (grid.firstChild) {
+        grid.removeChild(grid.firstChild);
+    }
     grid.appendChild(camTile);
 
     const nativePlugin = getNativeMediaPlugin();
@@ -21217,7 +21351,11 @@ window.confirmSendLocation = async function (event) {
         };
         if (replyData) payload.replyTo = replyData;
 
-        await fb.push(fb.ref(db, `messages/${roomAtSend}`), payload);
+        const pushedRef = await fb.push(fb.ref(db, `messages/${roomAtSend}`), payload);
+        if (isLiveShare && pushedRef?.key) {
+            startLiveLocationWatcher(roomAtSend, pushedRef.key, rawLabel, layerPart, liveUntil);
+            selectLocationShareDuration(0);
+        }
         playChatSound('send');
         const previewText = rawLabel ? `${t('locationLabel')}: ${rawLabel}` : t('locationLabel');
         if (isPrivateRoom(roomAtSend) && targetAtSend) {
@@ -21323,6 +21461,196 @@ function doesContactMatchFolder(user, folder) {
     return false;
 }
 
+let folderPillGlideTimer = null;
+let folderBarScrubWired = false;
+let folderBarSig = '';
+
+function getFolderOrderedIds() {
+    return ['all', ...chatFoldersList.map((f) => f.id)];
+}
+
+function positionFolderGlassPill(bar, targetTab, animate = true) {
+    if (!bar || !targetTab) return;
+    const pill = bar.querySelector('.tg-folder-glass-pill');
+    if (!pill) return;
+
+    const left = targetTab.offsetLeft;
+    const width = targetTab.offsetWidth;
+    if (width <= 0) return;
+
+    if (!animate) {
+        pill.classList.add('no-anim');
+        pill.style.width = `${width}px`;
+        pill.style.transform = `translate3d(${left}px, 0, 0)`;
+        void pill.offsetWidth;
+        pill.classList.remove('no-anim');
+    } else {
+        pill.classList.add('is-gliding');
+        pill.style.width = `${width}px`;
+        pill.style.transform = `translate3d(${left}px, 0, 0)`;
+        if (folderPillGlideTimer) clearTimeout(folderPillGlideTimer);
+        folderPillGlideTimer = setTimeout(() => {
+            folderPillGlideTimer = null;
+            pill.classList.remove('is-gliding');
+        }, 380);
+    }
+
+    // اسکرول نرم تب فعال به وسط نوار اگر تعداد پوشه‌ها زیاد بود
+    if (bar.scrollWidth > bar.clientWidth + 4) {
+        const targetScroll = Math.max(0, left - (bar.clientWidth - width) / 2);
+        try {
+            bar.scrollTo({ left: targetScroll, behavior: animate ? 'smooth' : 'auto' });
+        } catch (_) {
+            bar.scrollLeft = targetScroll;
+        }
+    }
+}
+
+function animateChatListFolderSwitch(direction) {
+    if (!chatListEl || typeof chatListEl.animate !== 'function') return;
+    // در فارسی (RTL) پوشه بعدی سمت چپ است، در انگلیسی (LTR) سمت راست
+    const shiftX = (isEnglish() ? 1 : -1) * direction * 26;
+    if (chatListEl._folderAnim) {
+        try { chatListEl._folderAnim.cancel(); } catch (_) {}
+    }
+    chatListEl._folderAnim = chatListEl.animate(
+        [
+            { opacity: 0.28, transform: `translate3d(${shiftX}px, 0, 0)` },
+            { opacity: 1, transform: 'translate3d(0, 0, 0)' }
+        ],
+        {
+            duration: 280,
+            easing: 'cubic-bezier(0.22, 1, 0.36, 1)'
+        }
+    );
+    chatListEl._folderAnim.onfinish = () => { chatListEl._folderAnim = null; };
+    chatListEl._folderAnim.oncancel = () => { chatListEl._folderAnim = null; };
+}
+
+function selectChatFolderWithAnimation(newFolderId) {
+    if (activeChatFolderId === newFolderId) return;
+    const ids = getFolderOrderedIds();
+    const oldIdx = Math.max(0, ids.indexOf(activeChatFolderId));
+    const newIdx = Math.max(0, ids.indexOf(newFolderId));
+    const dir = newIdx >= oldIdx ? 1 : -1;
+
+    activeChatFolderId = newFolderId;
+    if (typeof triggerHaptic === 'function') triggerHaptic(10);
+
+    const bar = document.getElementById('tg-folders-bar');
+    if (bar) {
+        let activeTabEl = null;
+        bar.querySelectorAll('.tg-folder-tab[data-folder-id]').forEach((btn) => {
+            const isAct = btn.dataset.folderId === newFolderId;
+            btn.classList.toggle('active', isAct);
+            btn.setAttribute('aria-selected', String(isAct));
+            if (isAct) activeTabEl = btn;
+        });
+        if (activeTabEl) positionFolderGlassPill(bar, activeTabEl, true);
+    }
+
+    renderUsersList(searchChatInput?.value || '');
+    animateChatListFolderSwitch(dir);
+}
+
+function wireFolderBarLiquidScrub(bar) {
+    if (!bar || folderBarScrubWired) return;
+    folderBarScrubWired = true;
+
+    let scrubbing = false;
+    let startX = 0;
+    let didScrub = false;
+    let hoveredTab = null;
+
+    const findTabAtClientX = (clientX) => {
+        const tabs = Array.from(bar.querySelectorAll('.tg-folder-tab[data-folder-id]'));
+        if (tabs.length === 0) return null;
+        let closest = tabs[0];
+        let minDist = Infinity;
+        tabs.forEach((btn) => {
+            const r = btn.getBoundingClientRect();
+            const center = r.left + r.width / 2;
+            const d = Math.abs(clientX - center);
+            if (d < minDist) {
+                minDist = d;
+                closest = btn;
+            }
+        });
+        return closest;
+    };
+
+    bar.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        const pill = bar.querySelector('.tg-folder-glass-pill');
+        if (!pill) return;
+        scrubbing = true;
+        didScrub = false;
+        startX = e.clientX;
+        hoveredTab = null;
+    });
+
+    bar.addEventListener('pointermove', (e) => {
+        if (!scrubbing) return;
+        const dx = Math.abs(e.clientX - startX);
+        if (!didScrub && dx < 10) return;
+
+        // اگر نوار اسکرول افقی دارد، فقط وقتی حرکت عمدی روی قرص است اسکرول را قفل نکن مگر از تب رد شود
+        didScrub = true;
+        const pill = bar.querySelector('.tg-folder-glass-pill');
+        const tab = findTabAtClientX(e.clientX);
+        if (!pill || !tab) return;
+
+        pill.classList.add('is-scrubbing');
+        const barRect = bar.getBoundingClientRect();
+        const pillW = tab.offsetWidth;
+        const rawLeft = (e.clientX - barRect.left) + bar.scrollLeft - pillW / 2;
+        const minL = 4;
+        const maxL = Math.max(minL, bar.scrollWidth - pillW - 4);
+        const clampedLeft = Math.max(minL, Math.min(maxL, rawLeft));
+
+        pill.style.width = `${pillW}px`;
+        pill.style.transform = `translate3d(${clampedLeft.toFixed(1)}px, 0, 0)`;
+
+        if (hoveredTab !== tab) {
+            hoveredTab = tab;
+            if (typeof triggerHaptic === 'function') triggerHaptic(6);
+            bar.querySelectorAll('.tg-folder-tab[data-folder-id]').forEach((b) => {
+                b.classList.toggle('active', b === tab);
+            });
+        }
+    });
+
+    const finishScrub = () => {
+        if (!scrubbing) return;
+        scrubbing = false;
+        const pill = bar.querySelector('.tg-folder-glass-pill');
+        if (pill) pill.classList.remove('is-scrubbing');
+
+        if (didScrub && hoveredTab) {
+            const targetId = hoveredTab.dataset.folderId;
+            if (targetId && targetId !== activeChatFolderId) {
+                selectChatFolderWithAnimation(targetId);
+            } else {
+                const act = bar.querySelector('.tg-folder-tab.active');
+                if (act) positionFolderGlassPill(bar, act, true);
+            }
+        }
+        didScrub = false;
+        hoveredTab = null;
+    };
+
+    bar.addEventListener('pointerup', finishScrub);
+    bar.addEventListener('pointercancel', finishScrub);
+
+    window.addEventListener('resize', () => {
+        const b = document.getElementById('tg-folders-bar');
+        const act = b?.querySelector('.tg-folder-tab.active');
+        if (b && act && !b.classList.contains('hidden')) {
+            positionFolderGlassPill(b, act, false);
+        }
+    });
+}
+
 function renderChatFoldersBar(allGroups = [], allContacts = []) {
     const bar = document.getElementById('tg-folders-bar');
     if (!bar) return;
@@ -21330,9 +21658,12 @@ function renderChatFoldersBar(allGroups = [], allContacts = []) {
     if (!currentUser || chatFoldersList.length === 0) {
         bar.classList.add('hidden');
         bar.textContent = '';
+        folderBarSig = '';
         activeChatFolderId = 'all';
         return;
     }
+
+    wireFolderBarLiquidScrub(bar);
 
     if (activeChatFolderId !== 'all' && !chatFoldersList.some((f) => f.id === activeChatFolderId)) {
         activeChatFolderId = 'all';
@@ -21341,45 +21672,75 @@ function renderChatFoldersBar(allGroups = [], allContacts = []) {
     const nonArchContacts = allContacts.filter((u) => !isChatArchived(getPrivateRoomId(currentUser.uid, u.uid)));
     const totalUnread = nonArchContacts.reduce((acc, u) => acc + (!blockedUsersMap[u.uid] ? (Number(u.unreadCount) || 0) : 0), 0);
 
-    const frag = document.createDocumentFragment();
+    const tabsSpec = [
+        { id: 'all', icon: '', label: t('allChatsTab'), unread: totalUnread },
+        ...chatFoldersList.map((folder) => {
+            const unreadInFolder = nonArchContacts
+                .filter((u) => doesContactMatchFolder(u, folder) && !blockedUsersMap[u.uid])
+                .reduce((acc, u) => acc + (Number(u.unreadCount) || 0), 0);
+            return { id: folder.id, icon: folder.icon || '📁', label: folder.name, unread: unreadInFolder };
+        })
+    ];
 
-    const makeTab = (id, icon, label, unreadCount) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = `tg-folder-tab${activeChatFolderId === id ? ' active' : ''}`;
-        btn.setAttribute('role', 'tab');
-        btn.setAttribute('aria-selected', String(activeChatFolderId === id));
-        btn.addEventListener('click', () => {
-            if (activeChatFolderId === id) return;
-            activeChatFolderId = id;
-            if (typeof triggerHaptic === 'function') triggerHaptic(8);
-            renderUsersList(searchChatInput?.value || '');
+    const nextSig = `${currentLang}|${tabsSpec.map((x) => `${x.id}:${x.icon}:${x.label}:${x.unread}`).join('|')}`;
+    const wasHidden = bar.classList.contains('hidden');
+
+    if (nextSig !== folderBarSig || !bar.querySelector('.tg-folder-glass-pill')) {
+        folderBarSig = nextSig;
+        const frag = document.createDocumentFragment();
+
+        let existingPill = bar.querySelector('.tg-folder-glass-pill');
+        if (!existingPill) {
+            existingPill = document.createElement('span');
+            existingPill.className = 'tg-folder-glass-pill';
+            existingPill.setAttribute('aria-hidden', 'true');
+        }
+        frag.appendChild(existingPill);
+
+        tabsSpec.forEach((spec) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `tg-folder-tab${activeChatFolderId === spec.id ? ' active' : ''}`;
+            btn.dataset.folderId = spec.id;
+            btn.setAttribute('role', 'tab');
+            btn.setAttribute('aria-selected', String(activeChatFolderId === spec.id));
+            btn.addEventListener('click', () => {
+                selectChatFolderWithAnimation(spec.id);
+            });
+
+            const textSpan = document.createElement('span');
+            textSpan.textContent = spec.icon ? `${spec.icon} ${spec.label}` : spec.label;
+            btn.appendChild(textSpan);
+
+            if (spec.unread > 0) {
+                const badge = document.createElement('span');
+                badge.className = 'tg-folder-tab-badge';
+                badge.textContent = spec.unread > 99 ? (isEnglish() ? '99+' : '+۹۹') : formatNum(spec.unread);
+                btn.appendChild(badge);
+            }
+            frag.appendChild(btn);
         });
 
-        const textSpan = document.createElement('span');
-        textSpan.textContent = icon ? `${icon} ${label}` : label;
-        btn.appendChild(textSpan);
+        bar.replaceChildren(frag);
+        bar.classList.remove('hidden');
 
-        if (unreadCount > 0) {
-            const badge = document.createElement('span');
-            badge.className = 'tg-folder-tab-badge';
-            badge.textContent = unreadCount > 99 ? (isEnglish() ? '99+' : '+۹۹') : formatNum(unreadCount);
-            btn.appendChild(badge);
+        requestAnimationFrame(() => {
+            const activeTab = bar.querySelector(`.tg-folder-tab[data-folder-id="${activeChatFolderId}"]`);
+            if (activeTab) positionFolderGlassPill(bar, activeTab, !wasHidden);
+        });
+    } else {
+        bar.classList.remove('hidden');
+        let activeTab = null;
+        bar.querySelectorAll('.tg-folder-tab[data-folder-id]').forEach((btn) => {
+            const isAct = btn.dataset.folderId === activeChatFolderId;
+            btn.classList.toggle('active', isAct);
+            btn.setAttribute('aria-selected', String(isAct));
+            if (isAct) activeTab = btn;
+        });
+        if (activeTab && wasHidden) {
+            requestAnimationFrame(() => positionFolderGlassPill(bar, activeTab, false));
         }
-        return btn;
-    };
-
-    frag.appendChild(makeTab('all', '', t('allChatsTab'), totalUnread));
-
-    chatFoldersList.forEach((folder) => {
-        const unreadInFolder = nonArchContacts
-            .filter((u) => doesContactMatchFolder(u, folder) && !blockedUsersMap[u.uid])
-            .reduce((acc, u) => acc + (Number(u.unreadCount) || 0), 0);
-        frag.appendChild(makeTab(folder.id, folder.icon || '📁', folder.name, unreadInFolder));
-    });
-
-    bar.replaceChildren(frag);
-    bar.classList.remove('hidden');
+    }
 }
 
 window.openFoldersFromSettings = function () {
@@ -21621,4 +21982,243 @@ function deleteChatFolder(folderId) {
     renderUsersList(searchChatInput?.value || '');
     renderFoldersManageList();
     showChatNotice(t('folderDeletedNotice'), true, 2200);
+}
+
+
+// ==================== موتور عمومی لنز شیشه مایع iOS 26 (سنجاقک، تنظیمات و کل برنامه) ====================
+function animateDirectionalPanelSwitch(panelEl, direction = 1) {
+    if (!panelEl || typeof panelEl.animate !== 'function') return;
+    const shiftX = (isEnglish() ? 1 : -1) * direction * 24;
+    if (panelEl._iosPanelAnim) {
+        try { panelEl._iosPanelAnim.cancel(); } catch (_) {}
+    }
+    panelEl._iosPanelAnim = panelEl.animate(
+        [
+            { opacity: 0.28, transform: `translate3d(${shiftX}px, 0, 0)` },
+            { opacity: 1, transform: 'translate3d(0, 0, 0)' }
+        ],
+        {
+            duration: 270,
+            easing: 'cubic-bezier(0.22, 1, 0.36, 1)'
+        }
+    );
+    panelEl._iosPanelAnim.onfinish = () => { panelEl._iosPanelAnim = null; };
+    panelEl._iosPanelAnim.oncancel = () => { panelEl._iosPanelAnim = null; };
+}
+
+function getLiquidGroupItems(groupEl) {
+    if (!groupEl) return [];
+    return Array.from(groupEl.children).filter(
+        (child) => child.tagName === 'BUTTON' && !child.classList.contains('hidden')
+    );
+}
+
+function updateLiquidGlassLensForGroup(groupEl, animate = true) {
+    if (!groupEl) return;
+    const items = getLiquidGroupItems(groupEl);
+    if (items.length === 0) return;
+
+    const activeItem = items.find((b) => b.classList.contains('active')) || items[0];
+    if (!activeItem) return;
+
+    let lens = groupEl.querySelector(':scope > .tg-liquid-lens');
+    if (!lens) {
+        lens = document.createElement('span');
+        lens.className = 'tg-liquid-lens';
+        lens.setAttribute('aria-hidden', 'true');
+        groupEl.insertBefore(lens, groupEl.firstChild);
+    }
+
+    const left = activeItem.offsetLeft;
+    const width = activeItem.offsetWidth;
+    const top = activeItem.offsetTop;
+    const height = activeItem.offsetHeight;
+    if (width <= 0 || height <= 0) return;
+
+    const isWrapped = groupEl.classList.contains('tg-wallpaper-pills');
+
+    if (!animate) {
+        lens.classList.add('no-anim');
+        lens.style.width = `${width}px`;
+        if (isWrapped) {
+            lens.style.top = '0';
+            lens.style.bottom = 'auto';
+            lens.style.height = `${height}px`;
+            lens.style.transform = `translate3d(${left}px, ${top}px, 0)`;
+        } else {
+            lens.style.transform = `translate3d(${left}px, 0, 0)`;
+        }
+        void lens.offsetWidth;
+        lens.classList.remove('no-anim');
+    } else {
+        lens.classList.add('is-gliding');
+        lens.style.width = `${width}px`;
+        if (isWrapped) {
+            lens.style.top = '0';
+            lens.style.bottom = 'auto';
+            lens.style.height = `${height}px`;
+            lens.style.transform = `translate3d(${left}px, ${top}px, 0)`;
+        } else {
+            lens.style.transform = `translate3d(${left}px, 0, 0)`;
+        }
+        if (lens._glideTimer) clearTimeout(lens._glideTimer);
+        lens._glideTimer = setTimeout(() => {
+            lens._glideTimer = null;
+            lens.classList.remove('is-gliding');
+        }, 360);
+    }
+}
+
+function wireLiquidGlassGroup(groupEl) {
+    if (!groupEl || groupEl.dataset.liquidWired === '1') return;
+    groupEl.dataset.liquidWired = '1';
+    groupEl.classList.add('tg-liquid-group');
+
+    const isWrapped = groupEl.classList.contains('tg-wallpaper-pills');
+
+    // همگام‌سازی خودکار لنز هنگام تغییر کلاس active روی هر دکمه (تنظیمات، سنجاقک، نقشه و...)
+    const observer = new MutationObserver(() => {
+        if (!groupEl.offsetParent) return;
+        updateLiquidGlassLensForGroup(groupEl, true);
+    });
+    observer.observe(groupEl, { attributes: true, subtree: true, attributeFilter: ['class'] });
+
+    // پشتیبانی از کشیدن انگشت روی نوار تب‌ها (iOS 26 Liquid Glass Scrubbing)
+    if (!isWrapped) {
+        let scrubbing = false;
+        let didScrub = false;
+        let startX = 0;
+        let hoveredBtn = null;
+
+        const findClosestBtn = (clientX) => {
+            const items = getLiquidGroupItems(groupEl);
+            if (items.length === 0) return null;
+            let best = items[0];
+            let bestDist = Infinity;
+            items.forEach((b) => {
+                const r = b.getBoundingClientRect();
+                const d = Math.abs(clientX - (r.left + r.width / 2));
+                if (d < bestDist) {
+                    bestDist = d;
+                    best = b;
+                }
+            });
+            return best;
+        };
+
+        groupEl.addEventListener('pointerdown', (e) => {
+            if (e.pointerType === 'mouse' && e.button !== 0) return;
+            scrubbing = true;
+            didScrub = false;
+            startX = e.clientX;
+            hoveredBtn = null;
+        });
+
+        groupEl.addEventListener('pointermove', (e) => {
+            if (!scrubbing) return;
+            if (!didScrub && Math.abs(e.clientX - startX) < 10) return;
+            didScrub = true;
+
+            const lens = groupEl.querySelector(':scope > .tg-liquid-lens');
+            const targetBtn = findClosestBtn(e.clientX);
+            if (!lens || !targetBtn) return;
+
+            lens.classList.add('is-scrubbing');
+            const gr = groupEl.getBoundingClientRect();
+            const w = targetBtn.offsetWidth;
+            const rawL = (e.clientX - gr.left) + groupEl.scrollLeft - w / 2;
+            const clampedL = Math.max(3, Math.min(Math.max(3, groupEl.scrollWidth - w - 3), rawL));
+            lens.style.width = `${w}px`;
+            lens.style.transform = `translate3d(${clampedL.toFixed(1)}px, 0, 0)`;
+
+            if (hoveredBtn !== targetBtn) {
+                hoveredBtn = targetBtn;
+                if (typeof triggerHaptic === 'function') triggerHaptic(6);
+            }
+        });
+
+        const finishScrub = () => {
+            if (!scrubbing) return;
+            scrubbing = false;
+            const lens = groupEl.querySelector(':scope > .tg-liquid-lens');
+            if (lens) lens.classList.remove('is-scrubbing');
+            if (didScrub && hoveredBtn && !hoveredBtn.classList.contains('active')) {
+                hoveredBtn.click();
+            } else if (didScrub) {
+                updateLiquidGlassLensForGroup(groupEl, true);
+            }
+            didScrub = false;
+            hoveredBtn = null;
+        };
+
+        groupEl.addEventListener('pointerup', finishScrub);
+        groupEl.addEventListener('pointercancel', finishScrub);
+    }
+
+    updateLiquidGlassLensForGroup(groupEl, false);
+}
+
+const UNIVERSAL_LIQUID_SELECTORS = [
+    '.tg-attach-tabs-bar',
+    '#settings-font-sizes',
+    '#settings-languages',
+    '#settings-wallpapers',
+    '#tg-live-loc-bar',
+    '#location-map-controls',
+    '#image-ttl-pills',
+    '.modal-tabs',
+    '.picker-tabs',
+    '.shared-media-tabs'
+].join(', ');
+
+function syncLiquidGlassGroupsIn(root = document, animate = false) {
+    if (!root || !root.querySelectorAll) return;
+    root.querySelectorAll(UNIVERSAL_LIQUID_SELECTORS).forEach((el) => {
+        wireLiquidGlassGroup(el);
+        if (el.offsetParent) {
+            updateLiquidGlassLensForGroup(el, animate);
+        }
+    });
+}
+
+function initUniversalLiquidGlassUI() {
+    syncLiquidGlassGroupsIn(document, false);
+
+    // انیمیشن جهتی نرم بین نمای لیست پوشه‌ها و ویرایشگر پوشه در تنظیمات
+    const origShowList = window.showFoldersListView;
+    if (typeof origShowList === 'function') {
+        window.showFoldersListView = function () {
+            origShowList();
+            const listView = document.getElementById('folders-list-view');
+            if (listView) animateDirectionalPanelSwitch(listView, -1);
+        };
+    }
+    const origOpenEditor = window.openFolderEditor;
+    if (typeof origOpenEditor === 'function') {
+        window.openFolderEditor = function (folderId) {
+            origOpenEditor(folderId);
+            const editorView = document.getElementById('folder-editor-view');
+            if (editorView) animateDirectionalPanelSwitch(editorView, 1);
+        };
+    }
+
+    // انیمیشن جهتی نرم بین تب‌های ساخت/عضویت گروه
+    const origGroupTab = window.switchGroupModalTab;
+    if (typeof origGroupTab === 'function') {
+        window.switchGroupModalTab = function (tab, shouldFocus = true) {
+            origGroupTab(tab, shouldFocus);
+            const targetForm = document.getElementById(tab === 'create' ? 'create-group-form' : 'join-group-form');
+            if (targetForm) animateDirectionalPanelSwitch(targetForm, tab === 'create' ? -1 : 1);
+        };
+    }
+
+    window.addEventListener('resize', () => {
+        syncLiquidGlassGroupsIn(document, false);
+    });
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initUniversalLiquidGlassUI);
+} else {
+    initUniversalLiquidGlassUI();
 }
