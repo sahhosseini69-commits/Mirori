@@ -430,7 +430,37 @@ const I18N = {
         videoClipTooLargeNotice: 'حجم ویدیو زیاد است (حداکثر ۶۵۰ کیلوبایت). ویدیوی کوتاه‌تری انتخاب یا ضبط کنید.',
         cameraUnavailableNotice: 'دسترسی به دوربین رد شد یا دوربین پیدا نشد.',
         galleryAddedNotice: 'به گالری اضافه شد.',
-        galleryEmptyTapHint: 'برای نمایش عکس و فیلم‌های گالری گوشی اینجا بزنید'
+        galleryEmptyTapHint: 'برای نمایش عکس و فیلم‌های گالری گوشی اینجا بزنید',
+        chatFoldersTitle: 'دسته‌بندی گفتگوها (پوشه‌ها)',
+        chatFoldersSub: 'مرتب‌سازی چت‌ها و گروه‌ها مثل تلگرام',
+        chatFoldersIntro: 'برای دسته‌بندی گفتگوها و گروه‌ها پوشه بسازید تا در بالای لیست چت نمایش داده شوند.',
+        createFolderBtn: '+ پوشه جدید',
+        folderNameLabel: 'نام پوشه',
+        folderNamePlaceholder: 'مثلاً: دوستان، کار، گروه‌ها...',
+        folderIconLabel: 'آیکون پوشه',
+        folderQuickTypesLabel: 'افزودن خودکار بر اساس نوع',
+        folderTypePrivate: 'چت‌های خصوصی',
+        folderTypeGroups: 'گروه‌ها',
+        folderTypeUnread: 'خوانده‌نشده',
+        folderPickChatsLabel: 'انتخاب گفتگوهای دلخواه',
+        allChatsTab: 'همه',
+        noFoldersYet: 'هنوز پوشه‌ای نساخته‌اید. دکمه «+ پوشه جدید» را بزنید.',
+        folderEmptyHint: 'گفتگویی در این پوشه وجود ندارد.',
+        folderSavedNotice: 'پوشه دسته‌بندی ذخیره شد.',
+        folderDeletedNotice: 'پوشه حذف شد.',
+        folderCountSuffix: ' پوشه فعال',
+        editFolderBtn: 'ویرایش',
+        deleteFolderBtn: 'حذف',
+        folderNameRequired: 'لطفاً یک نام برای پوشه وارد کنید.',
+        locModeCurrent: 'موقعیت فعلی',
+        locModeLive15: 'زنده ۱۵د',
+        locModeLive60: 'زنده ۱س',
+        locModeLive480: 'زنده ۸س',
+        liveLocationBadge: 'زنده',
+        liveLocationEnded: 'موقعیت زنده پایان یافت',
+        stopLiveLocationBtn: 'توقف اشتراک زنده',
+        sendLiveLocationBtn: 'ارسال موقعیت زنده',
+        liveLocationStoppedNotice: 'اشتراک موقعیت زنده متوقف شد.'
     },
     en: {
         pageTitle: 'Mirori | Online Messenger',
@@ -831,7 +861,37 @@ const I18N = {
         videoClipTooLargeNotice: 'Video is too large (max ~650 KB). Please pick or record a shorter clip.',
         cameraUnavailableNotice: 'Camera permission was denied or no camera was found.',
         galleryAddedNotice: 'added to gallery.',
-        galleryEmptyTapHint: 'Tap to load photos & videos from your device gallery'
+        galleryEmptyTapHint: 'Tap to load photos & videos from your device gallery',
+        chatFoldersTitle: 'Chat Folders',
+        chatFoldersSub: 'Organize chats & groups like Telegram',
+        chatFoldersIntro: 'Create folders to organize your chats and groups into tabs at the top of your chat list.',
+        createFolderBtn: '+ New Folder',
+        folderNameLabel: 'Folder Name',
+        folderNamePlaceholder: 'e.g. Friends, Work, Groups...',
+        folderIconLabel: 'Folder Icon',
+        folderQuickTypesLabel: 'Auto-include by Type',
+        folderTypePrivate: 'Private Chats',
+        folderTypeGroups: 'Groups',
+        folderTypeUnread: 'Unread',
+        folderPickChatsLabel: 'Pick Specific Chats',
+        allChatsTab: 'All',
+        noFoldersYet: 'No folders yet. Tap "+ New Folder" to create one.',
+        folderEmptyHint: 'No chats in this folder yet.',
+        folderSavedNotice: 'Chat folder saved.',
+        folderDeletedNotice: 'Folder deleted.',
+        folderCountSuffix: ' active folders',
+        editFolderBtn: 'Edit',
+        deleteFolderBtn: 'Delete',
+        folderNameRequired: 'Please enter a folder name.',
+        locModeCurrent: 'Current',
+        locModeLive15: 'Live 15m',
+        locModeLive60: 'Live 1h',
+        locModeLive480: 'Live 8h',
+        liveLocationBadge: 'LIVE',
+        liveLocationEnded: 'Live Location Ended',
+        stopLiveLocationBtn: 'Stop Live Location',
+        sendLiveLocationBtn: 'Share Live Location',
+        liveLocationStoppedNotice: 'Live location sharing stopped.'
     }
 };
 
@@ -2477,8 +2537,9 @@ function openAnimatedModal(el) {
         box.classList.remove('sheet-dragging', 'sheet-settling');
         box.style.transform = '';
     }
-    const isSilkySheet = el.id === 'settings-modal' || el.id === 'story-create-modal' || el.id === 'my-profile-view-modal' || el.id === 'tg-attach-sheet';
-    const openMs = isSilkySheet ? 490 : 380;
+    const isFastIosSheet = el.id === 'settings-modal' || el.id === 'tg-attach-sheet';
+    const isSilkySheet = el.id === 'story-create-modal' || el.id === 'my-profile-view-modal';
+    const openMs = isFastIosSheet ? 320 : (isSilkySheet ? 420 : 320);
     markAppAnimating(openMs);
     el.classList.remove('hidden');
 }
@@ -2499,8 +2560,9 @@ function closeAnimatedModal(el, instant = false, onDone = null) {
         if (onDone) onDone();
         return;
     }
-    const isSilkySheet = el.id === 'settings-modal' || el.id === 'story-create-modal' || el.id === 'my-profile-view-modal' || el.id === 'tg-attach-sheet';
-    const closeMs = isSilkySheet ? 580 : 320;
+    const isFastIosSheet = el.id === 'settings-modal' || el.id === 'tg-attach-sheet';
+    const isSilkySheet = el.id === 'story-create-modal' || el.id === 'my-profile-view-modal';
+    const closeMs = isFastIosSheet ? 240 : (isSilkySheet ? 440 : 280);
     markAppAnimating(closeMs + 40);
     el.classList.add('is-closing');
     const timer = setTimeout(() => {
@@ -6010,6 +6072,7 @@ function resetToAuthScreen() {
     closeProfileModal(true);
     closePasscodeModal(true);
     closeNewChatModal(true);
+    if (typeof closeFoldersModal === 'function') closeFoldersModal(true);
     if (typeof closeMyProfileModal === 'function') closeMyProfileModal(true);
     closeSettingsModal(true);
     closeViewProfileModal();
@@ -6470,6 +6533,7 @@ function enterApp() {
 
     saveCachedProfile(currentUser);
     loadChatDrafts();
+    loadChatFolders();
     loadUserGifs();
     hideSessionRestoreOverlay();
     if (hasPasscodeLock() && !passcodeUnlockedThisSession) {
@@ -6633,7 +6697,7 @@ window.logout = async function () {
     }
 };
 
-const MOBILE_SLIDE_MS = 420;
+const MOBILE_SLIDE_MS = 320;
 let mobileTransitionUntil = 0;
 let animatingBodyTimer = null;
 
@@ -6689,7 +6753,11 @@ function closeMobileChatView() {
     markMobileTransitionActive();
     resetMobileSwipeInlineStyles();
     chatScreen.classList.remove('mobile-chat-open');
-    if (currentUser) renderUsersList(searchChatInput?.value || '');
+    setTimeout(() => {
+        if (currentUser && !chatScreen.classList.contains('mobile-chat-open')) {
+            renderUsersList(searchChatInput?.value || '');
+        }
+    }, MOBILE_SLIDE_MS + 20);
 }
 
 function closeTopOverlayIfOpen() {
@@ -6785,6 +6853,11 @@ function closeTopOverlayIfOpen() {
     const newChatModal = document.getElementById('new-chat-modal');
     if (newChatModal && !newChatModal.classList.contains('hidden')) {
         closeNewChatModal();
+        return true;
+    }
+    const foldersModal = document.getElementById('folders-modal');
+    if (foldersModal && !foldersModal.classList.contains('hidden')) {
+        closeFoldersModal();
         return true;
     }
     if (typeof myProfileViewModalEl !== 'undefined' && myProfileViewModalEl && !myProfileViewModalEl.classList.contains('hidden')) {
@@ -7135,11 +7208,26 @@ function renderUsersList(filterText = '') {
         renderArchivedViewList();
     }
 
-    const activeGroups = normalizedFilter ? allJoinedGroups : allJoinedGroups.filter((g) => !isChatArchived(g.id));
-    const activeContacts = normalizedFilter ? allContacts : allContacts.filter((u) => !isChatArchived(getPrivateRoomId(currentUser.uid, u.uid)));
+    if (typeof renderChatFoldersBar === 'function') {
+        renderChatFoldersBar(allJoinedGroups, allContacts);
+    }
+
+    const baseGroups = normalizedFilter ? allJoinedGroups : allJoinedGroups.filter((g) => !isChatArchived(g.id));
+    const baseContacts = normalizedFilter ? allContacts : allContacts.filter((u) => !isChatArchived(getPrivateRoomId(currentUser.uid, u.uid)));
+
+    const currentFolder = !normalizedFilter && activeChatFolderId !== 'all'
+        ? chatFoldersList.find((f) => f.id === activeChatFolderId)
+        : null;
+
+    const activeGroups = currentFolder
+        ? baseGroups.filter((g) => doesGroupMatchFolder(g, currentFolder))
+        : baseGroups;
+    const activeContacts = currentFolder
+        ? baseContacts.filter((u) => doesContactMatchFolder(u, currentFolder))
+        : baseContacts;
 
     // ۰. بخش «گفتگوهای بایگانی‌شده» دقیقاً بالای سیو مسیج (مثل تلگرام)
-    if (!normalizedFilter && archivedTotal > 0) {
+    if (!normalizedFilter && !currentFolder && archivedTotal > 0) {
         const archiveRow = document.createElement('div');
         const isCollapsedHidden = archiveFolderHidden && !archiveFolderPulledVisible;
         archiveRow.className = `chat-item archive-folder-item${isCollapsedHidden ? ' is-hidden-archive' : ''}${archiveFolderHidden && archiveFolderPulledVisible ? ' is-pulled-open' : ''}`;
@@ -7193,7 +7281,8 @@ function renderUsersList(filterText = '') {
     }
 
     // ۱. پیام‌های ذخیره‌شده (Saved Messages)
-    if (!normalizedFilter || 'پیام‌های ذخیره‌شده سیو مسیج saved messages'.includes(normalizedFilter)) {
+    const showSavedInFolder = !currentFolder || (Array.isArray(currentFolder.roomIds) && currentFolder.roomIds.includes(savedRoomId));
+    if (showSavedInFolder && (!normalizedFilter || 'پیام‌های ذخیره‌شده سیو مسیج saved messages'.includes(normalizedFilter))) {
         const savedItem = document.createElement('div');
         savedItem.className = `chat-item ${activeRoomId === savedRoomId ? 'active' : ''}`;
         savedItem.dataset.roomId = savedRoomId;
@@ -7289,7 +7378,11 @@ function renderUsersList(filterText = '') {
                 chatListEl.appendChild(createSearchHintElement('خطا در جستجوی کاربر. اتصال اینترنت را بررسی کنید.', true));
             }
         }
-    } else if (activeContacts.length === 0 && activeGroups.length === 0 && archivedTotal === 0) {
+    } else if (currentFolder && activeContacts.length === 0 && activeGroups.length === 0 && !showSavedInFolder) {
+        chatListEl.appendChild(
+            createSearchHintElement(t('folderEmptyHint'))
+        );
+    } else if (!currentFolder && activeContacts.length === 0 && activeGroups.length === 0 && archivedTotal === 0) {
         chatListEl.appendChild(
             createSearchHintElement(t('emptyContactsHint'))
         );
@@ -7713,7 +7806,7 @@ function renderMessageContent(msgDiv, msgId, msg, isInitial) {
     } else if (fileMeta) {
         msgDiv.appendChild(createTelegramFileCard(msgId, msg, fileMeta));
     } else if (locationMeta) {
-        msgDiv.appendChild(createTelegramLocationCard(msgId, locationMeta));
+        msgDiv.appendChild(createTelegramLocationCard(msgId, locationMeta, isMine, activeRoomId));
     } else if (contactMeta) {
         msgDiv.appendChild(createTelegramContactCard(msgId, contactMeta));
     } else if (videoClipMeta) {
@@ -9323,7 +9416,11 @@ window.confirmSendPreviewImage = async function (event) {
             payload.replyTo = replyData;
         }
 
-        await fb.push(fb.ref(db, `messages/${roomAtSend}`), payload);
+        const pushedRef = await fb.push(fb.ref(db, `messages/${roomAtSend}`), payload);
+        if (isLiveShare && pushedRef?.key) {
+            startLiveLocationWatcher(roomAtSend, pushedRef.key, rawLabel, layerPart, liveUntil);
+            selectLocationShareDuration(0);
+        }
         const previewText = imagePreviewTtlSeconds > 0
             ? t('selfDestructPreview')
             : (imagePreviewSpoilerMode
@@ -10379,8 +10476,9 @@ function initMobileSheetDragToDismiss() {
                 box.style.transform = `translate3d(0, ${Math.ceil(sheetH + 24)}px, 0)`;
                 overlay.style.opacity = '0';
 
-                const isSilkySheet = overlay === settingsModalEl || overlay.id === 'story-create-modal' || overlay.id === 'my-profile-view-modal' || overlay.id === 'tg-attach-sheet';
-                const settleMs = isSilkySheet ? 540 : 315;
+                const isFastIosSheet = overlay === settingsModalEl || overlay.id === 'tg-attach-sheet';
+                const isSilkySheet = overlay.id === 'story-create-modal' || overlay.id === 'my-profile-view-modal';
+                const settleMs = isFastIosSheet ? 240 : (isSilkySheet ? 420 : 280);
                 settleTimer = setTimeout(() => {
                     finishInstantClose();
                     document.body.classList.remove('nova-animating');
@@ -10755,7 +10853,11 @@ window.openSettingsModal = function () {
     settingsModalEl.classList.remove('settings-under-submodal');
     const wasHidden = settingsModalEl.classList.contains('hidden');
     renderSettingsModalData();
-    openAnimatedModal(settingsModalEl);
+    if (typeof updateSettingsFoldersSummary === 'function') updateSettingsFoldersSummary();
+    requestAnimationFrame(() => {
+        if (!currentUser || !settingsModalEl) return;
+        openAnimatedModal(settingsModalEl);
+    });
     if (wasHidden) pushOverlayHistory('settings');
 };
 
@@ -12929,33 +13031,28 @@ function setStoriesCollapsed(collapsed, instant = false) {
         return;
     }
 
-    // 1. ثبت موقعیت فعلی لیست چت قبل از تغییر ارتفاع (تک Reflow بدون دست‌زدن به transition فرزندان)
     const beforeTop = target.getBoundingClientRect().top;
     const { compactH, expandedH } = measureStoriesHeights();
     const targetH = next ? compactH : expandedH;
 
-    markAppAnimating(540);
+    markAppAnimating(340);
     storiesStripEl.classList.toggle('is-collapsing', next);
     storiesStripEl.style.height = `${targetH}px`;
 
-    // 2. جبران اختلاف ارتفاع روی GPU قبل از رندر فریم اول
     const afterTop = target.getBoundingClientRect().top;
     const dy = beforeTop - afterTop;
 
     if (Math.abs(dy) > 0.5) {
         target.classList.add('stories-flip-moving', 'stories-flip-prep');
-        target.style.transition = '';
         target.style.transform = `translate3d(0, ${dy.toFixed(1)}px, 0)`;
+        void target.offsetHeight;
     }
-
-    // تثبیت فریم شروع (قبل از تغییر کلاس is-collapsed تا همه انیمیشن‌های داخلی iOS کامل اجرا شوند)
-    void storiesStripEl.offsetHeight;
 
     storiesAnimRaf = requestAnimationFrame(() => {
         storiesAnimRaf = null;
         if (!storiesStripEl) return;
         storiesStripEl.classList.toggle('is-collapsed', next);
-        if (target) {
+        if (target && Math.abs(dy) > 0.5) {
             target.classList.remove('stories-flip-prep');
             target.style.transform = 'translate3d(0, 0, 0)';
         }
@@ -12964,14 +13061,15 @@ function setStoriesCollapsed(collapsed, instant = false) {
     storiesAnimTimer = setTimeout(() => {
         storiesAnimTimer = null;
         storiesStripEl.classList.remove('is-collapsing');
-        target.classList.remove('stories-flip-moving', 'stories-flip-prep');
-        target.style.transition = '';
-        target.style.transform = '';
+        if (target) {
+            target.classList.remove('stories-flip-moving', 'stories-flip-prep');
+            target.style.transform = '';
+        }
         if (storiesRerenderPending) {
             storiesRerenderPending = false;
             renderStoriesStrip();
         }
-    }, 540);
+    }, 330);
 }
 
 function initTelegramStoriesScrollCollapse() {
@@ -18237,7 +18335,7 @@ initMiroriInAppUpdater();
 // ============================================================================
 // شیت پیوست کامل سبک تلگرام (دوربین زنده + تمام‌صفحه + گالری عکس و فیلم + فایل + موقعیت HD + موزیک + مخاطبین) — v127
 // ============================================================================
-const LOCATION_MARKER_REGEX = /^\[nova-loc:(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)(?:\|([^|\]]*))?(?:\|(m|y))?\]$/;
+const LOCATION_MARKER_REGEX = /^\[nova-loc:(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)(?:\|([^|\]]*))?(?:\|(m|y))?(?:\|(\d+))?\]$/;
 const MUSIC_MARKER_REGEX = /^\[nova-music:([^|\]]*)\|(\d+)\|([^\]]*)\]$/;
 const FILE_MARKER_REGEX = /^\[nova-file:([^|\]]*)\|(\d+)\|([^\]]*)\]$/;
 const CONTACT_MARKER_REGEX = /^\[nova-contact:([^|\]]+)\|([^|\]]+)\|([^|\]]+)\|([^|\]]*)\|([^\]]*)\]$/;
@@ -18261,7 +18359,8 @@ function parseLocationText(text) {
     if (!Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return null;
     const label = m[3] ? safeDecodeAttachName(m[3], '') : '';
     const layer = m[4] === 'y' ? 'y' : 'm';
-    return { lat, lng, label, layer };
+    const liveUntil = m[5] ? Number(m[5]) : 0;
+    return { lat, lng, label, layer, liveUntil: Number.isFinite(liveUntil) ? liveUntil : 0 };
 }
 
 function parseLocationMessage(msg) {
@@ -18580,25 +18679,60 @@ function latLngToWorldTile(lat, lng, zoom) {
     return { x, y, n };
 }
 
-function renderHdMapGrid(container, lat, lng, zoom = 16, layer = 'm') {
+function renderHdMapGrid(container, lat, lng, zoom = 16, layer = 'm', visualScale = 1) {
     if (!container) return;
-    container.textContent = '';
-
-    const { x, y, n } = latLngToWorldTile(lat, lng, zoom);
+    const z = Math.max(4, Math.min(18, Math.round(zoom)));
+    const { x, y, n } = latLngToWorldTile(lat, lng, z);
     const centerTileX = Math.floor(x);
     const centerTileY = Math.floor(y);
     const fracX = x - centerTileX;
     const fracY = y - centerTileY;
     const tileSize = 256;
 
-    const plane = document.createElement('div');
-    plane.className = 'tg-hd-map-plane';
     const offsetX = Math.round(-(1 + fracX) * tileSize);
     const offsetY = Math.round(-(1 + fracY) * tileSize);
-    plane.style.transform = `translate3d(${offsetX}px, ${offsetY}px, 0)`;
+    const scaleStr = Math.abs(visualScale - 1) > 0.001 ? ` scale(${visualScale.toFixed(4)})` : '';
+    const originX = (1 + fracX) * tileSize;
+    const originY = (1 + fracY) * tileSize;
+
+    const gridKey = `${z}_${layer}_${centerTileX}_${centerTileY}`;
+    let existingPlane = container.querySelector('.tg-hd-map-plane');
+    if (existingPlane && existingPlane.dataset.gridKey === gridKey) {
+        existingPlane.style.transformOrigin = `${originX}px ${originY}px`;
+        existingPlane.style.transform = `translate3d(${offsetX}px, ${offsetY}px, 0)${scaleStr}`;
+        return;
+    }
+
+    container.querySelectorAll('.tg-hd-map-backdrop').forEach((b) => b.remove());
+    if (existingPlane) {
+        const oldZ = Number(existingPlane.dataset.zoom || z);
+        const zoomRatio = Math.pow(2, z - oldZ) * visualScale;
+        existingPlane.classList.remove('tg-hd-map-plane');
+        existingPlane.classList.add('tg-hd-map-backdrop');
+        const oldOx = Number(existingPlane.dataset.offsetX || offsetX);
+        const oldOy = Number(existingPlane.dataset.offsetY || offsetY);
+        existingPlane.style.transform = `translate3d(${oldOx}px, ${oldOy}px, 0) scale(${Math.max(0.25, Math.min(4, zoomRatio)).toFixed(4)})`;
+    }
+
+    const plane = document.createElement('div');
+    plane.className = 'tg-hd-map-plane';
+    plane.dataset.gridKey = gridKey;
+    plane.dataset.zoom = String(z);
+    plane.dataset.offsetX = String(offsetX);
+    plane.dataset.offsetY = String(offsetY);
+    plane.style.transformOrigin = `${originX}px ${originY}px`;
+    plane.style.transform = `translate3d(${offsetX}px, ${offsetY}px, 0)${scaleStr}`;
 
     const langParam = isEnglish() ? 'en' : 'fa';
     const subdomains = ['mt0', 'mt1', 'mt2', 'mt3'];
+    let pendingTiles = 0;
+
+    const cleanupBackdropIfDone = () => {
+        pendingTiles -= 1;
+        if (pendingTiles <= 0) {
+            container.querySelectorAll('.tg-hd-map-backdrop').forEach((b) => b.remove());
+        }
+    };
 
     for (let dy = -1; dy <= 1; dy += 1) {
         for (let dx = -1; dx <= 1; dx += 1) {
@@ -18606,8 +18740,9 @@ function renderHdMapGrid(container, lat, lng, zoom = 16, layer = 'm') {
             const ty = centerTileY + dy;
             if (ty < 0 || ty >= n) continue;
 
+            pendingTiles += 1;
             const img = document.createElement('img');
-            img.className = 'tg-hd-map-tile';
+            img.className = 'tg-hd-map-tile is-loaded';
             img.width = tileSize;
             img.height = tileSize;
             img.style.left = `${(dx + 1) * tileSize}px`;
@@ -18618,16 +18753,25 @@ function renderHdMapGrid(container, lat, lng, zoom = 16, layer = 'm') {
             img.draggable = false;
 
             const sub = subdomains[Math.abs(tx + ty) % subdomains.length];
-            const googleUrl = `https://${sub}.google.com/vt/lyrs=${layer}&hl=${langParam}&x=${tx}&y=${ty}&z=${zoom}&scale=2`;
-            const cartoUrl = `https://a.basemaps.cartocdn.com/rastertiles/voyager/${zoom}/${tx}/${ty}@2x.png`;
+            const googleUrl = `https://${sub}.google.com/vt/lyrs=${layer}&hl=${langParam}&x=${tx}&y=${ty}&z=${z}&scale=2`;
+            const cartoUrl = `https://a.basemaps.cartocdn.com/rastertiles/voyager/${z}/${tx}/${ty}@2x.png`;
+            const osmUrl = `https://tile.openstreetmap.org/${z}/${tx}/${ty}.png`;
 
             img.dataset.fallbackStage = '0';
+            img.onload = function () {
+                this.classList.add('is-loaded');
+                cleanupBackdropIfDone();
+            };
             img.onerror = function () {
                 if (this.dataset.fallbackStage === '0') {
                     this.dataset.fallbackStage = '1';
                     this.src = cartoUrl;
+                } else if (this.dataset.fallbackStage === '1') {
+                    this.dataset.fallbackStage = '2';
+                    this.src = osmUrl;
                 } else {
                     this.style.opacity = '0';
+                    cleanupBackdropIfDone();
                 }
             };
             img.src = googleUrl;
@@ -18636,6 +18780,9 @@ function renderHdMapGrid(container, lat, lng, zoom = 16, layer = 'm') {
     }
 
     container.appendChild(plane);
+    setTimeout(() => {
+        container.querySelectorAll('.tg-hd-map-backdrop').forEach((b) => b.remove());
+    }, 900);
 }
 
 // ==================== دوربین زنده تلگرامی (کاشی داخل شیت + دوربین تمام‌صفحه عکس/فیلم) ====================
@@ -18768,22 +18915,39 @@ function isFullscreenAttachCameraOpen() {
     return Boolean(fs && !fs.classList.contains('hidden'));
 }
 
+let fsCamCloseTimer = null;
+
 window.openFullscreenAttachCamera = async function () {
     const fs = document.getElementById('tg-fullscreen-camera');
     if (!fs) return;
+    if (fsCamCloseTimer) {
+        clearTimeout(fsCamCloseTimer);
+        fsCamCloseTimer = null;
+    }
     const wasHidden = fs.classList.contains('hidden');
-    fs.classList.remove('hidden');
+    fs.classList.remove('is-closing');
+    markAppAnimating(320);
     resetFullscreenCameraShutterUI();
+    initFullscreenShutterListeners();
+
+    // اگر استریم زنده از قبل روی کاشی کمرا روشن است، همان لحظه بدون لگ وصل کن
+    if (attachCamStream && attachCamStream.active) {
+        fs.classList.remove('hidden');
+        attachStreamToVisibleCameraViews();
+        if (wasHidden) pushOverlayHistory('fs-camera');
+        return;
+    }
+
+    fs.classList.remove('hidden');
     if (wasHidden) pushOverlayHistory('fs-camera');
 
     const stream = await startAttachLiveCamera(false);
     if (!stream) {
         showChatNotice(t('cameraUnavailableNotice'));
-        closeFullscreenAttachCamera();
+        closeFullscreenAttachCamera(true);
         return;
     }
     attachStreamToVisibleCameraViews();
-    initFullscreenShutterListeners();
 };
 
 window.closeFullscreenAttachCamera = function (instant = false, keepStreamForSheet = true) {
@@ -18800,15 +18964,33 @@ window.closeFullscreenAttachCamera = function (instant = false, keepStreamForShe
     resetFullscreenCameraShutterUI();
 
     if (!fs) return;
-    const wasOpen = !fs.classList.contains('hidden');
-    fs.classList.add('hidden');
-    const fsVid = document.getElementById('tg-fscam-video');
-    if (fsVid) fsVid.srcObject = null;
+    const wasOpen = !fs.classList.contains('hidden') && !fs.classList.contains('is-closing');
+    if (fsCamCloseTimer) {
+        clearTimeout(fsCamCloseTimer);
+        fsCamCloseTimer = null;
+    }
 
-    if (keepStreamForSheet && isAttachMenuOpen() && activeAttachTab === 'gallery') {
-        attachStreamToVisibleCameraViews();
+    const finalizeClose = () => {
+        fs.classList.add('hidden');
+        fs.classList.remove('is-closing');
+        const fsVid = document.getElementById('tg-fscam-video');
+        if (fsVid) fsVid.srcObject = null;
+        if (keepStreamForSheet && isAttachMenuOpen() && activeAttachTab === 'gallery') {
+            attachStreamToVisibleCameraViews();
+        } else {
+            stopAttachCameraStream();
+        }
+    };
+
+    if (instant || !wasOpen) {
+        finalizeClose();
     } else {
-        stopAttachCameraStream();
+        markAppAnimating(240);
+        fs.classList.add('is-closing');
+        fsCamCloseTimer = setTimeout(() => {
+            fsCamCloseTimer = null;
+            finalizeClose();
+        }, 220);
     }
     if (wasOpen) popOverlayHistoryIfManual(instant);
 };
@@ -19283,8 +19465,11 @@ window.openAttachSheet = function (initialTab = 'gallery') {
     const wasHidden = sheet.classList.contains('hidden');
     if (btn) btn.classList.add('is-open');
 
-    openAnimatedModal(sheet);
-    switchAttachTab(initialTab);
+    switchAttachTab(initialTab, true);
+    requestAnimationFrame(() => {
+        if (!sheet) return;
+        openAnimatedModal(sheet);
+    });
     triggerHaptic(10);
     if (wasHidden) pushOverlayHistory('attach-sheet');
 };
@@ -19314,7 +19499,7 @@ window.toggleAttachMenu = function () {
     }
 };
 
-window.switchAttachTab = function (tab) {
+window.switchAttachTab = function (tab, deferHeavy = false) {
     const valid = ['gallery', 'file', 'location', 'music', 'contact'];
     const nextTab = valid.includes(tab) ? tab : 'gallery';
     activeAttachTab = nextTab;
@@ -19351,29 +19536,43 @@ window.switchAttachTab = function (tab) {
         btn.setAttribute('aria-selected', String(active));
     });
 
-    if (nextTab === 'gallery') {
-        if (hasNative) {
-            renderAttachGalleryGrid();
-            startAttachLiveCamera(false);
-            ensureNativeGalleryLoaded(true).then(() => {
-                if (isAttachMenuOpen() && activeAttachTab === 'gallery') {
-                    renderAttachGalleryGrid();
-                    attachStreamToVisibleCameraViews();
-                }
-            });
+    const runDeferred = (fn) => {
+        if (deferHeavy) {
+            setTimeout(() => {
+                if (isAttachMenuOpen() && activeAttachTab === nextTab) fn();
+            }, 300);
         } else {
-            loadDeviceGalleryItems().then(() => {
-                renderAttachGalleryGrid();
-                startAttachLiveCamera(false);
-            });
+            fn();
         }
+    };
+
+    if (nextTab === 'gallery') {
+        renderAttachGalleryGrid();
+        runDeferred(() => {
+            if (hasNative) {
+                startAttachLiveCamera(false);
+                ensureNativeGalleryLoaded(true).then(() => {
+                    if (isAttachMenuOpen() && activeAttachTab === 'gallery') {
+                        renderAttachGalleryGrid();
+                        attachStreamToVisibleCameraViews();
+                    }
+                });
+            } else {
+                loadDeviceGalleryItems().then(() => {
+                    if (isAttachMenuOpen() && activeAttachTab === 'gallery') {
+                        renderAttachGalleryGrid();
+                        startAttachLiveCamera(false);
+                    }
+                });
+            }
+        });
     } else if (nextTab === 'file') {
         renderAttachRecentFiles();
     } else if (nextTab === 'location') {
         if (!pendingGpsCoords) {
-            requestCurrentGpsLocation();
+            runDeferred(() => requestCurrentGpsLocation());
         } else {
-            renderPickerHdMap();
+            runDeferred(() => renderPickerHdMap());
         }
     } else if (nextTab === 'music') {
         if (hasNative) {
@@ -19466,11 +19665,7 @@ function renderAttachGalleryGrid() {
     camVid.muted = true;
     camVid.playsInline = true;
 
-    const camOverlay = document.createElement('span');
-    camOverlay.className = 'tg-cam-tile-icon';
-    camOverlay.innerHTML = '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>';
-
-    camTile.append(camVid, camOverlay);
+    camTile.append(camVid);
     camTile.addEventListener('click', () => openFullscreenAttachCamera());
     grid.appendChild(camTile);
 
@@ -20354,10 +20549,21 @@ function createTelegramFileCard(msgId, msg, meta) {
     return card;
 }
 
-function createTelegramLocationCard(msgId, loc) {
+function formatLiveRemaining(ms) {
+    const totalSec = Math.max(0, Math.ceil(ms / 1000));
+    const hrs = Math.floor(totalSec / 3600);
+    const mins = Math.floor((totalSec % 3600) / 60);
+    const secs = totalSec % 60;
+    if (hrs > 0) return `${hrs}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+}
+
+function createTelegramLocationCard(msgId, loc, isMine = false, roomId = activeRoomId) {
     const latStr = loc.lat.toFixed(5);
     const lngStr = loc.lng.toFixed(5);
     const mapsUrl = `https://www.google.com/maps?q=${loc.lat.toFixed(6)},${loc.lng.toFixed(6)}`;
+    const isLive = Number(loc.liveUntil) > 0;
+    const isLiveActive = isLive && loc.liveUntil > Date.now();
 
     const card = document.createElement('div');
     card.className = 'tg-location-card';
@@ -20380,6 +20586,16 @@ function createTelegramLocationCard(msgId, loc) {
 
     mapWrap.append(mapCanvas, pinWrap);
 
+    if (isLive) {
+        const badge = document.createElement('div');
+        badge.className = `tg-live-loc-badge${isLiveActive ? '' : ' ended'}`;
+        badge.dataset.liveUntil = String(loc.liveUntil);
+        badge.innerHTML = isLiveActive
+            ? `<span class="tg-live-loc-dot"></span><span class="tg-live-loc-text">${t('liveLocationBadge')} • ${formatLiveRemaining(loc.liveUntil - Date.now())}</span>`
+            : `<span class="tg-live-loc-text">${t('liveLocationEnded')}</span>`;
+        mapWrap.appendChild(badge);
+    }
+
     const details = document.createElement('div');
     details.className = 'tg-location-details';
 
@@ -20389,7 +20605,7 @@ function createTelegramLocationCard(msgId, loc) {
     const titleEl = document.createElement('div');
     titleEl.className = 'tg-location-title';
     titleEl.setAttribute('dir', 'auto');
-    titleEl.textContent = loc.label || t('locationLabel');
+    titleEl.textContent = loc.label || (isLive ? t('liveLocationBadge') : t('locationLabel'));
 
     const coordsEl = document.createElement('div');
     coordsEl.className = 'tg-location-coords';
@@ -20407,6 +20623,20 @@ function createTelegramLocationCard(msgId, loc) {
 
     details.append(textCol, openBtn);
     card.append(mapWrap, details);
+
+    if (isMine && isLiveActive && msgId && roomId) {
+        const stopBtn = document.createElement('button');
+        stopBtn.type = 'button';
+        stopBtn.className = 'tg-live-stop-btn';
+        stopBtn.textContent = t('stopLiveLocationBtn');
+        stopBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            stopLiveLocationShare(roomId, msgId);
+        });
+        card.appendChild(stopBtn);
+    }
+
     return card;
 }
 
@@ -20479,9 +20709,109 @@ function createTelegramContactCard(msgId, contact) {
     return card;
 }
 
-// -------------------- تب ۳: GPS و نقشه HD تعاملی داخل شیت --------------------
+// -------------------- تب ۳: GPS و نقشه HD تعاملی + لایو لوکیشن داخل شیت --------------------
 let activeLocationMapZoom = 16;
+let locationMapVisualScale = 1;
 let locationMapPanWired = false;
+let mapHoldZoomRaf = null;
+let mapHoldZoomDir = 0;
+let mapHoldZoomLastTs = 0;
+let mapHoldZoomDidContinuous = false;
+let selectedLiveLocationMinutes = 0;
+const activeLiveLocationShares = new Map();
+let liveLocationUiInterval = null;
+
+window.selectLocationShareDuration = function (minutes) {
+    selectedLiveLocationMinutes = Number(minutes) || 0;
+    document.querySelectorAll('#tg-live-loc-bar .tg-live-loc-pill').forEach((btn) => {
+        btn.classList.toggle('active', Number(btn.dataset.liveMin) === selectedLiveLocationMinutes);
+    });
+    const sendBtn = document.getElementById('send-location-btn');
+    if (sendBtn) {
+        sendBtn.textContent = selectedLiveLocationMinutes > 0
+            ? `${t('sendLiveLocationBtn')} (${selectedLiveLocationMinutes >= 60 ? `${selectedLiveLocationMinutes / 60}${isEnglish() ? 'h' : 'س'}` : `${selectedLiveLocationMinutes}${isEnglish() ? 'm' : 'د'}`})`
+            : t('sendLocationBtn');
+    }
+};
+
+function ensureLiveLocationUiTicker() {
+    if (liveLocationUiInterval) return;
+    liveLocationUiInterval = setInterval(() => {
+        const badges = document.querySelectorAll('.tg-live-loc-badge[data-live-until]');
+        if (badges.length === 0) return;
+        const now = Date.now();
+        badges.forEach((badge) => {
+            const until = Number(badge.dataset.liveUntil) || 0;
+            if (!until) return;
+            const textEl = badge.querySelector('.tg-live-loc-text');
+            if (until > now) {
+                if (textEl) textEl.textContent = `${t('liveLocationBadge')} • ${formatLiveRemaining(until - now)}`;
+            } else if (!badge.classList.contains('ended')) {
+                badge.classList.add('ended');
+                if (textEl) textEl.textContent = t('liveLocationEnded');
+                const card = badge.closest('.tg-location-card');
+                card?.querySelector('.tg-live-stop-btn')?.remove();
+            }
+        });
+    }, 1000);
+}
+ensureLiveLocationUiTicker();
+
+function startLiveLocationWatcher(roomId, msgId, label, layer, liveUntil) {
+    if (!('geolocation' in navigator) || !roomId || !msgId) return;
+    const key = `${roomId}:${msgId}`;
+    if (activeLiveLocationShares.has(key)) return;
+
+    let lastPushAt = Date.now();
+    const watchId = navigator.geolocation.watchPosition(
+        (pos) => {
+            const now = Date.now();
+            if (now >= liveUntil) {
+                stopLiveLocationShare(roomId, msgId, true);
+                return;
+            }
+            if (now - lastPushAt < 5000) return;
+            lastPushAt = now;
+            const lat = pos.coords.latitude;
+            const lng = pos.coords.longitude;
+            const layerPart = layer === 'y' ? 'y' : 'm';
+            const updatedMarker = `[nova-loc:${lat.toFixed(6)},${lng.toFixed(6)}|${label ? encodeURIComponent(label) : ''}|${layerPart}|${liveUntil}]`;
+            fb.update(fb.ref(db, `messages/${roomId}/${msgId}`), { text: updatedMarker }).catch(() => {});
+        },
+        () => {},
+        { enableHighAccuracy: true, maximumAge: 5000, timeout: 15000 }
+    );
+
+    const expireTimer = setTimeout(() => {
+        stopLiveLocationShare(roomId, msgId, true);
+    }, Math.max(1000, liveUntil - Date.now()));
+
+    activeLiveLocationShares.set(key, { watchId, expireTimer, label, layer });
+}
+
+window.stopLiveLocationShare = function (roomId, msgId, silent = false) {
+    const key = `${roomId}:${msgId}`;
+    const entry = activeLiveLocationShares.get(key);
+    if (entry) {
+        try { navigator.geolocation.clearWatch(entry.watchId); } catch (_) {}
+        if (entry.expireTimer) clearTimeout(entry.expireTimer);
+        activeLiveLocationShares.delete(key);
+    }
+
+    if (roomId && msgId && firebaseReady) {
+        const msgRef = fb.ref(db, `messages/${roomId}/${msgId}`);
+        fb.get(msgRef).then((snap) => {
+            const data = snap.val();
+            const parsed = data ? parseLocationText(data.text) : null;
+            if (!parsed) return;
+            const endedUntil = Math.min(parsed.liveUntil || Date.now(), Date.now() - 1000);
+            const layerPart = parsed.layer === 'y' ? 'y' : 'm';
+            const endedMarker = `[nova-loc:${parsed.lat.toFixed(6)},${parsed.lng.toFixed(6)}|${parsed.label ? encodeURIComponent(parsed.label) : ''}|${layerPart}|${endedUntil}]`;
+            return fb.update(msgRef, { text: endedMarker });
+        }).catch(() => {});
+    }
+    if (!silent) showChatNotice(t('liveLocationStoppedNotice'), true, 2200);
+};
 
 function worldTileToLatLng(x, y, zoom) {
     const n = Math.pow(2, zoom);
@@ -20506,6 +20836,125 @@ function updateLocationCoordsBadge(lat, lng, acc = 0, isManual = false) {
     }
 }
 
+function applyMapPlaneVisualScale(scale) {
+    const mapEl = document.getElementById('location-hd-map');
+    const plane = mapEl?.querySelector('.tg-hd-map-plane');
+    if (!plane || !pendingGpsCoords) return;
+    const ox = Number(plane.dataset.offsetX || 0);
+    const oy = Number(plane.dataset.offsetY || 0);
+    plane.style.transform = `translate3d(${ox}px, ${oy}px, 0) scale(${scale.toFixed(4)})`;
+}
+
+function stopMapHoldZoom(commitTapStep = false) {
+    const prevDir = mapHoldZoomDir;
+    const wasContinuous = mapHoldZoomDidContinuous;
+    mapHoldZoomDir = 0;
+    mapHoldZoomDidContinuous = false;
+    if (mapHoldZoomRaf) {
+        cancelAnimationFrame(mapHoldZoomRaf);
+        mapHoldZoomRaf = null;
+    }
+    document.querySelectorAll('.tg-map-zoom-btn.is-zooming').forEach((b) => b.classList.remove('is-zooming'));
+
+    if (!pendingGpsCoords) return;
+    if (commitTapStep && !wasContinuous && prevDir !== 0) {
+        const nextZ = Math.max(4, Math.min(18, activeLocationMapZoom + prevDir));
+        if (nextZ !== activeLocationMapZoom) {
+            const targetScale = prevDir > 0 ? 1.35 : 0.74;
+            const mapEl = document.getElementById('location-hd-map');
+            const plane = mapEl?.querySelector('.tg-hd-map-plane');
+            if (plane) {
+                plane.style.transition = 'transform 0.16s cubic-bezier(0.22, 1, 0.36, 1)';
+                applyMapPlaneVisualScale(targetScale);
+                setTimeout(() => {
+                    plane.style.transition = '';
+                    activeLocationMapZoom = nextZ;
+                    locationMapVisualScale = 1;
+                    renderPickerHdMap();
+                }, 150);
+                return;
+            }
+            activeLocationMapZoom = nextZ;
+        }
+    }
+
+    if (Math.abs(locationMapVisualScale - 1) > 0.01) {
+        if (locationMapVisualScale >= 1.38 && activeLocationMapZoom < 18) {
+            activeLocationMapZoom += 1;
+        } else if (locationMapVisualScale <= 0.72 && activeLocationMapZoom > 4) {
+            activeLocationMapZoom -= 1;
+        }
+        locationMapVisualScale = 1;
+        renderPickerHdMap();
+    }
+}
+
+function startMapHoldZoom(dir, btnEl) {
+    if (!pendingGpsCoords) return;
+    stopMapHoldZoom(false);
+    mapHoldZoomDir = dir;
+    mapHoldZoomDidContinuous = false;
+    mapHoldZoomLastTs = performance.now();
+    const holdStartTs = mapHoldZoomLastTs;
+    if (btnEl) btnEl.classList.add('is-zooming');
+
+    const step = (now) => {
+        if (mapHoldZoomDir === 0 || !pendingGpsCoords) return;
+        const dt = Math.min(0.05, Math.max(0.004, (now - mapHoldZoomLastTs) / 1000));
+        mapHoldZoomLastTs = now;
+
+        if (now - holdStartTs > 130) {
+            mapHoldZoomDidContinuous = true;
+            const factor = Math.pow(2, mapHoldZoomDir * 1.45 * dt);
+            locationMapVisualScale *= factor;
+
+            if (locationMapVisualScale >= 2.0) {
+                if (activeLocationMapZoom < 18) {
+                    activeLocationMapZoom += 1;
+                    locationMapVisualScale /= 2.0;
+                    renderHdMapGrid(document.getElementById('location-hd-map'), pendingGpsCoords.lat, pendingGpsCoords.lng, activeLocationMapZoom, activeLocationMapLayer, locationMapVisualScale);
+                } else {
+                    locationMapVisualScale = 1.15;
+                    applyMapPlaneVisualScale(locationMapVisualScale);
+                }
+            } else if (locationMapVisualScale <= 0.5) {
+                if (activeLocationMapZoom > 4) {
+                    activeLocationMapZoom -= 1;
+                    locationMapVisualScale *= 2.0;
+                    renderHdMapGrid(document.getElementById('location-hd-map'), pendingGpsCoords.lat, pendingGpsCoords.lng, activeLocationMapZoom, activeLocationMapLayer, locationMapVisualScale);
+                } else {
+                    locationMapVisualScale = 0.85;
+                    applyMapPlaneVisualScale(locationMapVisualScale);
+                }
+            } else {
+                applyMapPlaneVisualScale(locationMapVisualScale);
+            }
+        }
+
+        mapHoldZoomRaf = requestAnimationFrame(step);
+    };
+
+    mapHoldZoomRaf = requestAnimationFrame(step);
+}
+
+function wireHoldZoomButton(btn, dir) {
+    btn.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        try { btn.setPointerCapture(e.pointerId); } catch (_) {}
+        startMapHoldZoom(dir, btn);
+    });
+    const endHandler = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        try { btn.releasePointerCapture(e.pointerId); } catch (_) {}
+        stopMapHoldZoom(true);
+    };
+    btn.addEventListener('pointerup', endHandler);
+    btn.addEventListener('pointercancel', () => stopMapHoldZoom(false));
+    btn.addEventListener('contextmenu', (e) => e.preventDefault());
+}
+
 function ensureLocationMapInteractiveUI() {
     const stageEl = document.getElementById('location-map-stage');
     const mapEl = document.getElementById('location-hd-map');
@@ -20521,25 +20970,15 @@ function ensureLocationMapInteractiveUI() {
         zoomInBtn.type = 'button';
         zoomInBtn.className = 'tg-map-zoom-btn';
         zoomInBtn.textContent = '+';
-        zoomInBtn.setAttribute('aria-label', isEnglish() ? 'Zoom in' : 'بزرگ‌نمایی');
-        zoomInBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            if (!pendingGpsCoords) return;
-            activeLocationMapZoom = Math.min(18, activeLocationMapZoom + 1);
-            renderPickerHdMap();
-        });
+        zoomInBtn.setAttribute('aria-label', isEnglish() ? 'Zoom in (hold for smooth zoom)' : 'بزرگ‌نمایی (نگه دارید برای زوم نرم)');
+        wireHoldZoomButton(zoomInBtn, 1);
 
         const zoomOutBtn = document.createElement('button');
         zoomOutBtn.type = 'button';
         zoomOutBtn.className = 'tg-map-zoom-btn';
         zoomOutBtn.textContent = '−';
-        zoomOutBtn.setAttribute('aria-label', isEnglish() ? 'Zoom out' : 'کوچک‌نمایی');
-        zoomOutBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            if (!pendingGpsCoords) return;
-            activeLocationMapZoom = Math.max(11, activeLocationMapZoom - 1);
-            renderPickerHdMap();
-        });
+        zoomOutBtn.setAttribute('aria-label', isEnglish() ? 'Zoom out (hold for smooth zoom)' : 'کوچک‌نمایی (نگه دارید برای زوم نرم)');
+        wireHoldZoomButton(zoomOutBtn, -1);
 
         zoomBox.append(zoomInBtn, zoomOutBtn);
         stageEl.appendChild(zoomBox);
@@ -20552,7 +20991,7 @@ function ensureLocationMapInteractiveUI() {
         hintEl.id = 'location-map-drag-hint';
         stageEl.appendChild(hintEl);
     }
-    hintEl.textContent = isEnglish() ? 'Drag map to set exact spot' : 'نقشه را بکشید تا مکان دقیق تنظیم شود';
+    hintEl.textContent = isEnglish() ? 'Drag map • Hold +/− to zoom' : 'نقشه را بکشید • + و − را نگه دارید';
 
     if (locationMapPanWired) return;
     locationMapPanWired = true;
@@ -20570,6 +21009,7 @@ function ensureLocationMapInteractiveUI() {
     mapEl.addEventListener('pointerdown', (e) => {
         if (!pendingGpsCoords) return;
         if (e.pointerType === 'mouse' && e.button !== 0) return;
+        stopMapHoldZoom(false);
         const plane = mapEl.querySelector('.tg-hd-map-plane');
         if (!plane) return;
 
@@ -20645,7 +21085,7 @@ function renderPickerHdMap() {
     const placeholderEl = document.getElementById('location-map-placeholder');
 
     if (mapEl) {
-        renderHdMapGrid(mapEl, pendingGpsCoords.lat, pendingGpsCoords.lng, activeLocationMapZoom, activeLocationMapLayer);
+        renderHdMapGrid(mapEl, pendingGpsCoords.lat, pendingGpsCoords.lng, activeLocationMapZoom, activeLocationMapLayer, locationMapVisualScale);
         mapEl.classList.remove('hidden');
     }
     if (pinEl) pinEl.classList.remove('hidden');
@@ -20669,6 +21109,7 @@ function enableManualFallbackMap(errMsg) {
 
     if (!pendingGpsCoords) {
         activeLocationMapZoom = 12;
+        locationMapVisualScale = 1;
         pendingGpsCoords = { lat: 35.6892, lng: 51.3890, acc: 0, manual: true };
     }
     updateLocationCoordsBadge(pendingGpsCoords.lat, pendingGpsCoords.lng, pendingGpsCoords.acc || 0, true);
@@ -20693,6 +21134,7 @@ window.requestCurrentGpsLocation = function () {
     const hintEl = document.getElementById('location-map-drag-hint');
     const placeholderEl = document.getElementById('location-map-placeholder');
 
+    stopMapHoldZoom(false);
     if (errEl) errEl.classList.add('hidden');
     if (statusEl) statusEl.textContent = t('locationFetching');
     if (sendBtn && !pendingGpsCoords) sendBtn.disabled = true;
@@ -20721,6 +21163,7 @@ window.requestCurrentGpsLocation = function () {
             const lng = pos.coords.longitude;
             const acc = Math.round(pos.coords.accuracy || 0);
             activeLocationMapZoom = 16;
+            locationMapVisualScale = 1;
             pendingGpsCoords = { lat, lng, acc, manual: false };
 
             updateLocationCoordsBadge(lat, lng, acc, false);
@@ -20749,10 +21192,14 @@ window.confirmSendLocation = async function (event) {
 
     const { lat, lng } = pendingGpsCoords;
     const rawLabel = (document.getElementById('location-label-input')?.value || '').trim().replace(/[|\[\]]/g, '').slice(0, 80);
-    const layerTag = activeLocationMapLayer === 'y' ? '|y' : '';
-    const marker = rawLabel
-        ? `[nova-loc:${lat.toFixed(6)},${lng.toFixed(6)}|${encodeURIComponent(rawLabel)}${layerTag}]`
-        : `[nova-loc:${lat.toFixed(6)},${lng.toFixed(6)}|${layerTag}]`;
+    const isLiveShare = selectedLiveLocationMinutes > 0;
+    const liveUntil = isLiveShare ? (Date.now() + selectedLiveLocationMinutes * 60 * 1000) : 0;
+    const layerPart = activeLocationMapLayer === 'y' ? 'y' : 'm';
+    const marker = isLiveShare
+        ? `[nova-loc:${lat.toFixed(6)},${lng.toFixed(6)}|${rawLabel ? encodeURIComponent(rawLabel) : ''}|${layerPart}|${liveUntil}]`
+        : (rawLabel
+            ? `[nova-loc:${lat.toFixed(6)},${lng.toFixed(6)}|${encodeURIComponent(rawLabel)}${layerPart === 'y' ? '|y' : ''}]`
+            : `[nova-loc:${lat.toFixed(6)},${lng.toFixed(6)}|${layerPart === 'y' ? '|y' : ''}]`);
 
     const roomAtSend = activeRoomId;
     const targetAtSend = activeTargetUser;
@@ -20813,3 +21260,365 @@ window.handleMiroriBack = function () {
     } catch (_) {}
     return 'exit';
 };
+
+
+// ==================== دسته‌بندی گفتگوها (پوشه‌های چت سبک تلگرام) ====================
+const CHAT_FOLDERS_STORAGE_PREFIX = 'novaChatFolders_';
+const FOLDER_ICON_OPTIONS = ['💬', '👥', '⭐', '💼', '❤️', '🎮', '📚', '🔔'];
+let chatFoldersList = [];
+let activeChatFolderId = 'all';
+let editingFolderId = null;
+let draftFolderIcon = '💬';
+let draftFolderTypes = new Set();
+let draftFolderRoomIds = new Set();
+
+function loadChatFolders() {
+    chatFoldersList = [];
+    activeChatFolderId = 'all';
+    if (!currentUser?.uid) return;
+    try {
+        const raw = JSON.parse(localStorage.getItem(`${CHAT_FOLDERS_STORAGE_PREFIX}${currentUser.uid}`) || '[]');
+        if (Array.isArray(raw)) {
+            chatFoldersList = raw.filter((f) => f && typeof f.id === 'string' && typeof f.name === 'string');
+        }
+    } catch (_) {}
+    updateSettingsFoldersSummary();
+}
+
+function saveChatFolders() {
+    if (!currentUser?.uid) return;
+    try {
+        localStorage.setItem(`${CHAT_FOLDERS_STORAGE_PREFIX}${currentUser.uid}`, JSON.stringify(chatFoldersList));
+    } catch (_) {}
+    updateSettingsFoldersSummary();
+}
+
+function updateSettingsFoldersSummary() {
+    const el = document.getElementById('settings-folders-count');
+    if (!el) return;
+    if (chatFoldersList.length > 0) {
+        el.textContent = `${formatNum(chatFoldersList.length)}${t('folderCountSuffix')}`;
+    } else {
+        el.textContent = t('chatFoldersSub');
+    }
+}
+
+function doesGroupMatchFolder(group, folder) {
+    if (!group || !folder) return false;
+    const types = Array.isArray(folder.types) ? folder.types : [];
+    const roomIds = Array.isArray(folder.roomIds) ? folder.roomIds : [];
+    if (roomIds.includes(group.id)) return true;
+    if (types.includes('groups')) return true;
+    return false;
+}
+
+function doesContactMatchFolder(user, folder) {
+    if (!user || !folder || !currentUser) return false;
+    const roomId = getPrivateRoomId(currentUser.uid, user.uid);
+    const types = Array.isArray(folder.types) ? folder.types : [];
+    const roomIds = Array.isArray(folder.roomIds) ? folder.roomIds : [];
+    if (roomIds.includes(roomId)) return true;
+    if (types.includes('private')) return true;
+    if (types.includes('unread') && (Number(user.unreadCount) || 0) > 0 && !blockedUsersMap[user.uid]) return true;
+    return false;
+}
+
+function renderChatFoldersBar(allGroups = [], allContacts = []) {
+    const bar = document.getElementById('tg-folders-bar');
+    if (!bar) return;
+
+    if (!currentUser || chatFoldersList.length === 0) {
+        bar.classList.add('hidden');
+        bar.textContent = '';
+        activeChatFolderId = 'all';
+        return;
+    }
+
+    if (activeChatFolderId !== 'all' && !chatFoldersList.some((f) => f.id === activeChatFolderId)) {
+        activeChatFolderId = 'all';
+    }
+
+    const nonArchContacts = allContacts.filter((u) => !isChatArchived(getPrivateRoomId(currentUser.uid, u.uid)));
+    const totalUnread = nonArchContacts.reduce((acc, u) => acc + (!blockedUsersMap[u.uid] ? (Number(u.unreadCount) || 0) : 0), 0);
+
+    const frag = document.createDocumentFragment();
+
+    const makeTab = (id, icon, label, unreadCount) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `tg-folder-tab${activeChatFolderId === id ? ' active' : ''}`;
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-selected', String(activeChatFolderId === id));
+        btn.addEventListener('click', () => {
+            if (activeChatFolderId === id) return;
+            activeChatFolderId = id;
+            if (typeof triggerHaptic === 'function') triggerHaptic(8);
+            renderUsersList(searchChatInput?.value || '');
+        });
+
+        const textSpan = document.createElement('span');
+        textSpan.textContent = icon ? `${icon} ${label}` : label;
+        btn.appendChild(textSpan);
+
+        if (unreadCount > 0) {
+            const badge = document.createElement('span');
+            badge.className = 'tg-folder-tab-badge';
+            badge.textContent = unreadCount > 99 ? (isEnglish() ? '99+' : '+۹۹') : formatNum(unreadCount);
+            btn.appendChild(badge);
+        }
+        return btn;
+    };
+
+    frag.appendChild(makeTab('all', '', t('allChatsTab'), totalUnread));
+
+    chatFoldersList.forEach((folder) => {
+        const unreadInFolder = nonArchContacts
+            .filter((u) => doesContactMatchFolder(u, folder) && !blockedUsersMap[u.uid])
+            .reduce((acc, u) => acc + (Number(u.unreadCount) || 0), 0);
+        frag.appendChild(makeTab(folder.id, folder.icon || '📁', folder.name, unreadInFolder));
+    });
+
+    bar.replaceChildren(frag);
+    bar.classList.remove('hidden');
+}
+
+window.openFoldersFromSettings = function () {
+    if (settingsModalEl) settingsModalEl.classList.add('settings-under-submodal');
+    openFoldersModal();
+};
+
+window.openFoldersModal = function () {
+    const modal = document.getElementById('folders-modal');
+    if (!currentUser || !modal) return;
+    showFoldersListView();
+    const wasHidden = modal.classList.contains('hidden');
+    openAnimatedModal(modal);
+    if (wasHidden) pushOverlayHistory('folders');
+};
+
+window.closeFoldersModal = function (instant = false) {
+    const modal = document.getElementById('folders-modal');
+    if (!modal) return;
+    const wasOpen = !modal.classList.contains('hidden') && !modal.classList.contains('is-closing');
+    closeAnimatedModal(modal, instant);
+    restoreSettingsFocusIfOpen();
+    if (wasOpen) popOverlayHistoryIfManual(instant);
+};
+
+window.showFoldersListView = function () {
+    document.getElementById('folders-list-view')?.classList.remove('hidden');
+    document.getElementById('folder-editor-view')?.classList.add('hidden');
+    renderFoldersManageList();
+};
+
+function renderFoldersManageList() {
+    const listEl = document.getElementById('folders-items-list');
+    if (!listEl) return;
+    listEl.textContent = '';
+
+    if (chatFoldersList.length === 0) {
+        listEl.appendChild(createSearchHintElement(t('noFoldersYet')));
+        return;
+    }
+
+    chatFoldersList.forEach((folder) => {
+        const row = document.createElement('div');
+        row.className = 'folder-manage-row';
+
+        const iconBox = document.createElement('span');
+        iconBox.className = 'folder-manage-icon';
+        iconBox.textContent = folder.icon || '📁';
+
+        const info = document.createElement('div');
+        info.className = 'folder-manage-info';
+        const nameEl = document.createElement('span');
+        nameEl.className = 'folder-manage-name';
+        nameEl.textContent = folder.name;
+
+        const parts = [];
+        if (Array.isArray(folder.types) && folder.types.includes('private')) parts.push(t('folderTypePrivate'));
+        if (Array.isArray(folder.types) && folder.types.includes('groups')) parts.push(t('folderTypeGroups'));
+        if (Array.isArray(folder.types) && folder.types.includes('unread')) parts.push(t('folderTypeUnread'));
+        const chatCount = Array.isArray(folder.roomIds) ? folder.roomIds.length : 0;
+        if (chatCount > 0) parts.push(`${formatNum(chatCount)} ${isEnglish() ? 'chats' : 'گفتگو'}`);
+
+        const metaEl = document.createElement('span');
+        metaEl.className = 'folder-manage-meta';
+        metaEl.textContent = parts.join(' • ') || '—';
+
+        info.append(nameEl, metaEl);
+
+        const acts = document.createElement('div');
+        acts.className = 'folder-manage-actions';
+
+        const editBtn = document.createElement('button');
+        editBtn.type = 'button';
+        editBtn.className = 'tg-mini-pill-btn';
+        editBtn.textContent = t('editFolderBtn');
+        editBtn.addEventListener('click', () => openFolderEditor(folder.id));
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'tg-mini-pill-btn danger';
+        delBtn.textContent = t('deleteFolderBtn');
+        delBtn.addEventListener('click', () => deleteChatFolder(folder.id));
+
+        acts.append(editBtn, delBtn);
+        row.append(iconBox, info, acts);
+        listEl.appendChild(row);
+    });
+}
+
+function renderFolderIconPickerUI() {
+    const picker = document.getElementById('folder-icon-picker');
+    if (!picker) return;
+    picker.textContent = '';
+    FOLDER_ICON_OPTIONS.forEach((icon) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `folder-icon-opt${draftFolderIcon === icon ? ' selected' : ''}`;
+        btn.textContent = icon;
+        btn.addEventListener('click', () => {
+            draftFolderIcon = icon;
+            renderFolderIconPickerUI();
+        });
+        picker.appendChild(btn);
+    });
+}
+
+function updateFolderTypeChipsUI() {
+    document.querySelectorAll('#folder-type-chips .folder-type-chip').forEach((btn) => {
+        btn.classList.toggle('active', draftFolderTypes.has(btn.dataset.ftype));
+    });
+}
+
+window.toggleFolderTypeFilter = function (typeKey) {
+    if (draftFolderTypes.has(typeKey)) {
+        draftFolderTypes.delete(typeKey);
+    } else {
+        draftFolderTypes.add(typeKey);
+    }
+    updateFolderTypeChipsUI();
+};
+
+function renderFolderChatChecklist() {
+    const listEl = document.getElementById('folder-chat-checklist');
+    if (!listEl || !currentUser) return;
+    const frag = document.createDocumentFragment();
+
+    const addRow = (roomId, label, avatarEl) => {
+        const isChecked = draftFolderRoomIds.has(roomId);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `folder-chat-check-row${isChecked ? ' checked' : ''}`;
+        btn.addEventListener('click', () => {
+            if (draftFolderRoomIds.has(roomId)) {
+                draftFolderRoomIds.delete(roomId);
+                btn.classList.remove('checked');
+                box.textContent = '';
+            } else {
+                draftFolderRoomIds.add(roomId);
+                btn.classList.add('checked');
+                box.textContent = '✓';
+            }
+        });
+
+        const nameSpan = document.createElement('span');
+        nameSpan.className = 'folder-chat-check-name';
+        nameSpan.setAttribute('dir', 'auto');
+        nameSpan.textContent = label;
+
+        const box = document.createElement('span');
+        box.className = 'folder-chat-check-box';
+        box.textContent = isChecked ? '✓' : '';
+
+        btn.append(avatarEl, nameSpan, box);
+        frag.appendChild(btn);
+    };
+
+    const savedId = getSavedRoomId();
+    const savedAv = document.createElement('div');
+    savedAv.className = 'avatar';
+    applySavedAvatarToElement(savedAv, 14);
+    addRow(savedId, t('savedMessages'), savedAv);
+
+    Object.keys(userGroupsMap).forEach((gid) => {
+        const group = groupDetailsMap[gid];
+        if (!group || !group.name) return;
+        addRow(group.id, group.name, createGroupAvatarElement(group));
+    });
+
+    Object.values(contactsMap).forEach((c) => {
+        if (!c || !c.uid || !c.key || c.uid === currentUser.uid) return;
+        const live = contactProfilesMap[c.key] || c;
+        const rid = getPrivateRoomId(currentUser.uid, c.uid);
+        addRow(rid, getUserDisplayLabel(live), createAvatarElement(live));
+    });
+
+    listEl.replaceChildren(frag);
+}
+
+window.openFolderEditor = function (folderId) {
+    const existing = folderId ? chatFoldersList.find((f) => f.id === folderId) : null;
+    editingFolderId = existing ? existing.id : null;
+    draftFolderIcon = existing?.icon || '💬';
+    draftFolderTypes = new Set(Array.isArray(existing?.types) ? existing.types : []);
+    draftFolderRoomIds = new Set(Array.isArray(existing?.roomIds) ? existing.roomIds : []);
+
+    const nameInput = document.getElementById('folder-name-input');
+    if (nameInput) nameInput.value = existing?.name || '';
+    document.getElementById('folder-editor-error')?.classList.add('hidden');
+
+    renderFolderIconPickerUI();
+    updateFolderTypeChipsUI();
+    renderFolderChatChecklist();
+
+    document.getElementById('folders-list-view')?.classList.add('hidden');
+    document.getElementById('folder-editor-view')?.classList.remove('hidden');
+    if (window.innerWidth > 768) setTimeout(() => nameInput?.focus(), 40);
+};
+
+window.saveFolderForm = function (event) {
+    event.preventDefault();
+    const nameInput = document.getElementById('folder-name-input');
+    const errEl = document.getElementById('folder-editor-error');
+    const name = (nameInput?.value || '').trim();
+
+    if (!name) {
+        if (errEl) {
+            errEl.textContent = t('folderNameRequired');
+            errEl.classList.remove('hidden');
+        }
+        return;
+    }
+
+    const folderObj = {
+        id: editingFolderId || `fld_${Date.now().toString(36)}`,
+        name: name.slice(0, 24),
+        icon: draftFolderIcon || '💬',
+        types: Array.from(draftFolderTypes),
+        roomIds: Array.from(draftFolderRoomIds)
+    };
+
+    if (editingFolderId) {
+        const idx = chatFoldersList.findIndex((f) => f.id === editingFolderId);
+        if (idx >= 0) chatFoldersList[idx] = folderObj;
+        else chatFoldersList.push(folderObj);
+    } else {
+        chatFoldersList.push(folderObj);
+    }
+
+    saveChatFolders();
+    renderUsersList(searchChatInput?.value || '');
+    showFoldersListView();
+    showChatNotice(t('folderSavedNotice'), true, 2200);
+};
+
+function deleteChatFolder(folderId) {
+    chatFoldersList = chatFoldersList.filter((f) => f.id !== folderId);
+    if (activeChatFolderId === folderId) activeChatFolderId = 'all';
+    saveChatFolders();
+    renderUsersList(searchChatInput?.value || '');
+    renderFoldersManageList();
+    showChatNotice(t('folderDeletedNotice'), true, 2200);
+}

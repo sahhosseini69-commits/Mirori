@@ -1358,6 +1358,13 @@
                         <button type="button" class="tg-mini-pill-btn" id="location-retry-btn" onclick="requestCurrentGpsLocation()" data-i18n="locationRetryBtn">به‌روزرسانی GPS</button>
                     </div>
 
+                    <div class="tg-live-loc-bar" id="tg-live-loc-bar" role="radiogroup" aria-label="حالت ارسال موقعیت">
+                        <button type="button" class="tg-live-loc-pill active" data-live-min="0" onclick="selectLocationShareDuration(0)" data-i18n="locModeCurrent">موقعیت فعلی</button>
+                        <button type="button" class="tg-live-loc-pill" data-live-min="15" onclick="selectLocationShareDuration(15)" data-i18n="locModeLive15">زنده ۱۵د</button>
+                        <button type="button" class="tg-live-loc-pill" data-live-min="60" onclick="selectLocationShareDuration(60)" data-i18n="locModeLive60">زنده ۱س</button>
+                        <button type="button" class="tg-live-loc-pill" data-live-min="480" onclick="selectLocationShareDuration(480)" data-i18n="locModeLive480">زنده ۸س</button>
+                    </div>
+
                     <form id="location-form" onsubmit="confirmSendLocation(event)" style="margin-top: 10px;">
                         <div class="profile-field" style="margin-bottom: 10px;">
                             <input type="text" id="location-label-input" dir="rtl" maxlength="80" placeholder="نام مکان یا توضیح کوتاه (اختیاری)..." data-i18n-placeholder="locationLabelPlaceholder" autocomplete="off">

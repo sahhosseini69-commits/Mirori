@@ -19506,3 +19506,317 @@ body.app-theme-tg-day .folder-chat-check-row {
         animation: novaIosSheetDown 0.24s cubic-bezier(0.32, 0.72, 0, 1) forwards !important;
     }
 }
+
+
+/* =========================================================
+   پک بهینه‌سازی نهایی iOS (v131):
+   - رفع نمایش ندادن نقشه GPS + استایل لایو لوکیشن
+   - حذف آیکون دوربین روی کاشی کمرا + باز شدن نرم دوربین تمام‌صفحه
+   - نرمی خاص iOS بدون لگ برای سنجاقک، استوری، چت‌ها و تنظیمات
+   ========================================================= */
+
+/* ۱. رفع کامل مشکل نمایش ندادن کاشی‌های نقشه GPS */
+.tg-hd-map-tile {
+    opacity: 1 !important;
+    transition: none !important;
+    will-change: auto !important;
+}
+
+/* ۲. حذف کامل علامت دوربین از روی پیش‌نمایش زنده کمرا در بخش Photo */
+.tg-cam-tile-icon {
+    display: none !important;
+}
+
+/* ۳. باز و بسته شدن نرم و بدون لگ دوربین تمام‌صفحه (iOS GPU Fade+Scale) */
+.tg-fscam-overlay {
+    will-change: transform, opacity;
+    transform-origin: center center;
+    animation: novaFsCamIn 0.28s cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+.tg-fscam-overlay.is-closing {
+    pointer-events: none !important;
+    animation: novaFsCamOut 0.22s cubic-bezier(0.32, 0.72, 0, 1) forwards !important;
+}
+
+@keyframes novaFsCamIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translate3d(0, 14px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translate3d(0, 0, 0);
+    }
+}
+
+@keyframes novaFsCamOut {
+    from {
+        opacity: 1;
+        transform: scale(1) translate3d(0, 0, 0);
+    }
+    to {
+        opacity: 0;
+        transform: scale(0.96) translate3d(0, 12px, 0);
+    }
+}
+
+/* ۴. نرمی خاص iOS برای شیت سنجاقک (#tg-attach-sheet) بدون هیچ لگی */
+#tg-attach-sheet {
+    animation: tgOverlayIn 0.24s cubic-bezier(0.32, 0.72, 0, 1) both !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+#tg-attach-sheet .tg-attach-sheet-box {
+    contain: layout style paint;
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    animation: novaSettingsDesktopGentleIn 0.3s cubic-bezier(0.32, 0.72, 0, 1) both !important;
+}
+
+#tg-attach-sheet.is-closing {
+    pointer-events: none !important;
+    animation: novaSettingsOverlayGentleOut 0.22s cubic-bezier(0.32, 0.72, 0, 1) forwards !important;
+}
+
+#tg-attach-sheet.is-closing .tg-attach-sheet-box {
+    animation: novaSettingsDesktopSilkyOut 0.22s cubic-bezier(0.32, 0.72, 0, 1) forwards !important;
+}
+
+@media (max-width: 768px) {
+    #tg-attach-sheet {
+        animation: tgOverlayIn 0.24s cubic-bezier(0.32, 0.72, 0, 1) both !important;
+    }
+
+    #tg-attach-sheet .tg-attach-sheet-box {
+        animation: novaIosSheetUp 0.32s cubic-bezier(0.32, 0.72, 0, 1) both !important;
+    }
+
+    #tg-attach-sheet.is-closing {
+        animation: novaSettingsOverlayGentleOut 0.22s cubic-bezier(0.32, 0.72, 0, 1) forwards !important;
+    }
+
+    #tg-attach-sheet.is-closing .tg-attach-sheet-box {
+        animation: novaIosSheetDown 0.24s cubic-bezier(0.32, 0.72, 0, 1) forwards !important;
+    }
+
+    #tg-attach-sheet.sheet-overlay-settling {
+        transition: opacity 0.24s cubic-bezier(0.32, 0.72, 0, 1) !important;
+    }
+
+    #tg-attach-sheet .tg-attach-sheet-box.sheet-settling {
+        transition: transform 0.24s cubic-bezier(0.32, 0.72, 0, 1) !important;
+    }
+}
+
+/* ۵. نرمی خاص iOS برای باز و بسته شدن تنظیمات (#settings-modal) */
+#settings-modal {
+    animation: tgOverlayIn 0.24s cubic-bezier(0.32, 0.72, 0, 1) both !important;
+}
+
+#settings-modal .modal-box {
+    contain: layout style paint;
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    animation: novaSettingsDesktopGentleIn 0.3s cubic-bezier(0.32, 0.72, 0, 1) both !important;
+}
+
+#settings-modal.is-closing {
+    animation: novaSettingsOverlayGentleOut 0.22s cubic-bezier(0.32, 0.72, 0, 1) forwards !important;
+}
+
+#settings-modal.is-closing .modal-box {
+    animation: novaSettingsDesktopSilkyOut 0.22s cubic-bezier(0.32, 0.72, 0, 1) forwards !important;
+}
+
+@media (max-width: 768px) {
+    #settings-modal .modal-box {
+        animation: novaIosSheetUp 0.32s cubic-bezier(0.32, 0.72, 0, 1) both !important;
+    }
+
+    #settings-modal.is-closing .modal-box {
+        animation: novaIosSheetDown 0.24s cubic-bezier(0.32, 0.72, 0, 1) forwards !important;
+    }
+}
+
+/* ۶. باز و بسته شدن استوری با معماری Zero-Reflow GPU FLIP (بدون لگ) */
+.stories-strip {
+    transition: none !important;
+    will-change: auto !important;
+}
+
+.stories-strip .tg-stories-compact-bar,
+.stories-strip.is-collapsed .tg-stories-compact-bar {
+    transition:
+        opacity 0.22s cubic-bezier(0.32, 0.72, 0, 1),
+        transform 0.28s cubic-bezier(0.32, 0.72, 0, 1) !important;
+}
+
+.stories-strip .tg-stories-drawer,
+.stories-strip:not(.is-collapsed) .tg-stories-drawer {
+    transition:
+        opacity 0.24s cubic-bezier(0.32, 0.72, 0, 1),
+        transform 0.3s cubic-bezier(0.32, 0.72, 0, 1) !important;
+}
+
+.stories-strip.is-collapsed .tg-stories-drawer {
+    opacity: 0 !important;
+    transform: translate3d(0, -8px, 0) !important;
+    transition:
+        opacity 0.16s ease,
+        transform 0.24s cubic-bezier(0.32, 0.72, 0, 1) !important;
+}
+
+.chat-list.stories-flip-moving {
+    will-change: transform !important;
+    transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1) !important;
+}
+
+.chat-list.stories-flip-moving.stories-flip-prep {
+    transition: none !important;
+}
+
+/* ۷. باز و بسته شدن روان و iOS برای چت‌ها */
+@media (max-width: 768px) {
+    .app-layout .sidebar {
+        transform: translate3d(0, 0, 0) !important;
+        transition: transform 0.32s cubic-bezier(0.32, 0.72, 0, 1) !important;
+    }
+
+    .app-layout .sidebar::after {
+        transition: opacity 0.32s cubic-bezier(0.32, 0.72, 0, 1) !important;
+    }
+
+    .app-layout.mobile-chat-open .sidebar {
+        transform: translate3d(20%, 0, 0) !important;
+    }
+
+    html[dir="ltr"] .app-layout.mobile-chat-open .sidebar {
+        transform: translate3d(-20%, 0, 0) !important;
+    }
+
+    .app-layout .chat-main {
+        transition:
+            transform 0.32s cubic-bezier(0.32, 0.72, 0, 1),
+            visibility 0s linear 0.32s !important;
+    }
+
+    .app-layout.mobile-chat-open .chat-main {
+        transition:
+            transform 0.32s cubic-bezier(0.32, 0.72, 0, 1),
+            visibility 0s linear 0s !important;
+    }
+}
+
+/* ۸. استایل انتخابگر لایو لوکیشن (Live Location) و کارت زنده در چت */
+.tg-live-loc-bar {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
+    margin-top: 8px;
+}
+
+.tg-live-loc-pill {
+    padding: 7px 4px;
+    border-radius: 11px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.04);
+    color: #cbd5e1;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
+}
+
+.tg-live-loc-pill:active {
+    transform: scale(0.95);
+}
+
+.tg-live-loc-pill.active {
+    background: rgba(16, 185, 129, 0.22);
+    border-color: rgba(52, 211, 153, 0.55);
+    color: #ffffff;
+}
+
+body.app-theme-tg-day .tg-live-loc-pill {
+    background: #f1f5f9;
+    border-color: rgba(15, 23, 42, 0.1);
+    color: #475569;
+}
+
+body.app-theme-tg-day .tg-live-loc-pill.active {
+    background: rgba(16, 185, 129, 0.16);
+    border-color: rgba(16, 185, 129, 0.48);
+    color: #059669;
+}
+
+.tg-live-loc-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 6;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(6, 78, 59, 0.9);
+    border: 1px solid rgba(52, 211, 153, 0.65);
+    color: #ecfdf5;
+    font-size: 11px;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+html[dir="ltr"] .tg-live-loc-badge {
+    right: auto;
+    left: 8px;
+}
+
+.tg-live-loc-badge.ended {
+    background: rgba(30, 41, 59, 0.88);
+    border-color: rgba(148, 163, 184, 0.35);
+    color: #cbd5e1;
+}
+
+.tg-live-loc-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #34d399;
+    box-shadow: 0 0 8px #34d399;
+    animation: novaLiveDotPulse 1.4s ease-in-out infinite;
+}
+
+.tg-live-loc-badge.ended .tg-live-loc-dot {
+    display: none;
+}
+
+.tg-live-stop-btn {
+    margin-top: 6px;
+    width: 100%;
+    padding: 7px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(239, 68, 68, 0.45);
+    background: rgba(239, 68, 68, 0.16);
+    color: #fca5a5;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.16s ease, transform 0.12s ease;
+}
+
+.tg-live-stop-btn:active {
+    transform: scale(0.97);
+}
+
+body.app-theme-tg-day .tg-live-stop-btn {
+    background: rgba(239, 68, 68, 0.1);
+    color: #dc2626;
+}
